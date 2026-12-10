@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Store Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="btn-red" onclick="openModal('Deposit Guide', 'यहाँ आप UPI या QR कोड से वॉलेट बैलेंस जोड़ने की जानकारी दिखा सकते हैं।')">HOW TO DEPOSIT?</button>
+    <div class="badge-circle">STORE</div>
+  </div>
+
+  <div class="banner-green" onclick="openModal('Support', 'सपोर्ट या कम्युनिटी हेल्प के लिए यहाँ अपना लिंक जोड़ें।')">
+    SUPPORT & HELP CENTER
+  </div>
+
+  <div class="balance-box">
+    <span class="balance-label">AVAILABLE BALANCE:</span>
+    <span class="balance-amount" id="walletBalance">₹0.00</span>
+  </div>
+
+  <button class="guide-btn" onclick="openModal('How To Buy & Use', '1. पहले वॉलेट में बैलेंस जोड़ें। 2. अपना पसंदीदा पैक चुनें। 3. Purchase पर क्लिक करके तुरंत एक्सेस पाएं।')">
+    ▶ HOW TO BUY AND HOW TO USE
+  </button>
+
+  <div class="section-title">&gt;&gt; SEARCH PRODUCT</div>
+  <input type="text" id="searchInput" class="search-input" placeholder="TYPE PRODUCT OR ITEM NAME TO SEARCH..." onkeyup="filterProducts()" />
+
+  <div class="section-title">&gt;&gt; FILTER DASHBOARD</div>
+  <div class="filter-panel">
+    <div class="filter-label">CATEGORY FILTER</div>
+    <div class="chip-row" id="gameFilters">
+      <div class="chip active-game" data-game="all" onclick="selectGame(this)">All Categories</div>
+      <div class="chip" data-game="gaming" onclick="selectGame(this)">GAMING TOOLS</div>
+      <div class="chip" data-game="editing" onclick="selectGame(this)">EDITING PACKS</div>
+      <div class="chip" data-game="bots" onclick="selectGame(this)">BOT SCRIPTS</div>
+      <div class="chip" data-game="presets" onclick="selectGame(this)">UI TEMPLATES</div>
+    </div>
+
+    <div class="filter-label">PLATFORM FILTER</div>
+    <div class="chip-row" id="deviceFilters">
+      <div class="chip active-device" data-device="all" onclick="selectDevice(this)">All Systems</div>
+      <div class="chip device-chip" data-device="android" onclick="selectDevice(this)">ANDROID</div>
+      <div class="chip device-chip" data-device="ios" onclick="selectDevice(this)">ANDROID + iOS + PC</div>
+    </div>
+  </div>
+
+  <div class="section-title">&gt;&gt; MARKETPLACE / USER STOCK</div>
+  <div class="grid" id="productGrid"></div>
+
+  <div class="modal" id="infoModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Title</h3>
+      <p id="modalText">Details</p>
+      <button class="modal-close" onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
