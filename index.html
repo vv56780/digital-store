@@ -165,12 +165,12 @@
     }
 
     .secret-vault-box {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 18px;
-      background: linear-gradient(155deg, rgba(36, 22, 4, 0.96), rgba(10, 14, 26, 0.98));
-      border: 1px solid rgba(255, 213, 79, 0.6);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(255, 213, 79, 0.08);
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(44, 26, 4, 0.98), rgba(10, 14, 26, 0.99));
+      border: 2px solid rgba(255, 213, 79, 0.72);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62), inset 0 0 28px rgba(255, 213, 79, 0.1);
     }
 
     .secret-pill {
@@ -180,10 +180,18 @@
       letter-spacing: 1px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 213, 79, 0.16);
+      background: rgba(255, 213, 79, 0.18);
       color: var(--gold);
-      border: 1px solid rgba(255, 213, 79, 0.45);
+      border: 1px solid rgba(255, 213, 79, 0.5);
       margin-bottom: 8px;
+    }
+
+    .feature-list {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #e6ecf8;
+      line-height: 1.7;
     }
 
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
@@ -259,23 +267,50 @@
       white-space: pre-wrap;
     }
 
+    .step-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      color: #140e00;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .vault-item-card {
+      background: rgba(6, 11, 22, 0.92);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .media-preview-img {
       width: 100%;
-      max-height: 460px;
-      object-fit: contain;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 213, 79, 0.45);
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 213, 79, 0.35);
       background: #050912;
-      margin-top: 8px;
       display: block;
     }
 
     .media-iframe {
       width: 100%;
-      height: 340px;
+      height: 220px;
       border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 14px;
-      margin-top: 8px;
+      border-radius: 10px;
       background: #050912;
     }
 
@@ -327,7 +362,7 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v5";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v6";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
@@ -339,7 +374,7 @@
       p249: "VIP249OK",
       p300: "VIP300OK",
       p350: "VIP350OK",
-      p599: "SECRET599VIP"
+      p650: "SECRET650VIP"
     };
 
     const QR_IMAGE_PATH = "qr.jpg";
@@ -379,31 +414,123 @@
       { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹350 वाली Immortal Legend Sensi खुलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
 
-    const SECRET_PREMIUM_599 = {
-      id: "p599",
-      price: 599,
+    function driveFile(id, title, kind, note) {
+      return {
+        id,
+        title,
+        kind,
+        note,
+        viewUrl: `https://drive.google.com/file/d/${id}/view?usp=drivesdk`,
+        thumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`,
+        previewUrl: `https://drive.google.com/file/d/${id}/preview`
+      };
+    }
+
+    const SECRET_PREMIUM_650 = {
+      id: "p650",
+      price: 650,
       isCustomMediaVault: true,
-      badge: "SECRET VAULT • ₹599",
-      title: "₹599 — Secret Phantom VIP Pack",
-      desc: "गुप्त प्रीमियम पैक—₹599 पेमेंट और Unlock Code के बाद आपकी VIP Sensi Photo और Android Internal Setting Video खुलेगी।",
-      mediaItems: [
+      badge: "👑 ULTIMATE SECRET VAULT • ₹650",
+      title: "₹650 — Grand Imperial All-in-One Secret Pack (43 VIP Files)",
+      desc: "प्रो प्लेयर्स का सबसे पावरफुल सीक्रेट बंडल! इसमें 2GB से 16GB RAM और iPhone 12/13 तक की अलग-अलग सेंसिटिविटी फ़ोटो, सभी ड्रैग तकनीक (Rotation, Straight, Down Touch, Left Drag, Head-to-Head), फायर बटन साइज़ व पोज़िशन, ग्राफ़िक्स सेटिंग, 3 VIP वीडियो और 4 मास्टर PDF गाइड्स शामिल हैं।",
+      highlights: [
+        "🔥 हर डिवाइस के लिए अलग-अलग Pro Sensi (2GB, 3GB, 4GB, 6GB, 8GB, 12GB, 16GB व iPhone 12/13)",
+        "🎯 वन-टैप ड्रैग मास्टरी (Straight Drag, Rotation Drag, Down Touch, White Left Drag, Head-to-Head)",
+        "🎬 3 एक्सक्लूसिव VIP सेटअप वीडियो (Android Internal Setting, Vorzilo Sensi Pack & Aimbot Guide)",
+        "⚙️ परफ़ेक्ट Fire Button Size & Placement + 3-Finger HUD + Smooth High-FPS Graphics सेटिंग",
+        "📘 4 मास्टर PDF फ़ाइलें और Step-by-Step हिंदी गाइड—ताकि हर गोली सीधे हेड पर लगे!"
+      ],
+      sections: [
         {
-          type: "photo",
-          title: "8 & 12 GB RAM PHONE SENSI😍.jpeg",
-          viewUrl: "https://drive.google.com/file/d/1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F/view?usp=drivesdk",
-          directImgUrl: "https://drive.google.com/uc?export=view&id=1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F"
+          step: "STEP 1",
+          heading: "🎬 VIP Internal & Headshot Setup Videos (पहले ये 3 वीडियो देखें)",
+          guide: "सबसे पहले अपने फ़ोन की टच रिस्पॉन्स और इन-गेम सेटिंग को परफ़ेक्ट करने के लिए नीचे दिए गए तीनों वीडियो ध्यान से देखें।",
+          items: [
+            driveFile("1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv", "Android Internal Setting Video", "video", "फ़ोन की हिडन टच और पॉइंटर सेटिंग वीडियो।"),
+            driveFile("18sefkl8vVvY3TYC2goZVxHl0QYvg472C", "Vorzilo Sensi Pack Full Video", "video", "कम्प्लीट Vorzilo VIP पैक वीडियो गाइड।"),
+            driveFile("1Gl3gGf__bfNI2mx1w8nIgmNr9IYCi56L", "Aimbot & Headshot Lock Video", "video", "एक्यूरेट हेडशॉट और ड्रैग स्पीड वीडियो।")
+          ]
         },
         {
-          type: "video",
-          title: "Android internal setting.mp4",
-          viewUrl: "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/view?usp=drivesdk",
-          embedUrl: "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/preview"
+          step: "STEP 2",
+          heading: "📱 Device-Wise Sensitivity (2GB से 16GB RAM & iPhone 12/13)",
+          guide: "अपने फ़ोन की RAM या iPhone मॉडल के अनुसार सही सेंसिटिविटी फ़ोटो और PDF चुनकर गेम में लगाएँ।",
+          items: [
+            driveFile("1NOznWKeAUM3l1LcHpOhz1hzWF4o7nRLQ", "2GB RAM Pro Sensitivity", "photo", "2GB RAM डिवाइस के लिए हाई-रेस्पॉन्स सेटिंग।"),
+            driveFile("1XmwOSKSiZBdUyaBHgm2IhBVQtve4nq6X", "2GB RAM Alternative Sensi", "photo", "2GB RAM के लिए दूसरी स्मूथ सेटिंग।"),
+            driveFile("1pRUk4c2BLRxN-2ZpSTBmG-vtQfAet864", "2 & 3 GB RAM Phone Sensi (DPI 400)", "photo", "2GB और 3GB RAM फ़ोन के लिए खास सेटिंग।"),
+            driveFile("1-muExzqs9A9fGkDwqBnuI1EED1zRkUb6", "3GB RAM Pro Sensitivity", "photo", "3GB RAM फ़ोन के लिए संतुलित वन-टैप सेटिंग।"),
+            driveFile("1XiWo00Rrd4xrnpx36J1NrDtKJ0mWjV3m", "3GB / 4GB RAM Combo Sensi", "photo", "3GB और 4GB RAM दोनों के लिए कॉम्बो सेटिंग।"),
+            driveFile("1CRym3nrqEubgXZ4OYsLSxXcHkP4mEMmg", "Vorzilo 2GB–4GB RAM Pro Sensi", "photo", "Vorzilo स्पेशल 2GB–4GB RAM कॉन्फ़िग।"),
+            driveFile("1fgJ-SQlI__Uw0cjyn0fbzHu9kBgD1hYP", "4GB RAM Phone VIP Sensi", "photo", "4GB RAM फ़ोन के लिए बेस्ट हेडशॉट सेटिंग।"),
+            driveFile("19KRiQHUXqHyA09rc5TuqSGvojpOWy7GE", "4GB RAM High Sensitivity", "photo", "4GB RAM में तेज़ मूवमेंट के लिए सेटिंग।"),
+            driveFile("1Na9zW6pdrXwK7-zDUCtxNawenQJieYWp", "4GB RAM Balanced Sensi", "photo", "4GB RAM में स्थिर एम के लिए सेटिंग।"),
+            driveFile("1ZyielUmqjcb98u8m8eRW1Y6ZMWjhZSb9", "4GB RAM Average Processor (PDF)", "pdf", "सामान्य प्रोसेसर वाले 4GB फ़ोन की DPI व Sensi PDF।"),
+            driveFile("1BS2SazRvGgIwkB-XQGT51uYEuL7-7XcE", "6GB RAM Phone VIP Sensi", "photo", "6GB RAM फ़ोन के लिए प्रो सेंसिटिविटी।"),
+            driveFile("1XeBEMcZi769QqHpT-Oemp-mlFSHsmS3u", "6GB RAM Pro Config", "photo", "6GB RAM के लिए अपग्रेडेड सेटिंग।"),
+            driveFile("1NhxJZ2VNC-REnxpA4Hv_LXscFkyzXMG4", "6GB RAM Ultra Drag Sensi", "photo", "6GB RAM में वन-टैप ड्रैग सेटिंग।"),
+            driveFile("130_XjY9wY-J_svi1TWNP0C3sTlze8cYH", "6GB RAM RedSpicy Preset", "photo", "6GB RAM के लिए खास क्लोज़-रेंज सेटिंग।"),
+            driveFile("1feXKD63sbZNQWbOmcbOtEJ6ZgatL4h51", "Vorzilo 6GB–8GB RAM Sensi", "photo", "Vorzilo 6GB और 8GB RAM प्रो सेटिंग।"),
+            driveFile("1_0xgoKCIcJ25ZnaOktKmmGuq54lhT6Cv", "6GB & 8GB RAM DPI 450 Guide (PDF)", "pdf", "6GB/8GB RAM के लिए DPI 450 और बटन साइज़ PDF।"),
+            driveFile("1XfoslpdciE5djcWUhVKoj0TCXLGC0bO1", "8GB RAM Pro Sensitivity", "photo", "8GB RAM डिवाइस के लिए स्मूथ सेटिंग।"),
+            driveFile("130oNNkZxeOLwhwey22lAg8ljIurNW6D0", "8GB RAM Headshot Preset", "photo", "8GB RAM के लिए हाई-एक्यूरेसी सेटिंग।"),
+            driveFile("1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F", "8 & 12 GB RAM Phone VIP Sensi", "photo", "8GB और 12GB RAM फ़ोन की खास सेंसिटिविटी।"),
+            driveFile("1XZtHn_NjR1aXKeyHUvdCi5J5TCeJ89OZ", "12GB RAM Pro Sensitivity", "photo", "12GB RAM फ़्लैगशिप डिवाइस सेटिंग।"),
+            driveFile("1iYdZhF7nBGkhxWdMfWgSpZYIglyxy2BX", "Vorzilo 12GB–16GB RAM Sensi", "photo", "12GB से 16GB RAM के लिए प्रो सेटिंग।"),
+            driveFile("1139UpcVps0-ZYTSmEdWmt4QDBulvyQeR", "iPhone 12 VIP Sensitivity", "photo", "iPhone 12 के लिए परफ़ेक्ट हेडशॉट सेटिंग।"),
+            driveFile("11LOFhRt2gLJO0S9kGVM7KTvO-0G-zCiB", "iPhone 13 VIP Sensitivity", "photo", "iPhone 13 के लिए प्रो सेंसिटिविटी सेटिंग।")
+          ]
+        },
+        {
+          step: "STEP 3",
+          heading: "🎯 Fire Button Size, Placement & Custom HUD Setup",
+          guide: "सही फायर बटन साइज़ और HUD पोज़िशन सेट करें ताकि ड्रैग करते समय अँगूठा फ़िसले नहीं।",
+          items: [
+            driveFile("1X67RnDHgAhdGg5UV6Bejs0-2Y6jbJkiV", "Fire Button Placement Guide", "photo", "फायर बटन को स्क्रीन पर कहाँ रखना है, इसका सही स्थान।"),
+            driveFile("1XEzB5E8Nn5NtH0UD-nFjcd6sJ9aXX7w3", "Perfect Fire Button Size (48%)", "photo", "वन-टैप के लिए सही फायर बटन साइज़।"),
+            driveFile("1dsjM7tTldxlHBIF4X67QxZBoLpo5ut9U", "Fire Button & HUD (2GB–4GB RAM)", "photo", "2GB–4GB RAM के लिए 45% फायर बटन HUD।"),
+            driveFile("1tz66d7pjkT7RIKYYJIq92cQMgzc1jOxp", "Fire Button & HUD (8GB–12GB RAM)", "photo", "8GB–12GB RAM के लिए 45% फायर बटन HUD।"),
+            driveFile("11n0TIqAvUAWDp1cptKlxqHbaW8RlE3vp", "4-Flag Gamer Pro Custom HUD", "photo", "तेज़ मूवमेंट और ग्लू वॉल के लिए प्रो HUD।"),
+            driveFile("1-VH3Xcy624VCOinFJX8-uB4jE0lOYCSN", "In-Match Display & Special Settings", "photo", "Smooth + High FPS + Notch Display सेटिंग।")
+          ]
+        },
+        {
+          step: "STEP 4",
+          heading: "🔥 One-Tap Drag Techniques (हर रेंज में हेडशॉट मारने का तरीका)",
+          guide: "दुश्मन की दूरी के हिसाब से Straight Drag, Rotation Drag या Down Touch का इस्तेमाल करें।",
+          items: [
+            driveFile("1X4fBX6qmoqsgPHkY88QVUXnzsKBgUZd8", "Straight Drag Technique", "photo", "सीधे ऊपर की तरफ़ तेज़ ड्रैग करने का सही तरीका।"),
+            driveFile("1X4BWeE4cFI8CJR3hunhI9_o3SH5Vm5MW", "Rotation Drag Technique", "photo", "क्लोज़ रेंज में रोटेशन ड्रैग से वन-टैप मारने का तरीका।"),
+            driveFile("1WzJXar863KPulAHCEEmO6awSPXyIJUBo", "Down Touch Drag Method", "photo", "नीचे से ऊपर खींचकर एम लॉक करने की तकनीक।"),
+            driveFile("1Wp7KE3osocnJJIW-c--PJhuPep5RFS-P", "White Left Drag Technique", "photo", "लेफ़्ट साइड ड्रैग से एक्यूरेट हेडशॉट।"),
+            driveFile("1Wm0V3INILAdO0MkJeeT6PYA2Le2JY6EQ", "Head-to-Head Aim Placement", "photo", "क्रॉसहेयर को दुश्मन के सिर की सीध में रखने का तरीका।"),
+            driveFile("1Z9lx-HHT7Qz1_k5uOCKzqPwvriyhfqpd", "Rotation Drag Master Guide (PDF)", "pdf", "रोटेशन ड्रैग की पूरी जानकारी वाली PDF।")
+          ]
+        },
+        {
+          step: "STEP 5",
+          heading: "⚡ Device Graphics Optimization (No-Lag Smooth Gameplay)",
+          guide: "गेम लैग न हो और FPS स्थिर रहे, इसके लिए अपनी RAM के अनुसार ग्राफ़िक्स सेटिंग लगाएँ।",
+          items: [
+            driveFile("1zswcMTU9DS3GcV55yaLyjuI01vEmpw3z", "Vorzilo Graphics (2GB–4GB RAM)", "photo", "Smooth + High FPS ग्राफ़िक्स सेटिंग।"),
+            driveFile("10YCSON41x4tkmySXQKhfObbBhfTWokgF", "Vorzilo Graphics (6GB–8GB RAM)", "photo", "6GB–8GB RAM के लिए नो-लैग डिस्प्ले सेटिंग।"),
+            driveFile("1GVfAiauLxvEVV4o2zZZ6CPuDVndVnaZj", "Vorzilo Graphics (12GB–16GB RAM)", "photo", "12GB–16GB RAM के लिए हाई-परफ़ॉर्मेंस सेटिंग।")
+          ]
+        },
+        {
+          step: "STEP 6",
+          heading: "📘 Master Sensi PDF & Pro Rules (अंतिम ज़रूरी नियम)",
+          guide: "सभी सेटिंग्स लगाने के बाद इन नियमों को फ़ॉलो करें और ट्रेनिंग ग्राउंड में प्रैक्टिस करें।",
+          items: [
+            driveFile("1qKOFW-W06Z0szbQcKspqrL-UBajkK9dT", "Complete All-RAM Sensi & HUD (PDF)", "pdf", "2GB से 12GB RAM, 3-Finger HUD कोड और ऐप्स की मास्टर PDF।"),
+            driveFile("1m_Qd71TKFGFp4l49AsFJGdXHv0LgoBLK", "Important Pro Rules & Instructions", "photo", "स्टोरेज, स्क्रीन रोटेशन और प्रैक्टिस के 7 ज़रूरी नियम।")
+          ]
         }
       ]
     };
 
     function getAllPlans() {
-      return [...PAID_PLANS, SECRET_PREMIUM_599];
+      return [...PAID_PLANS, SECRET_PREMIUM_650];
     }
 
     const MEMBER_KEY = "guest_imperial";
@@ -548,10 +675,10 @@
       const unlocked = recs[MEMBER_KEY];
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Secret ₹599 Vault, Free Sensi, Frequency या VIP स्टोर।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Ultimate ₹650 Secret Vault (43 VIP Files), Free Sensi या VIP स्टोर।</div>
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Premium UPI)</button>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Secret Pack ₹599 (Photo + Video Vault)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
@@ -578,20 +705,23 @@
         </div>
       `).join("");
 
+      const highlightsHtml = SECRET_PREMIUM_650.highlights.map(h => `<li>${h}</li>`).join("");
+
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
         <div class="panel-sub">पहले प्रीमियम QR/UPI से पेमेंट करें, फिर पेमेंट चेक होने के बाद मिलने वाला Unlock Code डालेंगे तभी उस प्लान की Sensi खुलेगी।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
-          <div class="secret-pill">🔒 CLASSIFIED • SECRET TIER</div>
+          <div class="secret-pill">🔒 MOST DEMANDED • ALL-IN-ONE PRO BUNDLE</div>
           <div class="plan-top">
-            <span class="plan-price" style="font-size:22px;">₹${SECRET_PREMIUM_599.price}</span>
-            <span class="plan-tag" style="background:rgba(255,213,79,0.18);color:var(--gold);border-color:rgba(255,213,79,0.5);">SECRET PREMIUM</span>
+            <span class="plan-price" style="font-size:24px;">₹${SECRET_PREMIUM_650.price}</span>
+            <span class="plan-tag" style="background:rgba(255,213,79,0.2);color:var(--gold);border-color:rgba(255,213,79,0.55);">43 VIP FILES INCLUDED</span>
           </div>
-          <div class="plan-name" style="font-size:16px;margin-top:8px;">${SECRET_PREMIUM_599.title}</div>
-          <div class="plan-desc" style="margin-bottom:12px;">${SECRET_PREMIUM_599.desc}</div>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Unlock Secret ₹599 Vault (Premium Pay)</button>
+          <div class="plan-name" style="font-size:17px;margin-top:8px;color:var(--gold);">${SECRET_PREMIUM_650.title}</div>
+          <div class="plan-desc" style="margin-top:6px;color:#dbe4f5;">${SECRET_PREMIUM_650.desc}</div>
+          <ul class="feature-list">${highlightsHtml}</ul>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('p650')">👑 ₹650 में पूरा Secret Mega Vault अनलॉक करें</button>
         </div>
 
         <div style="margin-top:14px;">
@@ -602,7 +732,7 @@
 
     function openQrPayment(planId) {
       selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
-      const isSecret = selectedPlan.id === "p599";
+      const isSecret = selectedPlan.id === "p650";
       try {
         const cnt = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
         localStorage.setItem(PAID_CLICK_COUNT_KEY, String(cnt));
@@ -612,10 +742,10 @@
       const upiIntent = `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${selectedPlan.price}&cu=INR`;
 
       viewContainer.innerHTML = `
-        <div class="panel-title">${isSecret ? "🔒 SECRET ₹599 PREMIUM PAYMENT" : "👑 PREMIUM UPI & QR SCANNER"}</div>
+        <div class="panel-title">${isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 PREMIUM UPI & QR SCANNER"}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पेमेंट करें।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पेमेंट करें। पेमेंट पूरा होते ही एडमिन से अपना Unlock Code लें।</div>
           <div class="qr-frame">
             <img src="${QR_IMAGE_PATH}" alt="Payment QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
           </div>
@@ -672,40 +802,66 @@
       showToast(`₹${selectedPlan.price} Plan अनलॉक हो गया!`);
     }
 
+    function renderVaultItemCard(item) {
+      if (item.kind === "video") {
+        return `
+          <div class="vault-item-card">
+            <div>
+              <div style="font-weight:900;color:var(--cyan);font-size:13px;">🎬 ${item.title}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+              <iframe src="${item.previewUrl}" class="media-iframe" allow="autoplay"></iframe>
+            </div>
+            <button type="button" class="hbtn hbtn-primary" onclick="openDriveSafeUrl('${item.viewUrl}')">🎬 Video Full Screen खोलें</button>
+          </div>
+        `;
+      }
+
+      if (item.kind === "pdf") {
+        return `
+          <div class="vault-item-card">
+            <div>
+              <div style="font-weight:900;color:var(--gold);font-size:13px;">📘 ${item.title}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+            </div>
+            <button type="button" class="hbtn hbtn-gold" onclick="openDriveSafeUrl('${item.viewUrl}')">📘 PDF खोलें / डाउनलोड करें</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="vault-item-card">
+          <div>
+            <div style="font-weight:900;color:var(--gold);font-size:13px;">🖼️ ${item.title}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+            <img src="${item.thumbUrl}" alt="${item.title}" class="media-preview-img" loading="lazy" onerror="this.style.display='none';" />
+          </div>
+          <button type="button" class="hbtn hbtn-premium" onclick="openDriveSafeUrl('${item.viewUrl}')">🖼️ Full HD Photo खोलें</button>
+        </div>
+      `;
+    }
+
     function renderUnlockedSensiView() {
       const recs = getPaidRecords();
       const rec = recs[MEMBER_KEY];
       const plan = getAllPlans().find(p => p.id === (rec && rec.planId)) || selectedPlan;
 
       if (plan.isCustomMediaVault) {
-        const photoItem = plan.mediaItems.find(m => m.type === "photo");
-        const videoItem = plan.mediaItems.find(m => m.type === "video");
+        const sectionsHtml = plan.sections.map(sec => `
+          <div class="card-box" style="margin-top:14px;">
+            <div class="step-badge">${sec.step}</div>
+            <div style="font-size:15px;font-weight:900;color:var(--gold);">${sec.heading}</div>
+            <div style="font-size:12.5px;color:#d6e2f7;margin-top:4px;">${sec.guide}</div>
+            <div class="vault-grid">
+              ${sec.items.map(renderVaultItemCard).join("")}
+            </div>
+          </div>
+        `).join("");
 
         viewContainer.innerHTML = `
-          <div class="panel-title">🔒 UNLOCKED ₹599 SECRET VAULT</div>
-          <div class="panel-sub">आपका ₹599 सीक्रेट वॉल्ट खुल चुका है। नीचे आपकी Sensi फ़ोटो और Android Internal Setting वीडियो दी गई है:</div>
-
-          ${photoItem ? `
-            <div class="card-box">
-              <div style="font-weight:900;color:var(--gold);">🖼️ ${photoItem.title}</div>
-              <img src="${photoItem.directImgUrl}" alt="${photoItem.title}" class="media-preview-img" onerror="this.style.display='none';" />
-              <div style="margin-top:10px;">
-                <button type="button" class="hbtn hbtn-premium" onclick="openDriveSafeUrl('${photoItem.viewUrl}')">🖼️ Full HD Sensi Photo खोलें (Google Drive)</button>
-              </div>
-            </div>
-          ` : ""}
-
-          ${videoItem ? `
-            <div class="card-box">
-              <div style="font-weight:900;color:var(--cyan);">🎬 ${videoItem.title}</div>
-              <iframe src="${videoItem.embedUrl}" class="media-iframe" allow="autoplay"></iframe>
-              <div style="margin-top:10px;">
-                <button type="button" class="hbtn hbtn-primary" onclick="openDriveSafeUrl('${videoItem.viewUrl}')">🎬 Video को Google Drive में खोलें / डाउनलोड करें</button>
-              </div>
-            </div>
-          ` : ""}
-
-          <div style="margin-top:12px;">
+          <div class="panel-title">👑 UNLOCKED ₹650 ULTIMATE SECRET VAULT</div>
+          <div class="panel-sub">बधाई हो! आपका ₹650 का पूरा प्रो बंडल अनलॉक हो चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में वीडियो, अपने फ़ोन की RAM वाली Sensi, Fire Button, Drag तकनीक और PDF सेटअप करें:</div>
+          ${sectionsHtml}
+          <div style="margin-top:14px;">
             <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
           </div>
         `;
