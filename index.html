@@ -343,22 +343,85 @@
       line-height: 1.65;
     }
 
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .plan-card {
+      background: linear-gradient(165deg, rgba(19, 32, 64, 0.96), rgba(9, 15, 32, 0.98));
+      border: 1px solid rgba(255, 213, 79, 0.34);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .plan-tag {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+    }
+
+    .plan-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .plan-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
     .qr-wrap {
       text-align: center;
-      background: rgba(5, 9, 18, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.14), rgba(5, 9, 18, 0.95));
+      border: 2px solid rgba(255, 213, 79, 0.55);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 213, 79, 0.12);
+      border-radius: 20px;
+      padding: 18px 16px;
       margin: 12px 0;
     }
 
+    .qr-frame {
+      display: inline-block;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      margin: 10px auto;
+    }
+
     .qr-img {
-      width: 210px;
-      height: 210px;
-      border-radius: 14px;
-      background: #fff;
-      padding: 8px;
-      margin: 8px auto;
+      width: 220px;
+      height: 220px;
       display: block;
     }
 
@@ -368,7 +431,7 @@
       color: #140e00;
       font-weight: 900;
       font-size: 14px;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
@@ -463,11 +526,83 @@
     const USERS_STORAGE_KEY = "h4x_royal_users_v1";
     const SESSION_STORAGE_KEY = "h4x_royal_session_v1";
     const FEEDBACK_STORAGE_KEY = "h4x_royal_feedback_v1";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v1";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v2";
 
     const UPI_ID = "YOUR_UPI_ID@okicici";
     const UPI_PAYEE_NAME = "H4X VIP STORE";
-    const PAID_SENSI_PRICE = 99;
+
+    const PAID_PLANS = [
+      {
+        id: "p25",
+        price: 25,
+        badge: "STARTER",
+        title: "₹25 — Starter One-Tap Sensi",
+        desc: "Basic One-Tap Headshot + Smooth Drag Settings (All RAM).",
+        gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186,
+        dpi: "440 / Default", fire: "46%",
+        bonus: "Desert Eagle & M1887 Basic Drag Guide"
+      },
+      {
+        id: "p50",
+        price: 50,
+        badge: "PRO",
+        title: "₹50 — Pro Drag & Gloo Pack",
+        desc: "Fast Gloo Wall + Mid/Close Range Headshot Lock Settings.",
+        gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189,
+        dpi: "485 / Default", fire: "46%",
+        bonus: "360° Fast Gloo Wall + Jump Shot Timing"
+      },
+      {
+        id: "p99",
+        price: 99,
+        badge: "VIP PRO",
+        title: "₹99 — VIP Pro Headshot Pack",
+        desc: "High Accuracy One-Tap + Zero Recoil + With & Without DPI.",
+        gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192,
+        dpi: "538 / Default", fire: "47%",
+        bonus: "One-Tap + Zero Recoil Dual Profile"
+      },
+      {
+        id: "p199",
+        price: 199,
+        badge: "ULTRA (199–249)",
+        title: "₹199 — Ultra God-Level Pack",
+        desc: "Ultra Fast Touch + Instant Head Lock + Custom Fire Size.",
+        gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195,
+        dpi: "575 / Default", fire: "47%",
+        bonus: "Freestyle Movement + Red Number Aim Lock"
+      },
+      {
+        id: "p249",
+        price: 249,
+        badge: "SUPREME (199–249)",
+        title: "₹249 — Supreme Tournament Pack",
+        desc: "CS/BR Ranked & Custom Room Full Red Headshot Tuning.",
+        gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196,
+        dpi: "595 / Default", fire: "48%",
+        bonus: "All Gun (SMG + Shotgun + Woodpecker) Preset"
+      },
+      {
+        id: "p300",
+        price: 300,
+        badge: "EMPEROR",
+        title: "₹300 — Emperor Custom VIP Pack",
+        desc: "Device-Specific Pro Sensitivity + Max Touch Response.",
+        gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198,
+        dpi: "615 / Default", fire: "48%",
+        bonus: "Pointer Speed + Touch Hold + Pro HUD Guide"
+      },
+      {
+        id: "p350",
+        price: 350,
+        badge: "IMMORTAL LEGEND",
+        title: "₹350 — Immortal Legend Full VIP",
+        desc: "All-in-One Ultimate Pack + Lifetime Device Tuning + Priority Support.",
+        gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200,
+        dpi: "640 / Default", fire: "49%",
+        bonus: "Full VIP Access + Custom Device Optimization"
+      }
+    ];
 
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
@@ -732,18 +867,19 @@
 
     function updateRankDisplay() {
       if (userRankBadge) {
-        userRankBadge.textContent = hasPaidSensi(currentUserEmail) ? "👑 PAID SENSI VIP" : "IMPERIAL VIP";
+        const rec = getPaidRecords()[currentUserEmail];
+        userRankBadge.textContent = rec ? `👑 PAID ₹${rec.amount} VIP` : "IMPERIAL VIP";
       }
     }
 
     function renderHome() {
       updateRankDisplay();
-      const unlocked = hasPaidSensi(currentUserEmail);
+      const rec = getPaidRecords()[currentUserEmail];
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL HUB</div>
         <p class="panel-sub">Exclusive Headshot Sets & Premium APK Vault Unlocked — neeche se apna imperial section chunein:</p>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-gold" onclick="renderPaidSensi()">${unlocked ? "👑 Paid Sensi Pack (UNLOCKED ✅)" : "🔥 Paid Sensi (₹99 VIP PRO PACK) 👑"}</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="renderPaidPlans()">${rec ? `👑 Paid Sensi (₹${rec.amount} UNLOCKED ✅)` : "🔥 Paid Sensi Store (₹25 – ₹350 PLANS) 👑"}</button>
           <button type="button" class="hbtn hbtn-primary" onclick="renderDeviceMenu()">👑 Device & Sensitivity (IMPERIAL PRO)</button>
           <button type="button" class="hbtn hbtn-success" onclick="renderApkMenu()">💎 Premium APK Vault (GRAND VIP)</button>
           <a class="hbtn hbtn-success" href="${WEBSITE_URL}" target="_blank" rel="noopener noreferrer">🌐 Website (OFFICIAL STORE)</a>
@@ -756,72 +892,74 @@
       `;
     }
 
-    function renderPaidSensi() {
+    function renderPaidPlans() {
       const records = getPaidRecords();
       const userPaid = records[currentUserEmail];
 
+      let unlockedBanner = "";
       if (userPaid) {
-        const devLabel = userPaid.device || "All Devices (2GB – 12GB & iPhone)";
-        const paidCopy = `PAID VIP SENSI (${devLabel}) | DPI: 545 / Default | Fire: 47% | One-Tap Gen: 199 RedDot: 196 2X: 191 4X: 186 | Zero Recoil Gen: 195 RedDot: 192 2X: 188 4X: 183`;
-        viewContainer.innerHTML = `
-          <div class="panel-title">👑 PAID VIP PRO SENSI — UNLOCKED ✅</div>
-          <div class="card-box">
-            <strong>▸ Member:</strong> ${currentUserEmail}<br />
-            <strong>▸ Selected Device:</strong> ${devLabel}<br />
-            <strong>▸ Payment Ref (UTR):</strong> ${userPaid.utr}<br />
-            <strong>▸ Status:</strong> <span style="color:var(--green);font-weight:800;">₹99 VIP SENSI ACTIVE</span>
+        unlockedBanner = `
+          <div class="card-box" style="border-color:var(--green);margin-bottom:12px;">
+            <strong style="color:var(--green);">✅ ACTIVE PLAN: ${userPaid.planTitle} (₹${userPaid.amount})</strong><br />
+            ▸ Device: ${userPaid.device} &nbsp;|&nbsp; UTR: ${userPaid.utr}<br />
+            <div style="margin-top:8px;">
+              <button type="button" class="hbtn hbtn-gold" onclick="renderPaidSensiUnlocked()">👑 अपना अनलॉक Paid Sensi खोलें</button>
+            </div>
           </div>
-          <div class="sensi-block">🔥 1. ULTRA ONE-TAP HEADSHOT SET (Desert Eagle / M1887 / Woodpecker)
-General     : 199
-Red Dot     : 196
-2X Scope    : 191
-4X Scope    : 186
-Sniper Scope: 174
-Free Look   : 194
-Fire Button : 47%  |  Recommended DPI: 545 (ya Default No-DPI)
-
-⚡ 2. ZERO RECOIL & FAST GLOO WALL SET (Custom / BR / CS Ranked)
-General     : 195
-Red Dot     : 192
-2X Scope    : 188
-4X Scope    : 183
-Sniper Scope: 168
-Free Look   : 190
-Drag Style  : Smooth Straight / J-Drag (Chest ke neeche se)
-
-🎯 3. PRO SECRET SETTINGS
-• Pointer Speed : Full (Max)
-• Touch & Hold Delay : Short
-• Graphics : Smooth + High FPS</div>
-          <div class="menu-stack" style="margin-top:12px;">
-            <button type="button" class="hbtn hbtn-gold" onclick="copyText('${paidCopy.replace(/'/g, "\\'")}')">📋 Paid VIP Sensi Copy Karein</button>
-            <button type="button" class="hbtn hbtn-ghost" onclick="resetPaidDemo()">🔄 Naya Device / Payment Update Karein</button>
-          </div>
-          ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
         `;
-        return;
       }
 
-      const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${PAID_SENSI_PRICE}&cu=INR&tn=${encodeURIComponent("Paid Sensi VIP")}`;
-      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiLink)}`;
+      const cardsHtml = PAID_PLANS.map(
+        (p) => `
+        <div class="plan-card">
+          <div>
+            <div class="plan-top">
+              <span class="plan-price">₹${p.price}</span>
+              <span class="plan-tag">${p.badge}</span>
+            </div>
+            <div class="plan-name">${p.title}</div>
+            <div class="plan-desc">${p.desc}</div>
+          </div>
+          <button type="button" class="hbtn hbtn-gold" onclick="renderPlanScanner('${p.id}')">📲 ₹${p.price} का स्कैनर खोलें</button>
+        </div>
+      `
+      ).join("");
 
       viewContainer.innerHTML = `
-        <div class="panel-title">👑 PAID SENSI — ₹99 VIP PRO PACK</div>
-        <p class="panel-sub">One-Tap Headshot, Zero Recoil, Fast Gloo Wall aur Custom DPI + Without DPI pro settings पाने के लिए नीचे दिए गए स्कैनर पर <strong>₹${PAID_SENSI_PRICE}</strong> पेमेंट करें:</p>
+        <div class="panel-title">👑 PAID SENSI VIP STORE (₹25 – ₹350)</div>
+        <p class="panel-sub">अपना पसंदीदा प्लान चुनें—हर प्लान के लिए अलग UPI QR स्कैनर मिलेगा:</p>
+        ${unlockedBanner}
+        <div class="plan-grid">${cardsHtml}</div>
+        ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
+      `;
+    }
+
+    function renderPlanScanner(planId) {
+      const plan = PAID_PLANS.find((x) => x.id === planId);
+      if (!plan) return renderPaidPlans();
+
+      const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${plan.price}&cu=INR&tn=${encodeURIComponent(plan.title)}`;
+      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encodeURIComponent(upiLink)}`;
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">📲 ${plan.title}</div>
+        <p class="panel-sub">${plan.desc}</p>
 
         <div class="qr-wrap">
-          <div class="price-badge">PAY ₹${PAID_SENSI_PRICE} ONLY</div>
-          <div style="font-size:12px;color:var(--muted);">PhonePe / GPay / Paytm / FamApp से स्कैन करें</div>
-          <img class="qr-img" src="${qrImgUrl}" alt="₹99 Payment QR Scanner" />
-          <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-top:6px;">UPI ID: ${UPI_ID}</div>
+          <div class="price-badge">PAY ₹${plan.price} ONLY • ${plan.badge}</div>
+          <div style="font-size:12px;color:var(--muted);">PhonePe / GPay / Paytm / FamApp से स्कैन करके ₹${plan.price} पे करें</div>
+          <div class="qr-frame">
+            <img class="qr-img" src="${qrImgUrl}" alt="₹${plan.price} Payment QR Scanner" />
+          </div>
+          <div style="font-size:13px;font-weight:800;color:var(--cyan);">UPI ID: ${UPI_ID}</div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="hbtn hbtn-ghost" style="width:auto;padding:9px 14px;" onclick="copyText('${UPI_ID}')">📋 UPI ID कॉपी करें</button>
-            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" href="${upiLink}">📲 UPI App से ₹99 पे करें</a>
+            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" href="${upiLink}">📲 UPI App से ₹${plan.price} पे करें</a>
           </div>
         </div>
 
         <div class="card-box">
-          <div style="font-weight:800;color:var(--gold);margin-bottom:8px;">पेमेंट करने के बाद नीचे डिटेल्स भरें (तुरंत Paid Sensi अनलॉक होगा):</div>
+          <div style="font-weight:800;color:var(--gold);margin-bottom:8px;">पेमेंट करने के बाद नीचे डिटेल्स भरें (तुरंत आपका Paid Sensi अनलॉक होगा):</div>
           <div class="field">
             <label for="paidDeviceInput">अपना मोबाइल नाम और RAM लिखें</label>
             <input type="text" id="paidDeviceInput" placeholder="जैसे: OPPO K12 8GB / Redmi Note 13 / iPhone" />
@@ -830,15 +968,18 @@ Drag Style  : Smooth Straight / J-Drag (Chest ke neeche se)
             <label for="paidUtrInput">12-अंकों का UTR / Transaction ID</label>
             <input type="text" id="paidUtrInput" placeholder="पेमेंट के बाद मिला 12-अंकों का UTR नंबर डालें" maxlength="24" />
           </div>
-          <button type="button" class="hbtn hbtn-gold" onclick="confirmPaidSensi()">✅ पेमेंट हो गया — Paid Sensi अनलॉक करें</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="confirmPaidSensi('${plan.id}')">✅ ₹${plan.price} पेमेंट हो गया — Paid Sensi अनलॉक करें</button>
           <div id="paidErrMsg" style="margin-top:8px;font-size:12px;color:#ff9ab2;"></div>
         </div>
 
-        ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
+        ${backBtnHtml("renderPaidPlans()", "↩️ Back to Paid Sensi Plans")}
       `;
     }
 
-    window.confirmPaidSensi = async function () {
+    window.confirmPaidSensi = async function (planId) {
+      const plan = PAID_PLANS.find((x) => x.id === planId);
+      if (!plan) return;
+
       const devEl = document.getElementById("paidDeviceInput");
       const utrEl = document.getElementById("paidUtrInput");
       const errEl = document.getElementById("paidErrMsg");
@@ -858,31 +999,61 @@ Drag Style  : Smooth Straight / J-Drag (Chest ke neeche se)
 
       const records = getPaidRecords();
       records[currentUserEmail] = {
+        planId: plan.id,
+        planTitle: plan.title,
+        amount: plan.price,
         device,
         utr,
-        amount: PAID_SENSI_PRICE,
         paidAt: new Date().toISOString()
       };
       localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(records));
 
       await sendNotification(
-        "₹99 Paid Sensi खरीदा गया",
+        `₹${plan.price} Paid Sensi खरीदा गया (${plan.badge})`,
         currentUserEmail,
-        `Amount: ₹${PAID_SENSI_PRICE} | Device: ${device} | UTR: ${utr}`
+        `Plan: ${plan.title} | Amount: ₹${plan.price} | Device: ${device} | UTR: ${utr}`
       );
 
-      showToast("Paid VIP Sensi अनलॉक हो गया!");
+      showToast(`₹${plan.price} Paid VIP Sensi अनलॉक हो गया!`);
       updateRankDisplay();
-      renderPaidSensi();
+      renderPaidSensiUnlocked();
     };
 
-    window.resetPaidDemo = function () {
-      const records = getPaidRecords();
-      delete records[currentUserEmail];
-      localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(records));
-      updateRankDisplay();
-      renderPaidSensi();
-    };
+    function renderPaidSensiUnlocked() {
+      const userPaid = getPaidRecords()[currentUserEmail];
+      if (!userPaid) return renderPaidPlans();
+      const plan = PAID_PLANS.find((x) => x.id === userPaid.planId) || PAID_PLANS[2];
+      const copyStr = `${plan.title} (${userPaid.device}) | Gen:${plan.gen} Red:${plan.red} 2X:${plan.x2} 4X:${plan.x4} Snip:${plan.snip} Free:${plan.free} | DPI:${plan.dpi} | Fire:${plan.fire}`;
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">👑 ${plan.title} — UNLOCKED ✅</div>
+        <div class="card-box">
+          <strong>▸ Member:</strong> ${currentUserEmail}<br />
+          <strong>▸ Plan:</strong> ${plan.title} (₹${plan.price})<br />
+          <strong>▸ Selected Device:</strong> ${userPaid.device}<br />
+          <strong>▸ Payment Ref (UTR):</strong> ${userPaid.utr}<br />
+          <strong>▸ Status:</strong> <span style="color:var(--green);font-weight:800;">ACTIVE VIP SENSI</span>
+        </div>
+        <div class="sensi-block">🔥 1. ${plan.badge} ONE-TAP HEADSHOT SET (${userPaid.device})
+General     : ${plan.gen}
+Red Dot     : ${plan.red}
+2X Scope    : ${plan.x2}
+4X Scope    : ${plan.x4}
+Sniper Scope: ${plan.snip}
+Free Look   : ${plan.free}
+Fire Button : ${plan.fire}  |  Recommended DPI: ${plan.dpi}
+
+⚡ 2. FAST GLOO WALL & ZERO RECOIL TUNING
+• Bonus Pack  : ${plan.bonus}
+• Drag Style  : Smooth Straight / J-Drag (Chest ke neeche se)
+• Pointer Speed : Full (Max) | Touch & Hold Delay : Short</div>
+        <div class="menu-stack" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-gold" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Paid VIP Sensi Copy Karein</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderPaidPlans()">🔄 दूसरा प्लान या नया डिवाइस चुनें</button>
+        </div>
+        ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
+      `;
+    }
 
     function renderDeviceMenu() {
       viewContainer.innerHTML = `
@@ -1006,13 +1177,14 @@ Free Look   : ${prof.acc.free}
     }
 
     function renderVipPass() {
+      const rec = getPaidRecords()[currentUserEmail];
       viewContainer.innerHTML = `
         <div class="panel-title">🏆 VIP Pass & Benefits (ROYAL CARD)</div>
         <div class="card-box">
           ▸ Member : ${currentUserEmail}<br />
-          ▸ Rank   : ${hasPaidSensi(currentUserEmail) ? "👑 PAID SENSI VIP" : "IMPERIAL VIP"}<br />
+          ▸ Rank   : ${rec ? `👑 PAID ₹${rec.amount} VIP` : "IMPERIAL VIP"}<br />
           ▸ Tier   : 💎 IMPERIAL ROYAL VIP<br />
-          ▸ Perks  : With DPI & Without DPI Sensi, ₹99 Paid VIP Sensi Pack, APK Vault Access
+          ▸ Perks  : With DPI & Without DPI Sensi, ₹25–₹350 Paid VIP Sensi Store, APK Vault Access
         </div>
         ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
       `;
@@ -1044,11 +1216,12 @@ Free Look   : ${prof.acc.free}
     }
 
     function renderProfile() {
+      const rec = getPaidRecords()[currentUserEmail];
       viewContainer.innerHTML = `
         <div class="panel-title">👤 My Profile (IMPERIAL MEMBER)</div>
         <div class="card-box">
           ▸ Gmail      : ${currentUserEmail}<br />
-          ▸ Paid Sensi : ${hasPaidSensi(currentUserEmail) ? "Unlocked ✅" : "Not Purchased (₹99)"}<br />
+          ▸ Paid Sensi : ${rec ? `${rec.planTitle} (Unlocked ✅)` : "Not Purchased (₹25 – ₹350)"}<br />
           ▸ Status     : Verified Session Active<br />
           ▸ Alerts     : Enabled via ${ADMIN_ALERT_EMAIL}
         </div>
