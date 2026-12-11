@@ -221,6 +221,24 @@
       text-decoration: none;
       display: inline-block;
       color: #fff;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .hbtn:active { transform: scale(0.99); }
+
+    .hbtn-premium {
+      background: linear-gradient(135deg, #fff0a8, var(--gold), var(--gold-2));
+      color: #140e00;
+      border: 1px solid rgba(255, 243, 176, 0.85);
+      box-shadow: 0 10px 26px rgba(255, 179, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.3px;
+    }
+
+    .hbtn-secret {
+      background: linear-gradient(135deg, #2b1600, #5c3200, #2b1600);
+      color: #ffe58f;
+      border: 1px solid rgba(255, 213, 79, 0.65);
+      box-shadow: 0 10px 26px rgba(255, 179, 0, 0.22);
     }
 
     .hbtn-primary { background: linear-gradient(90deg, #1565c0, #00b0ff); }
@@ -237,6 +255,28 @@
       margin-top: 10px;
       font-size: 13px;
       line-height: 1.65;
+    }
+
+    .secret-vault-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(36, 22, 4, 0.96), rgba(10, 14, 26, 0.98));
+      border: 1px solid rgba(255, 213, 79, 0.6);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(255, 213, 79, 0.08);
+    }
+
+    .secret-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      margin-bottom: 8px;
     }
 
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
@@ -269,10 +309,11 @@
 
     .qr-wrap {
       text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.14), rgba(5, 9, 18, 0.95));
-      border: 2px solid rgba(255, 213, 79, 0.55);
-      border-radius: 20px;
-      padding: 18px 16px;
+      background: linear-gradient(165deg, rgba(28, 22, 8, 0.96), rgba(7, 11, 22, 0.98));
+      border: 2px solid rgba(255, 213, 79, 0.72);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 213, 79, 0.14);
+      border-radius: 22px;
+      padding: 20px 16px;
       margin: 12px 0;
     }
 
@@ -283,13 +324,14 @@
       border-radius: 18px;
       border: 3px solid var(--gold);
       margin: 10px auto;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     .qr-img { width: 240px; max-width: 100%; height: auto; display: block; border-radius: 10px; }
 
     .price-badge {
       display: inline-block;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      background: linear-gradient(90deg, #fff0a8, var(--gold), var(--gold-2));
       color: #140e00;
       font-weight: 900;
       font-size: 14px;
@@ -395,8 +437,9 @@
     const SECRET_SALT = "H4X_ROYAL_9921";
 
     const QR_IMAGE_PATH = "qr.jpg";
-    const UPI_ID = "9135382402@ibl";
-    const UPI_PAYEE_NAME = "H4X VIP STORE";
+    const PREMIUM_UPI_ID = "9135382402@ibl";
+    const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
+    const UPI_PAYEE_NAME = "H4X IMPERIAL VIP";
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
@@ -429,6 +472,27 @@
       { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹300 वाली Emperor Sensi खुलेगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
       { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹350 वाली Immortal Legend Sensi खुलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
+
+    const SECRET_PREMIUM_599 = {
+      id: "p599",
+      price: 599,
+      badge: "SECRET VAULT • ₹599",
+      title: "₹599 — Secret Phantom Headshot Sensi",
+      desc: "गुप्त प्रीमियम कॉन्फ़िग—₹599 पेमेंट के बाद UTR डालने पर ही यह सीक्रेट Sensi खुलेगी।",
+      gen: 200,
+      red: 200,
+      x2: 199,
+      x4: 197,
+      snip: 190,
+      free: 200,
+      dpi: "650 / Custom Secret",
+      fire: "49%",
+      bonus: "Secret Micro-Drag + Instant Head Lock Vault (₹599)"
+    };
+
+    function getAllPlans() {
+      return [...PAID_PLANS, SECRET_PREMIUM_599];
+    }
 
     let mode = "login";
     let currentUserEmail = "";
@@ -655,9 +719,10 @@
       const unlocked = recs[currentUserEmail];
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Free Sensi, Frequency, CapCut या VIP स्टोर।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Secret ₹599 Vault, Free Sensi, Frequency या VIP स्टोर।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-gold" onclick="renderPaidPlans()">💰 Paid Sensi (₹25 – ₹350 • QR + UTR)</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Premium UPI)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Secret Sensi ₹599 (Classified Vault)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title} • UTR ${unlocked.utr})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
@@ -680,14 +745,26 @@
             <div class="plan-name">${p.title}</div>
             <div class="plan-desc">${p.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-gold" onclick="openQrPayment('${p.id}')">₹${p.price} पे करें और UTR डालें</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} Premium Pay & UTR</button>
         </div>
       `).join("");
 
       viewContainer.innerHTML = `
-        <div class="panel-title">💰 PAID SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">जिस अमाउंट (जैसे ₹25) पर क्लिक करेंगे, पहले पेमेंट करें, फिर उसी पेमेंट का UTR नंबर डालेंगे तभी उस प्लान की Sensi खुलेगी।</div>
+        <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
+        <div class="panel-sub">जिस अमाउंट पर क्लिक करेंगे, पहले प्रीमियम UPI से पेमेंट करें, फिर उसी पेमेंट का 12-अंकों का UTR नंबर डालेंगे तभी उस प्लान की Sensi खुलेगी।</div>
         <div class="plan-grid">${cardsHtml}</div>
+
+        <div class="secret-vault-box">
+          <div class="secret-pill">🔒 CLASSIFIED • SECRET TIER</div>
+          <div class="plan-top">
+            <span class="plan-price" style="font-size:22px;">₹${SECRET_PREMIUM_599.price}</span>
+            <span class="plan-tag" style="background:rgba(255,213,79,0.18);color:var(--gold);border-color:rgba(255,213,79,0.5);">SECRET PREMIUM</span>
+          </div>
+          <div class="plan-name" style="font-size:16px;margin-top:8px;">${SECRET_PREMIUM_599.title}</div>
+          <div class="plan-desc" style="margin-bottom:12px;">${SECRET_PREMIUM_599.desc}</div>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Unlock Secret ₹599 Sensi (Pay & Enter UTR)</button>
+        </div>
+
         <div style="margin-top:14px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
@@ -695,30 +772,31 @@
     }
 
     function openQrPayment(planId) {
-      selectedPlan = PAID_PLANS.find(x => x.id === planId) || PAID_PLANS[0];
+      selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
+      const isSecret = selectedPlan.id === "p599";
       try {
         const cnt = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
         localStorage.setItem(PAID_CLICK_COUNT_KEY, String(cnt));
       } catch (e) {}
       notifyAdmin("Paid Plan Selected", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
 
-      const upiIntent = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${selectedPlan.price}&cu=INR`;
+      const upiIntent = `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${selectedPlan.price}&cu=INR`;
 
       viewContainer.innerHTML = `
-        <div class="panel-title">📲 STEP 1: PAY ₹${selectedPlan.price} • STEP 2: ENTER UTR</div>
+        <div class="panel-title">${isSecret ? "🔒 SECRET ₹599 PREMIUM PAYMENT" : "👑 PREMIUM UPI & QR SCANNER"}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले QR स्कैन करके या UPI ID <b>${UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पे करें, फिर पेमेंट के बाद मिला 12-अंकों का <b>UTR नंबर</b> नीचे डालें।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पे करें, फिर पेमेंट के बाद मिला 12-अंकों का <b>UTR नंबर</b> नीचे डालें।</div>
           <div class="qr-frame">
             <img src="${QR_IMAGE_PATH}" alt="Payment QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
           </div>
-          <div id="qrErrBox" class="auth-msg err hidden">⚠️ ${QR_IMAGE_PATH} लोड नहीं हो पाई—कृपया GitHub रिपॉजिटरी में qr.jpg अपलोड चेक करें या नीचे UPI ID से पेमेंट करें।</div>
-          <div class="card-box" style="text-align:left;">
-            <div><b>UPI ID:</b> <span style="color:var(--cyan);">${UPI_ID}</span></div>
-            <div><b>Pay Amount:</b> <span style="color:var(--gold);">₹${selectedPlan.price}</span></div>
+          <div id="qrErrBox" class="auth-msg err hidden">⚠️ ${QR_IMAGE_PATH} लोड नहीं हो पाई—कृपया GitHub रिपॉजिटरी में qr.jpg अपलोड चेक करें या नीचे प्रीमियम UPI ID से पेमेंट करें।</div>
+          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
+            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
+            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
             <div class="grid-2" style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-ghost" onclick="copyText('${UPI_ID}')">📋 Copy UPI ID</button>
-              <a class="hbtn hbtn-primary" href="${upiIntent}">📱 UPI ऐप खोलें</a>
+              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy Premium UPI</button>
+              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Open Premium UPI App</a>
             </div>
           </div>
         </div>
@@ -728,7 +806,7 @@
             <label for="utrInput">पेमेंट के बाद आया 12-Digit UTR नंबर डालें (केवल ₹${selectedPlan.price} प्लान के लिए)</label>
             <input type="text" id="utrInput" maxlength="12" inputmode="numeric" placeholder="पेमेंट के बाद मिला UTR नंबर यहाँ दर्ज करें" />
           </div>
-          <button type="button" class="hbtn hbtn-success" onclick="verifyAndUnlockSensi()">✅ UTR वेरिफ़ाई करके ₹${selectedPlan.price} Sensi खोलें</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="verifyAndUnlockSensi()">👑 UTR वेरिफ़ाई करके ₹${selectedPlan.price} Sensi खोलें</button>
           <div id="payVerifyMsg" class="auth-msg"></div>
         </div>
 
@@ -778,15 +856,15 @@
     function renderUnlockedSensiView() {
       const recs = getPaidRecords();
       const rec = recs[currentUserEmail];
-      const plan = PAID_PLANS.find(p => p.id === (rec && rec.planId)) || selectedPlan;
+      const plan = getAllPlans().find(p => p.id === (rec && rec.planId)) || selectedPlan;
       const textOut = formatPaidSensi(plan, rec && rec.utr);
 
       viewContainer.innerHTML = `
-        <div class="panel-title">🔓 UNLOCKED PAID SENSITIVITY (${plan.title})</div>
+        <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
         <div class="panel-sub">आपका पेमेंट UTR सेव हो चुका है। नीचे केवल इसी प्लान (₹${plan.price}) की Sensi दी गई है।</div>
         <div class="sensi-block" id="paidSensiText">${textOut}</div>
         <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-gold" onclick="copyText(document.getElementById('paidSensiText').innerText)">📋 Copy Paid Sensi</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('paidSensiText').innerText)">👑 Copy Unlocked Sensi</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
         </div>
       `;
@@ -823,7 +901,7 @@
       document.getElementById("freePresetBox").innerHTML = `
         <div class="sensi-block" id="freeOutBlock">${txt}</div>
         <div style="margin-top:10px;">
-          <button type="button" class="hbtn hbtn-primary" onclick="copyText(document.getElementById('freeOutBlock').innerText)">📋 Copy ${item.label} Sensi</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('freeOutBlock').innerText)">👑 Copy ${item.label} Sensi</button>
         </div>
       `;
     }
@@ -835,7 +913,7 @@
         <div class="panel-title">🖥️ DISPLAY FREQUENCY (Hz)</div>
         <div class="panel-sub">अपनी डिस्प्ले रिफ्रेश रेट चुनें:</div>
         <div class="grid-2">
-          ${rates.map(r => `<button type="button" class="hbtn ${cur === r ? "hbtn-gold" : "hbtn-ghost"}" onclick="setFrequency('${r}'); renderFrequencyView();">${r}</button>`).join("")}
+          ${rates.map(r => `<button type="button" class="hbtn ${cur === r ? "hbtn-premium" : "hbtn-ghost"}" onclick="setFrequency('${r}'); renderFrequencyView();">${r}</button>`).join("")}
         </div>
         <div class="card-box">
           <div><b>Selected Frequency:</b> <span style="color:var(--cyan);">${cur}</span></div>
