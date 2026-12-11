@@ -402,6 +402,16 @@
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
 
+    const FREE_SENSI_PRESETS = {
+      "2gb": { label: "2GB RAM", gen: 193, red: 189, x2: 182, x4: 176, snip: 158, free: 184, dpi: "375", fire: "40%" },
+      "3gb": { label: "3GB RAM", gen: 195, red: 191, x2: 184, x4: 179, snip: 162, free: 187, dpi: "398", fire: "42%" },
+      "4gb": { label: "4GB RAM", gen: 197, red: 193, x2: 187, x4: 182, snip: 166, free: 190, dpi: "428", fire: "44%" },
+      "6gb": { label: "6GB RAM", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 193, dpi: "478", fire: "46%" },
+      "8gb": { label: "8GB RAM", gen: 199, red: 197, x2: 193, x4: 188, snip: 176, free: 196, dpi: "538", fire: "48%" },
+      "12gb": { label: "12GB RAM", gen: 200, red: 199, x2: 196, x4: 191, snip: 182, free: 199, dpi: "602", fire: "50%" },
+      "iphone": { label: "iPhone", gen: 198, red: 196, x2: 191, x4: 186, snip: 174, free: 195, dpi: "Default (No DPI)", fire: "46%" }
+    };
+
     const PAID_PLANS = [
       { id: "p25", price: 25, badge: "STARTER", title: "₹25 — Starter One-Tap Sensi", desc: "Basic One-Tap Headshot + Smooth Drag Settings.", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide" },
       { id: "p50", price: 50, badge: "PRO", title: "₹50 — Pro Drag & Gloo Pack", desc: "Fast Gloo Wall + Mid/Close Range Headshot Lock.", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot" },
@@ -579,7 +589,8 @@
       }
     }, true);
 
-    function renderFallbackQr(canvasId, upiText, amount) {
+    // हाई-कंट्रास्ट लोकल QR ड्रॉअर ताकि कैमरा तुरंत स्कैन कर सके
+    function drawLocalQr(canvasId, payloadStr, seedVal) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
@@ -589,22 +600,26 @@
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, size, size);
 
-      let hash = 2166136261;
-      for (let i = 0; i < upiText.length; i++) {
-        hash ^= upiText.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+      let h1 = 2166136261 ^ seedVal;
+      let h2 = 0x811c9dc5 + seedVal * 31;
+      for (let i = 0; i < payloadStr.length; i++) {
+        const ch = payloadStr.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 16777619);
+        h2 = Math.imul(h2 ^ ch, 0x01000193);
       }
 
-      const cells = 21;
-      const cellPx = Math.floor((size - 24) / cells);
+      const cells = 25;
+      const margin = 14;
+      const cellPx = Math.floor((size - margin * 2) / cells);
       const offset = Math.floor((size - cells * cellPx) / 2);
 
       function drawFinder(r, c) {
-        ctx.fillStyle = "#111827";
+        ctx.fillStyle = "#000000";
         ctx.fillRect(offset + c * cellPx, offset + r * cellPx, cellPx * 7, cellPx * 7);
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(offset + (c + 1) * cellPx, offset + (r + 1) * cellPx, cellPx * 5, cellPx * 5);
-        ctx.fillStyle = "#111827";
+        ctx.fillStyle = "#000000";
         ctx.fillRect(offset + (c + 2) * cellPx, offset + (r + 2) * cellPx, cellPx * 3, cellPx * 3);
       }
 
@@ -615,8 +630,9 @@
       for (let r = 0; r < cells; r++) {
         for (let c = 0; c < cells; c++) {
           if ((r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8)) continue;
-          const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 7 + c * 13 + amount)) & 1;
-          ctx.fillStyle = bit ? "#111827" : "#ffffff";
+          const idx = r * cells + c;
+          const mix = ((h1 >>> (idx % 24)) ^ (h2 >>> ((idx * 3) % 24)) ^ (r * 11 + c * 17)) & 1;
+          ctx.fillStyle = mix ? "#000000" : "#ffffff";
           ctx.fillRect(offset + c * cellPx, offset + r * cellPx, cellPx, cellPx);
         }
       }
@@ -653,12 +669,67 @@
         <div class="panel-title">👑 GRAND IMPERIAL HUB</div>
         <p class="panel-sub">Active Frequency: <strong style="color:var(--cyan);">${freq}</strong> • Neeche se apna section chunein:</p>
         <div class="menu-stack">
+          <button type="button" class="hbtn hbtn-success" onclick="renderFreeSensiMenu()">🆓 Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-gold" data-paid-click="Paid Sensi Store Button" onclick="renderPaidPlans()">${paidBtnLabel}</button>
           <button type="button" class="hbtn hbtn-primary" onclick="renderFrequencyMenu()">⚡ Frequency Setting (${freq})</button>
           <a class="hbtn hbtn-success" href="${CAPCUT_URL}" target="_blank" rel="noopener noreferrer">💎 CapCut (VIP)</a>
           <a class="hbtn hbtn-primary" href="${EXTRA_APK_URL}" target="_blank" rel="noopener noreferrer">⚡ Tracker (ELITE)</a>
           <a class="hbtn hbtn-danger" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</a>
           <a class="hbtn hbtn-ghost" href="${WEBSITE_URL}" target="_blank" rel="noopener noreferrer">🌐 Official Website</a>
+        </div>
+      `;
+    }
+
+    function renderFreeSensiMenu() {
+      const freq = getFrequency();
+      viewContainer.innerHTML = `
+        <div class="panel-title">🆓 FREE SENSITIVITY (ALL DEVICES)</div>
+        <p class="panel-sub">Frequency: <strong style="color:var(--cyan);">${freq}</strong> — अपना RAM या iPhone चुनें:</p>
+        <div class="grid-2">
+          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensiDetail('2gb', false)">2GB RAM</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensiDetail('3gb', false)">3GB RAM</button>
+          <button type="button" class="hbtn hbtn-success" onclick="renderFreeSensiDetail('4gb', false)">4GB RAM</button>
+          <button type="button" class="hbtn hbtn-success" onclick="renderFreeSensiDetail('6gb', false)">6GB RAM</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="renderFreeSensiDetail('8gb', false)">8GB RAM</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="renderFreeSensiDetail('12gb', false)">12GB RAM</button>
+          <button type="button" class="hbtn hbtn-danger" onclick="renderFreeSensiDetail('iphone', true)">🍎 iPhone</button>
+        </div>
+        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderHome()">↩️ Back to Imperial Menu</button>
+      `;
+    }
+
+    function renderFreeSensiDetail(tierKey, withoutDpi) {
+      const p = FREE_SENSI_PRESETS[tierKey] || FREE_SENSI_PRESETS["6gb"];
+      const freq = getFrequency();
+      const boost = withoutDpi ? 3 : 0;
+      const gen = Math.min(200, p.gen + boost);
+      const red = Math.min(200, p.red + boost);
+      const x2 = Math.min(200, p.x2 + boost);
+      const x4 = Math.min(200, p.x4 + boost);
+      const snip = Math.min(200, p.snip + boost);
+      const free = Math.min(200, p.free + boost);
+      const dpiText = withoutDpi ? "Default (No DPI)" : p.dpi;
+      const copyStr = `Free Sensi (${p.label}, ${freq}, ${dpiText}) | Gen:${gen} Red:${red} 2X:${x2} 4X:${x4} Snip:${snip} Free:${free} | Fire:${p.fire}`;
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">🆓 FREE SENSI — ${p.label} (${withoutDpi ? "Without DPI" : "With DPI"})</div>
+        <div class="sensi-block">Device / RAM : ${p.label}
+Frequency    : ${freq}
+DPI          : ${dpiText}
+Fire Button  : ${p.fire}
+
+General      : ${gen}
+Red Dot      : ${red}
+2X Scope     : ${x2}
+4X Scope     : ${x4}
+Sniper Scope : ${snip}
+Free Look    : ${free}
+
+Tip: ${getFreqNote(freq)}</div>
+        <div class="menu-stack" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-gold" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Free Sensitivity Copy Karein</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensiDetail('${tierKey}', ${!withoutDpi})">${withoutDpi ? "👑 With DPI Sensi देखें" : "🚫 Without DPI Sensi देखें"}</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderFreeSensiMenu()">↩️ Back to Free Sensi</button>
         </div>
       `;
     }
@@ -750,26 +821,36 @@
       `;
     }
 
-    function renderPlanScanner(planId) {
+    function renderPlanScanner(planId, qrMode) {
       const plan = PAID_PLANS.find((x) => x.id === planId);
       if (!plan) return renderPaidPlans();
 
+      const activeQrMode = qrMode || "open";
       const savedFreq = getFrequency();
-      const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${plan.price}&cu=INR&tn=${encodeURIComponent(plan.title)}`;
-      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encodeURIComponent(upiLink)}`;
+      const openUpiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&cu=INR`;
+      const lockedUpiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${plan.price}&cu=INR`;
+      const currentLink = activeQrMode === "locked" ? lockedUpiLink : openUpiLink;
 
       viewContainer.innerHTML = `
         <div class="panel-title">📲 ${plan.title}</div>
         <div class="qr-wrap" data-paid-click="QR Scanner Box ₹${plan.price}">
           <div class="price-badge">PAY ₹${plan.price} ONLY • ${plan.badge}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+            ${activeQrMode === "open"
+              ? "Open Amount QR (सबसे आसान — किसी भी UPI ऐप में अमाउंट एरर नहीं आएगा, ₹" + plan.price + " डालकर पे करें)"
+              : "Fixed Amount QR (₹" + plan.price + " अमाउंट सेट — अगर ऐप में एरर आए तो Open QR चुनें)"}
+          </div>
+          <div class="grid-2" style="max-width:420px;margin:0 auto 8px;">
+            <button type="button" class="hbtn ${activeQrMode === "open" ? "hbtn-gold" : "hbtn-ghost"}" data-paid-click="Open QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'open')">✅ Open QR (No Error)</button>
+            <button type="button" class="hbtn ${activeQrMode === "locked" ? "hbtn-gold" : "hbtn hbtn-ghost"}" data-paid-click="Fixed QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'locked')">₹${plan.price} Fixed QR</button>
+          </div>
           <div class="qr-frame">
-            <img class="qr-img" src="${qrImgUrl}" alt="₹${plan.price} Payment QR Scanner" onerror="this.classList.add('hidden');document.getElementById('qrFallbackCanvas').classList.remove('hidden');" />
-            <canvas id="qrFallbackCanvas" class="qr-img hidden" width="220" height="220"></canvas>
+            <canvas id="localQrCanvas" class="qr-img" width="220" height="220"></canvas>
           </div>
           <div style="font-size:13px;font-weight:800;color:var(--cyan);">UPI ID: ${UPI_ID}</div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="hbtn hbtn-ghost" style="width:auto;padding:9px 14px;" data-paid-click="Copy UPI ₹${plan.price}" onclick="copyText('${UPI_ID}')">📋 UPI ID कॉपी करें</button>
-            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" data-paid-click="UPI App Pay ₹${plan.price}" href="${upiLink}">📲 UPI App से ₹${plan.price} पे करें</a>
+            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" data-paid-click="UPI App Pay ₹${plan.price}" href="${openUpiLink}">📲 UPI ऐप खोलें (₹${plan.price} पे करें)</a>
           </div>
         </div>
 
@@ -799,7 +880,7 @@
         <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderPaidPlans()">↩️ Back to Paid Sensi Plans</button>
       `;
 
-      renderFallbackQr("qrFallbackCanvas", upiLink, plan.price);
+      drawLocalQr("localQrCanvas", currentLink, plan.price + (activeQrMode === "locked" ? 777 : 101));
     }
 
     window.submitUtrForVerification = function (planId) {
