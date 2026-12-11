@@ -187,6 +187,15 @@
       gap: 10px;
     }
 
+    .card-top-video {
+      width: 100%;
+      height: 175px;
+      border: 1.5px solid rgba(255, 213, 79, 0.45);
+      border-radius: 12px;
+      background: #050912;
+      margin-bottom: 8px;
+    }
+
     .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .plan-price { font-size: 20px; font-weight: 900; color: var(--gold); }
     .plan-tag {
@@ -294,15 +303,6 @@
       background: #050912;
     }
 
-    .panel-top-video {
-      width: 100%;
-      height: 250px;
-      border: 2px solid rgba(255, 213, 79, 0.55);
-      border-radius: 16px;
-      background: #050912;
-      margin-bottom: 12px;
-    }
-
     .toast {
       position: fixed;
       bottom: 18px;
@@ -351,7 +351,7 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v13";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v14";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
@@ -367,7 +367,6 @@
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
     const PANEL_SHOP_URL = "https://t.me/abhi_panelshop_bot";
     const PANEL_CHANNEL_URL = "https://t.me/join_pannel_shop";
-    const PANEL_TOP_VIDEO_PREVIEW = "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/preview";
 
     function buildUpiIntentUrl(amount) {
       return `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
@@ -388,9 +387,30 @@
     };
 
     const PANEL_TIERS = [
-      { id: "panel1550", price: 1550, badge: "₹1550 PANEL", title: "₹1550 — यह पैनल मिलेगा", desc: "₹1550 वाला प्रीमियम पैनल पैक। नीचे QR कोड और UPI से ₹1550 पेमेंट करें।" },
-      { id: "panel200", price: 200, badge: "₹200 PANEL", title: "₹200 — यह पैनल मिलेगा", desc: "₹200 वाला पैनल पैक। नीचे QR कोड और UPI से ₹200 पेमेंट करें।" },
-      { id: "panel30", price: 30, badge: "₹30 PANEL", title: "₹30 — यह पैनल मिलेगा", desc: "₹30 वाला स्टार्टर पैनल पैक। नीचे QR कोड और UPI से ₹30 पेमेंट करें।" }
+      {
+        id: "panel1550",
+        price: 1550,
+        badge: "₹1550 PANEL",
+        title: "₹1550 — यह पैनल मिलेगा",
+        desc: "₹1550 वाला प्रीमियम पैनल पैक। नीचे QR कोड और UPI से ₹1550 पेमेंट करें।",
+        videoPreview: "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/preview"
+      },
+      {
+        id: "panel200",
+        price: 200,
+        badge: "₹200 PANEL",
+        title: "₹200 — यह पैनल मिलेगा",
+        desc: "₹200 वाला पैनल पैक। नीचे QR कोड और UPI से ₹200 पेमेंट करें।",
+        videoPreview: "https://drive.google.com/file/d/18sefkl8vVvY3TYC2goZVxHl0QYvg472C/preview"
+      },
+      {
+        id: "panel30",
+        price: 30,
+        badge: "₹30 PANEL",
+        title: "₹30 — यह पैनल मिलेगा",
+        desc: "₹30 वाला स्टार्टर पैनल पैक। नीचे QR कोड और UPI से ₹30 पेमेंट करें।",
+        videoPreview: "https://drive.google.com/file/d/1Gl3gGf__bfNI2mx1w8nIgmNr9IYCi56L/preview"
+      }
     ];
 
     const RESELLER_PLANS = [
@@ -731,6 +751,7 @@
       const cardsHtml = PANEL_TIERS.map(p => `
         <div class="plan-card">
           <div>
+            <iframe src="${p.videoPreview}" class="card-top-video" allow="autoplay"></iframe>
             <div class="plan-top">
               <span class="plan-price">₹${p.price}</span>
               <span class="plan-tag">${p.badge}</span>
@@ -744,9 +765,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">🎛️ PANEL STORE</div>
-        <div class="panel-sub">ऊपर वीडियो देखें और नीचे से ₹1550, ₹200 या ₹30 वाला पैनल चुनें—क्लिक करते ही नीचे QR कोड और पैसा आ जाएगा।</div>
-
-        <iframe src="${PANEL_TOP_VIDEO_PREVIEW}" class="panel-top-video" allow="autoplay"></iframe>
+        <div class="panel-sub">हर पैनल कार्ड के ऊपर वीडियो देखें और नीचे से ₹1550, ₹200 या ₹30 वाला पैनल चुनें—क्लिक करते ही नीचे QR कोड और पैसा आ जाएगा।</div>
 
         <div class="plan-grid">${cardsHtml}</div>
 
