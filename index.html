@@ -106,7 +106,7 @@
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: #e6ecf8; margin-bottom: 6px; }
 
-    .field input {
+    .field input, .field select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -118,7 +118,7 @@
       font-family: inherit;
     }
 
-    .field input:focus {
+    .field input:focus, .field select:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.15);
     }
@@ -207,6 +207,7 @@
     .panel-title { font-size: 16px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
     .panel-sub { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
     .menu-stack { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 
     .hbtn {
       width: 100%;
@@ -364,7 +365,10 @@
       <div class="topbar">
         <div>
           <div class="brand-title">GRAND IMPERIAL HUB</div>
-          <div class="brand-sub">Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span></div>
+          <div class="brand-sub">
+            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span> •
+            Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
+          </div>
         </div>
         <div class="user-chip">
           <span id="activeUserEmail" class="user-email-badge"></span>
@@ -386,11 +390,11 @@
     const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v3";
     const USED_UTRS_STORAGE_KEY = "h4x_royal_used_utrs_v1";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
+    const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
-    // हर यूज़र के लिए अनोखा Unlock Code बनाने का फ़ॉर्मूला (आप अपने हिसाब से SECRET_SALT बदल सकते हैं)
     const SECRET_SALT = "H4X_ROYAL_9921";
 
-    const UPI_ID = "YOUR_UPI_ID@okicici";
+    const UPI_ID = "9135382402@ibl";
     const UPI_PAYEE_NAME = "H4X VIP STORE";
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
@@ -422,6 +426,7 @@
     const authMsg = document.getElementById("authMsg");
     const activeUserEmail = document.getElementById("activeUserEmail");
     const userRankBadge = document.getElementById("userRankBadge");
+    const userFreqBadge = document.getElementById("userFreqBadge");
     const logoutBtn = document.getElementById("logoutBtn");
     const viewContainer = document.getElementById("viewContainer");
     const toastEl = document.getElementById("toast");
@@ -485,11 +490,28 @@
       localStorage.setItem(USED_UTRS_STORAGE_KEY, JSON.stringify(arr));
     }
 
+    function getFrequency() {
+      try { return localStorage.getItem(FREQ_STORAGE_KEY) || "120Hz"; } catch (e) { return "120Hz"; }
+    }
+
+    function setFrequency(val) {
+      const clean = (val || "120Hz").trim();
+      try { localStorage.setItem(FREQ_STORAGE_KEY, clean); } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    function getFreqNote(freq) {
+      const num = parseInt(freq, 10) || 120;
+      if (num <= 60) return "60Hz Standard: हल्का और स्थिर upward drag रखें।";
+      if (num <= 90) return "90Hz Smooth: medium-fast drag और quick gloo wall timing रखें।";
+      if (num <= 120) return "120Hz High: तेज़ one-tap flick और instant gloo wall cancel रखें।";
+      return `${num}Hz Ultra: ultra-fast touch response—over-drag से बचें।`;
+    }
+
     function isValidGmail(email) {
       return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
     }
 
-    // 12 अंकों का strict numeric UTR चेक + fake pattern (000000000000, 111111111111, 123456789012) ब्लॉक
     function isStrictValidUtr(utr) {
       if (!/^\d{12}$/.test(utr)) return false;
       if (/^(\d)\1{11}$/.test(utr)) return false;
@@ -497,7 +519,6 @@
       return true;
     }
 
-    // किसी खास UTR + Plan के लिए Admin Unlock Code निकालना (Gmail अलर्ट में आपको भी दिखेगा)
     function computeUnlockCode(utr, planId) {
       const raw = `${SECRET_SALT}:${utr}:${planId}`;
       let h = 2166136261;
@@ -546,7 +567,7 @@
       sendNotification(
         `Paid Sensi Click #${count} (${labelText})`,
         currentUserEmail || "Guest User",
-        `Click Count: ${count} | Button: ${labelText}`
+        `Click Count: ${count} | Button: ${labelText} | Freq: ${getFrequency()}`
       );
     }
 
@@ -601,7 +622,7 @@
       }
     }
 
-    function updateRankDisplay() {
+    function updateHeaderBadges() {
       if (userRankBadge) {
         const rec = getPaidRecords()[currentUserEmail];
         if (rec && rec.verified) {
@@ -612,11 +633,15 @@
           userRankBadge.textContent = "IMPERIAL VIP";
         }
       }
+      if (userFreqBadge) {
+        userFreqBadge.textContent = getFrequency();
+      }
     }
 
     function renderHome() {
-      updateRankDisplay();
+      updateHeaderBadges();
       const rec = getPaidRecords()[currentUserEmail];
+      const freq = getFrequency();
       let paidBtnLabel = "🔥 Paid Sensi Store (₹25 – ₹350 PLANS) 👑";
       if (rec && rec.verified) {
         paidBtnLabel = `👑 Paid Sensi (₹${rec.amount} UNLOCKED ✅)`;
@@ -626,9 +651,10 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL HUB</div>
-        <p class="panel-sub">Neeche se apna section chunein:</p>
+        <p class="panel-sub">Active Frequency: <strong style="color:var(--cyan);">${freq}</strong> • Neeche se apna section chunein:</p>
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-gold" data-paid-click="Paid Sensi Store Button" onclick="renderPaidPlans()">${paidBtnLabel}</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderFrequencyMenu()">⚡ Frequency Setting (${freq})</button>
           <a class="hbtn hbtn-success" href="${CAPCUT_URL}" target="_blank" rel="noopener noreferrer">💎 CapCut (VIP)</a>
           <a class="hbtn hbtn-primary" href="${EXTRA_APK_URL}" target="_blank" rel="noopener noreferrer">⚡ Tracker (ELITE)</a>
           <a class="hbtn hbtn-danger" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</a>
@@ -637,8 +663,50 @@
       `;
     }
 
+    function renderFrequencyMenu() {
+      const currentFreq = getFrequency();
+      viewContainer.innerHTML = `
+        <div class="panel-title">⚡ FREQUENCY SETTING (REFRESH / TOUCH RATE)</div>
+        <p class="panel-sub">वर्तमान Frequency: <strong style="color:var(--cyan);">${currentFreq}</strong> — अपना Hz चुनें:</p>
+        <div class="grid-2">
+          <button type="button" class="hbtn hbtn-ghost" onclick="saveFreqChoice('60Hz')">60Hz</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="saveFreqChoice('90Hz')">90Hz</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="saveFreqChoice('120Hz')">120Hz</button>
+          <button type="button" class="hbtn hbtn-success" onclick="saveFreqChoice('144Hz')">144Hz</button>
+        </div>
+        <div class="card-box" style="margin-top:14px;">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="customFreqInput">Custom Frequency (Hz)</label>
+            <input type="number" id="customFreqInput" min="30" max="360" placeholder="जैसे: 165 या 240" />
+          </div>
+          <button type="button" class="hbtn hbtn-primary" onclick="saveCustomFreq()">✅ Custom Hz सेव करें</button>
+          <div style="margin-top:10px;font-size:12px;color:var(--muted);">${getFreqNote(currentFreq)}</div>
+        </div>
+        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderHome()">↩️ Back to Imperial Menu</button>
+      `;
+    }
+
+    window.saveFreqChoice = function (freqVal) {
+      setFrequency(freqVal);
+      showToast(`Frequency सेट: ${freqVal}`);
+      renderFrequencyMenu();
+    };
+
+    window.saveCustomFreq = function () {
+      const inp = document.getElementById("customFreqInput");
+      const val = parseInt((inp && inp.value) || "", 10);
+      if (!val || val < 30 || val > 360) {
+        showToast("कृपया 30 से 360 के बीच वैध Hz डालें।");
+        return;
+      }
+      setFrequency(`${val}Hz`);
+      showToast(`Custom Frequency सेट: ${val}Hz`);
+      renderFrequencyMenu();
+    };
+
     function renderPaidPlans() {
       const rec = getPaidRecords()[currentUserEmail];
+      const freq = getFrequency();
       let statusBanner = "";
       if (rec && rec.verified) {
         statusBanner = `
@@ -651,7 +719,7 @@
         statusBanner = `
           <div class="card-box" style="border-color:var(--gold);margin-bottom:12px;">
             <strong style="color:var(--gold);">⏳ UTR SUBMITTED (VERIFICATION PENDING): ${rec.planTitle}</strong><br />
-            ▸ UTR: ${rec.utr} &nbsp;|&nbsp; Device: ${rec.device}<br />
+            ▸ UTR: ${rec.utr} &nbsp;|&nbsp; Device: ${rec.device} &nbsp;|&nbsp; Freq: ${rec.frequency || freq}<br />
             <button type="button" class="hbtn hbtn-gold" style="margin-top:8px;" data-paid-click="Open Unlock Code Screen" onclick="renderPendingUnlock('${rec.planId}')">🔑 Admin Unlock Code डालकर अनलॉक करें</button>
           </div>
         `;
@@ -675,7 +743,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PAID SENSI VIP STORE (₹25 – ₹350)</div>
-        <p class="panel-sub">फ़ेक UTR रोकने के लिए वैध 12-अंकों का UTR और एडमिन Unlock Code ज़रूरी है:</p>
+        <p class="panel-sub">UPI ID: <strong>${UPI_ID}</strong> • Freq: <strong style="color:var(--cyan);">${freq}</strong> • वैध 12-अंकों का UTR और एडमिन Unlock Code ज़रूरी है:</p>
         ${statusBanner}
         <div class="plan-grid">${cardsHtml}</div>
         <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderHome()">↩️ Back to Imperial Menu</button>
@@ -686,6 +754,7 @@
       const plan = PAID_PLANS.find((x) => x.id === planId);
       if (!plan) return renderPaidPlans();
 
+      const savedFreq = getFrequency();
       const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${plan.price}&cu=INR&tn=${encodeURIComponent(plan.title)}`;
       const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encodeURIComponent(upiLink)}`;
 
@@ -705,6 +774,16 @@
         </div>
 
         <div class="card-box">
+          <div class="field">
+            <label for="paidFreqSelect">Frequency (Hz) चुनें</label>
+            <select id="paidFreqSelect">
+              <option value="60Hz" ${savedFreq === "60Hz" ? "selected" : ""}>60Hz</option>
+              <option value="90Hz" ${savedFreq === "90Hz" ? "selected" : ""}>90Hz</option>
+              <option value="120Hz" ${savedFreq === "120Hz" ? "selected" : ""}>120Hz</option>
+              <option value="144Hz" ${savedFreq === "144Hz" ? "selected" : ""}>144Hz</option>
+              <option value="${savedFreq}" ${!["60Hz","90Hz","120Hz","144Hz"].includes(savedFreq) ? "selected" : ""}>${savedFreq}</option>
+            </select>
+          </div>
           <div class="field">
             <label for="paidDeviceInput">अपना मोबाइल नाम और RAM लिखें</label>
             <input type="text" id="paidDeviceInput" placeholder="जैसे: OPPO K12 8GB / iPhone" />
@@ -727,9 +806,13 @@
       const plan = PAID_PLANS.find((x) => x.id === planId);
       if (!plan) return;
 
+      const freqEl = document.getElementById("paidFreqSelect");
       const devEl = document.getElementById("paidDeviceInput");
       const utrEl = document.getElementById("paidUtrInput");
       const errEl = document.getElementById("paidErrMsg");
+
+      const chosenFreq = ((freqEl && freqEl.value) || getFrequency()).trim();
+      setFrequency(chosenFreq);
 
       const device = ((devEl && devEl.value) || "").trim();
       const utr = ((utrEl && utrEl.value) || "").replace(/\s+/g, "");
@@ -760,6 +843,7 @@
         planTitle: plan.title,
         amount: plan.price,
         device,
+        frequency: chosenFreq,
         utr,
         expectedCode,
         verified: false,
@@ -770,11 +854,11 @@
       sendNotification(
         `UTR Verify Request ₹${plan.price} (${plan.badge})`,
         currentUserEmail,
-        `Plan: ${plan.title} | Device: ${device} | UTR: ${utr} | Unlock Code: ${expectedCode}`
+        `Plan: ${plan.title} | Device: ${device} | Freq: ${chosenFreq} | UTR: ${utr} | Unlock Code: ${expectedCode}`
       );
 
       showToast("UTR भेज दिया गया! अब Unlock Code डालें।");
-      updateRankDisplay();
+      updateHeaderBadges();
       renderPendingUnlock(plan.id);
     };
 
@@ -788,6 +872,7 @@
         <div class="card-box">
           <strong>▸ User:</strong> ${currentUserEmail}<br />
           <strong>▸ Device:</strong> ${rec.device}<br />
+          <strong>▸ Frequency:</strong> ${rec.frequency || getFrequency()}<br />
           <strong>▸ UTR:</strong> ${rec.utr}<br />
           <strong>▸ Status:</strong> <span style="color:var(--gold);font-weight:800;">Pending Admin Approval</span>
         </div>
@@ -827,11 +912,11 @@
       sendNotification(
         `Paid Sensi Verified & Unlocked ₹${rec.amount}`,
         currentUserEmail,
-        `Plan: ${rec.planTitle} | UTR: ${rec.utr}`
+        `Plan: ${rec.planTitle} | Freq: ${rec.frequency || getFrequency()} | UTR: ${rec.utr}`
       );
 
       showToast("Paid Sensi वेरिफ़ाई होकर अनलॉक हो गया!");
-      updateRankDisplay();
+      updateHeaderBadges();
       renderPaidSensiUnlocked();
     };
 
@@ -839,16 +924,19 @@
       const userPaid = getPaidRecords()[currentUserEmail];
       if (!userPaid || !userPaid.verified) return renderPaidPlans();
       const plan = PAID_PLANS.find((x) => x.id === userPaid.planId) || PAID_PLANS[2];
-      const copyStr = `${plan.title} (${userPaid.device}) | Gen:${plan.gen} Red:${plan.red} 2X:${plan.x2} 4X:${plan.x4} | DPI:${plan.dpi} | Fire:${plan.fire}`;
+      const freq = userPaid.frequency || getFrequency();
+      const copyStr = `${plan.title} (${userPaid.device}, ${freq}) | Gen:${plan.gen} Red:${plan.red} 2X:${plan.x2} 4X:${plan.x4} | DPI:${plan.dpi} | Fire:${plan.fire}`;
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 ${plan.title} — UNLOCKED ✅</div>
         <div class="card-box">
           ▸ Member: ${currentUserEmail}<br />
           ▸ Device: ${userPaid.device}<br />
+          ▸ Frequency: ${freq}<br />
           ▸ UTR: ${userPaid.utr}
         </div>
-        <div class="sensi-block">General     : ${plan.gen}
+        <div class="sensi-block">Frequency   : ${freq}
+General     : ${plan.gen}
 Red Dot     : ${plan.red}
 2X Scope    : ${plan.x2}
 4X Scope    : ${plan.x4}
@@ -856,7 +944,8 @@ Sniper Scope: ${plan.snip}
 Free Look   : ${plan.free}
 Fire Button : ${plan.fire}
 DPI         : ${plan.dpi}
-Bonus       : ${plan.bonus}</div>
+Bonus       : ${plan.bonus}
+Freq Tip    : ${getFreqNote(freq)}</div>
         <div class="menu-stack" style="margin-top:12px;">
           <button type="button" class="hbtn hbtn-gold" data-paid-click="Copy Unlocked Sensi ₹${plan.price}" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Paid VIP Sensi Copy Karein</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ Back to Imperial Menu</button>
