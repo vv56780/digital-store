@@ -39,7 +39,7 @@
     }
 
     .wrap {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -47,7 +47,6 @@
       display: none !important;
     }
 
-    /* AUTH GATE */
     .auth-shell {
       min-height: calc(100vh - 32px);
       display: flex;
@@ -188,7 +187,6 @@
       color: #8effc8;
     }
 
-    /* HUB SHELL */
     .banner-box {
       background: linear-gradient(145deg, rgba(16, 24, 46, 0.96), rgba(7, 11, 20, 0.98));
       border: 1px solid var(--border);
@@ -290,13 +288,13 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
     }
 
     .hbtn {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid transparent;
       font-size: 13px;
@@ -343,7 +341,7 @@
     }
 
     .sensi-block {
-      background: rgba(5, 9, 18, 0.72);
+      background: rgba(5, 9, 18, 0.75);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 12px;
@@ -373,12 +371,11 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- AUTH GATE: E-MAIL & PASSWORD REQUIRED -->
     <div id="authSection" class="auth-shell">
       <div class="auth-card">
         <div class="crown-pill">👑 ULTRA VIP HUB • IMPERIAL ROYALTY</div>
         <h1 class="auth-title">लॉगिन / रजिस्टर करें</h1>
-        <p class="auth-sub">वेबसाइट में प्रवेश करने के लिए अपना Gmail और पासवर्ड दर्ज करें। लॉगिन होते ही एडमिन को नोटिफ़िकेशन भेजा जाएगा।</p>
+        <p class="auth-sub">वेबसाइट खोलने के लिए अपना Gmail और पासवर्ड दर्ज करें। लॉगिन होते ही एडमिन को नोटिफ़िकेशन भेजा जाएगा।</p>
 
         <div class="mode-tabs">
           <button type="button" id="tabLogin" class="mode-tab active">लॉगिन करें</button>
@@ -402,7 +399,6 @@
       </div>
     </div>
 
-    <!-- MAIN HUB -->
     <div id="appSection" class="hidden">
       <div class="banner-box">
         <div class="banner-pre">╔═════════════════════════╗
@@ -414,7 +410,7 @@
       <div class="topbar">
         <div>
           <div class="brand-title">GRAND IMPERIAL HUB</div>
-          <div class="brand-sub">Rank: <span id="rankText" style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span> • Tier: <span style="color:var(--cyan);font-weight:700;">💎 IMPERIAL ROYAL VIP</span></div>
+          <div class="brand-sub">Rank: <span style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span> • Tier: <span style="color:var(--cyan);font-weight:700;">💎 IMPERIAL ROYAL VIP</span></div>
         </div>
         <div class="user-chip">
           <span id="activeUserEmail" class="user-email-badge"></span>
@@ -437,6 +433,7 @@
 
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
+    const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
 
@@ -525,9 +522,9 @@
       "iphone": { idx: 4, label: "iPhone", dpi: "iOS High Touch", fire: "46" }
     };
 
-    function buildRamProfile(tier) {
+    function buildRamProfile(tier, withoutDpi) {
       const i = tier.idx;
-      const mov = {
+      let mov = {
         gen: Math.min(200, 196 + Math.floor(i / 2)),
         red: Math.min(200, 192 + i),
         x2: Math.min(200, 185 + i),
@@ -535,7 +532,7 @@
         snip: Math.min(200, 160 + i * 3),
         free: Math.min(200, 182 + i * 3)
       };
-      const acc = {
+      let acc = {
         gen: Math.min(200, 190 + i),
         red: Math.min(200, 185 + i),
         x2: Math.min(200, 178 + i),
@@ -543,7 +540,39 @@
         snip: Math.min(200, 150 + i * 3),
         free: Math.min(200, 168 + i * 2)
       };
-      return { mov, acc };
+
+      if (withoutDpi) {
+        mov = {
+          gen: Math.min(200, mov.gen + 3),
+          red: Math.min(200, mov.red + 4),
+          x2: Math.min(200, mov.x2 + 5),
+          x4: Math.min(200, mov.x4 + 5),
+          snip: Math.min(200, mov.snip + 6),
+          free: Math.min(200, mov.free + 4)
+        };
+        acc = {
+          gen: Math.min(200, acc.gen + 4),
+          red: Math.min(200, acc.red + 5),
+          x2: Math.min(200, acc.x2 + 6),
+          x4: Math.min(200, acc.x4 + 6),
+          snip: Math.min(200, acc.snip + 7),
+          free: Math.min(200, acc.free + 5)
+        };
+      }
+
+      return {
+        mov,
+        acc,
+        useMov: withoutDpi
+          ? "Without DPI movement set ko bina developer DPI badlaye fast rush aur gloo wall trick ke liye use karein."
+          : "Movement set ko custom match, rush aur gloo wall trick ke waqt use karein.",
+        useAcc: withoutDpi
+          ? "Without DPI accuracy set ko default screen touch par one-tap headshot aur aim lock ke liye use karein."
+          : "Accuracy set ko one-tap headshot aur mid/close-range aim lock ke waqt use karein.",
+        hype: withoutDpi
+          ? "Bina DPI badlaye direct balanced sensi—ab har device mein smooth game chalega!"
+          : "Ek set movement ke liye aur ek set accuracy ke liye—ab lobby mein rukna nahi hai!"
+      };
     }
 
     let mode = "login";
@@ -645,8 +674,8 @@
       }).catch(() => {});
     }
 
-    function backBtnHtml(targetFn, label) {
-      return `<button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="${targetFn}">${label || "↩️ Back to Imperial Menu"}</button>`;
+    function backBtnHtml(fnCall, label) {
+      return `<button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="${fnCall}">${label || "↩️ Back to Imperial Menu"}</button>`;
     }
 
     function renderHome() {
@@ -656,6 +685,7 @@
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-primary" onclick="renderDeviceMenu()">👑 Device & Sensitivity (IMPERIAL PRO)</button>
           <button type="button" class="hbtn hbtn-success" onclick="renderApkMenu()">💎 Premium APK Vault (GRAND VIP)</button>
+          <a class="hbtn hbtn-success" href="${WEBSITE_URL}" target="_blank" rel="noopener noreferrer">🌐 Website (OFFICIAL STORE)</a>
           <button type="button" class="hbtn hbtn-primary" onclick="renderVipPass()">🏆 VIP Pass & Benefits (ROYAL CARD)</button>
           <button type="button" class="hbtn hbtn-danger" onclick="renderInstaCard()">🔥 Follow Instagram (${INSTAGRAM_HANDLE}) 👑</button>
           <button type="button" class="hbtn hbtn-primary" onclick="renderProTips()">🎯 Pro Gameplay Tips (ONE-TAP)</button>
@@ -684,33 +714,56 @@
     function renderRamMenu(brandKey) {
       const b = BRANDS[brandKey];
       if (!b) return renderDeviceMenu();
+      const pairs = [
+        ["2gb", "⚡ 2GB RAM", "hbtn-primary"],
+        ["3gb", "⚡ 3GB RAM", "hbtn-danger"],
+        ["4gb", "💎 4GB RAM", "hbtn-primary"],
+        ["6gb", "💎 6GB RAM", "hbtn-danger"],
+        ["8gb", "🔥 8GB RAM", "hbtn-primary"],
+        ["12gb", "👑 12GB RAM", "hbtn-success"]
+      ];
+
+      let rowsHtml = "";
+      for (let i = 0; i < pairs.length; i += 2) {
+        const [k1, l1, c1] = pairs[i];
+        const [k2, l2, c2] = pairs[i + 1];
+        rowsHtml += `
+          <div class="grid-2" style="margin-bottom:8px;">
+            <button type="button" class="hbtn ${c1}" onclick="renderSensiDetail('${brandKey}','${k1}',false)">${l1}</button>
+            <button type="button" class="hbtn ${c2}" onclick="renderSensiDetail('${brandKey}','${k2}',false)">${l2}</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <button type="button" class="hbtn hbtn-success" onclick="renderSensiDetail('${brandKey}','${k1}',true)">🚫 ${l1} Without DPI</button>
+            <button type="button" class="hbtn hbtn-danger" onclick="renderSensiDetail('${brandKey}','${k2}',true)">🚫 ${l2} Without DPI</button>
+          </div>
+        `;
+      }
+
       viewContainer.innerHTML = `
         <div class="panel-title">📱 ${b.name} — RAM / iPhone Chunein</div>
+        ${rowsHtml}
         <div class="grid-2">
-          <button type="button" class="hbtn hbtn-primary" onclick="renderSensiDetail('${brandKey}','2gb')">⚡ 2GB RAM</button>
-          <button type="button" class="hbtn hbtn-danger" onclick="renderSensiDetail('${brandKey}','3gb')">⚡ 3GB RAM</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderSensiDetail('${brandKey}','4gb')">💎 4GB RAM</button>
-          <button type="button" class="hbtn hbtn-danger" onclick="renderSensiDetail('${brandKey}','6gb')">💎 6GB RAM</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderSensiDetail('${brandKey}','8gb')">🔥 8GB RAM</button>
-          <button type="button" class="hbtn hbtn-success" onclick="renderSensiDetail('${brandKey}','12gb')">👑 12GB RAM</button>
+          <button type="button" class="hbtn hbtn-success" onclick="renderSensiDetail('${brandKey}','iphone',false)">🍎 iPhone</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderSensiDetail('${brandKey}','iphone',true)">🚫 iPhone Without DPI</button>
         </div>
-        <button type="button" class="hbtn hbtn-success" style="margin-top:10px;" onclick="renderSensiDetail('${brandKey}','iphone')">🍎 iPhone</button>
         ${backBtnHtml("renderDeviceMenu()", "↩️ Back to Device Selection")}
       `;
     }
 
-    function renderSensiDetail(brandKey, rkey) {
+    function renderSensiDetail(brandKey, rkey, withoutDpi) {
       const b = BRANDS[brandKey];
       const t = RAM_TIERS[rkey];
       if (!b || !t) return renderDeviceMenu();
-      const prof = buildRamProfile(t);
-      const summaryText = `${b.name} (${t.label}) DPI:${t.dpi} Fire:${t.fire}% | Mov Gen:${prof.mov.gen} Red:${prof.mov.red} | Acc Gen:${prof.acc.gen} Red:${prof.acc.red}`;
+      const prof = buildRamProfile(t, withoutDpi);
+      const modeTag = withoutDpi ? "🚫 WITHOUT DPI SENSI" : "👑 IMPERIAL PRO SENSI";
+      const dpiLine = withoutDpi ? "Default (No DPI Change)" : t.dpi;
+      const copyStr = `${b.name} ${t.label} (${modeTag}) DPI:${dpiLine} Fire:${t.fire}% | Mov:${prof.mov.gen}/${prof.mov.red}/${prof.mov.x2}/${prof.mov.x4} | Acc:${prof.acc.gen}/${prof.acc.red}/${prof.acc.x2}/${prof.acc.x4}`;
 
       viewContainer.innerHTML = `
-        <div class="panel-title">👑 ${b.name} (${t.label}) — IMPERIAL PRO SENSI</div>
+        <div class="panel-title">${modeTag} — ${b.name} (${t.label})</div>
         <div class="card-box">
           <strong>▸ Models:</strong> ${b.models[rkey]}<br />
-          <strong>▸ Recommended DPI:</strong> ${t.dpi} &nbsp;|&nbsp; <strong>Fire Button:</strong> ${t.fire}%
+          <strong>▸ DPI Mode:</strong> ${dpiLine} &nbsp;|&nbsp; <strong>Fire Button:</strong> ${t.fire}%
         </div>
         <div class="sensi-block">⚡ MOVEMENT SET (Fast Gloo & Rush)
 General     : ${prof.mov.gen}
@@ -726,11 +779,15 @@ Red Dot     : ${prof.acc.red}
 2X Scope    : ${prof.acc.x2}
 4X Scope    : ${prof.acc.x4}
 Sniper Scope: ${prof.acc.snip}
-Free Look   : ${prof.acc.free}</div>
+Free Look   : ${prof.acc.free}
+
+💡 Tip: ${prof.useMov} ${prof.useAcc}
+🔥 ${prof.hype}</div>
         <div class="menu-stack" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-gold" onclick="copyText('${summaryText.replace(/'/g, "\\'")}')">📋 Sensitivity Copy Karein</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderRamMenu('${brandKey}')">↩️ Back to ${b.name} RAM / iPhone</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ Back to Imperial Menu</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Sensitivity Copy Karein</button>
+          <button type="button" class="hbtn ${withoutDpi ? "hbtn-primary" : "hbtn-success"}" onclick="renderSensiDetail('${brandKey}','${rkey}',${!withoutDpi})">${withoutDpi ? "👑 View With DPI Sensi" : "🚫 View Without DPI Sensi"}</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderRamMenu('${brandKey}')">↩️ Back to ${b.name} RAM / iPhone</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderDeviceMenu()">↩️ Back to Device Selection</button>
         </div>
       `;
     }
@@ -740,16 +797,16 @@ Free Look   : ${prof.acc.free}</div>
         <div class="panel-title">💎 Premium APK Vault (GRAND VIP)</div>
         <p class="panel-sub">Apna VIP Pack / Channel chunein:</p>
         <div class="card-box">
-          <strong>💎 CapCut (VIP)</strong><br />
-          CAPCUT VIP EDITION • GRAND IMPERIAL ACCESS<br />
+          <strong>💎 CapCut (VIP) — CAPCUT VIP EDITION</strong><br />
+          Status: GRAND IMPERIAL ACCESS<br />
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
             <a class="hbtn hbtn-success" style="flex:1;" href="${CAPCUT_URL}" target="_blank" rel="noopener noreferrer">🚀 CapCut VIP Download / Channel</a>
             <button type="button" class="hbtn hbtn-ghost" style="flex:0 0 auto;" onclick="copyText('${CAPCUT_URL}')">कॉपी</button>
           </div>
         </div>
         <div class="card-box">
-          <strong>⚡ Tracker (ELITE)</strong><br />
-          TRACKER ELITE EDITION • GRAND IMPERIAL ACCESS<br />
+          <strong>⚡ Tracker (ELITE) — TRACKER ELITE EDITION</strong><br />
+          Status: GRAND IMPERIAL ACCESS<br />
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
             <a class="hbtn hbtn-primary" style="flex:1;" href="${EXTRA_APK_URL}" target="_blank" rel="noopener noreferrer">🚀 Tracker Elite Download / Channel</a>
             <button type="button" class="hbtn hbtn-ghost" style="flex:0 0 auto;" onclick="copyText('${EXTRA_APK_URL}')">कॉपी</button>
@@ -764,8 +821,9 @@ Free Look   : ${prof.acc.free}</div>
         <div class="panel-title">🏆 VIP Pass & Benefits (ROYAL CARD)</div>
         <div class="card-box">
           ▸ Member : ${currentUserEmail}<br />
+          ▸ Rank   : IMPERIAL VIP<br />
           ▸ Tier   : 💎 IMPERIAL ROYAL VIP<br />
-          ▸ Perks  : Full Movement & Accuracy Sets, APK Vault Access, Priority Updates
+          ▸ Perks  : With DPI & Without DPI Sensi, APK Vault Access, Priority Updates
         </div>
         ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
       `;
@@ -824,7 +882,7 @@ Free Look   : ${prof.acc.free}</div>
     window.submitHubFeedback = async function () {
       const box = document.getElementById("fbText");
       const status = document.getElementById("fbStatus");
-      const val = (box && box.value || "").trim();
+      const val = ((box && box.value) || "").trim();
       if (!val) {
         showToast("कृपया पहले कुछ लिखें।");
         return;
