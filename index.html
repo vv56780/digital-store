@@ -259,6 +259,26 @@
       white-space: pre-wrap;
     }
 
+    .media-preview-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      background: #050912;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .media-iframe {
+      width: 100%;
+      height: 340px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 14px;
+      margin-top: 8px;
+      background: #050912;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -307,11 +327,10 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v4";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v5";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
-    // पेमेंट चेक करने के बाद आप हर प्लान के लिए जो Unlock Code देंगे, वह यहाँ सेट है (आप खुद बदल सकते हैं)
     const PLAN_UNLOCK_CODES = {
       p25: "VIP25OK",
       p50: "VIP50OK",
@@ -363,18 +382,24 @@
     const SECRET_PREMIUM_599 = {
       id: "p599",
       price: 599,
+      isCustomMediaVault: true,
       badge: "SECRET VAULT • ₹599",
-      title: "₹599 — Secret Phantom Headshot Sensi",
-      desc: "गुप्त प्रीमियम कॉन्फ़िग—₹599 पेमेंट के बाद ही यह सीक्रेट Sensi खुलेगी।",
-      gen: 200,
-      red: 200,
-      x2: 199,
-      x4: 197,
-      snip: 190,
-      free: 200,
-      dpi: "650 / Custom Secret",
-      fire: "49%",
-      bonus: "Secret Micro-Drag + Instant Head Lock Vault (₹599)"
+      title: "₹599 — Secret Phantom VIP Pack",
+      desc: "गुप्त प्रीमियम पैक—₹599 पेमेंट और Unlock Code के बाद आपकी VIP Sensi Photo और Android Internal Setting Video खुलेगी।",
+      mediaItems: [
+        {
+          type: "photo",
+          title: "8 & 12 GB RAM PHONE SENSI😍.jpeg",
+          viewUrl: "https://drive.google.com/file/d/1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F/view?usp=drivesdk",
+          directImgUrl: "https://drive.google.com/uc?export=view&id=1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F"
+        },
+        {
+          type: "video",
+          title: "Android internal setting.mp4",
+          viewUrl: "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/view?usp=drivesdk",
+          embedUrl: "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/preview"
+        }
+      ]
     };
 
     function getAllPlans() {
@@ -466,6 +491,15 @@
       window.open(check.href, "_blank", "noopener,noreferrer");
     }
 
+    function openDriveSafeUrl(rawUrl) {
+      const check = validateStrictUrl(rawUrl, ["drive.google.com", "docs.google.com"]);
+      if (!check.ok) {
+        showToast("⛔ ब्लॉक: " + check.reason);
+        return;
+      }
+      window.open(check.href, "_blank", "noopener,noreferrer");
+    }
+
     function notifyAdmin(subject, details) {
       if (!NOTIFY_WEBHOOK_URL) return;
       try {
@@ -517,7 +551,7 @@
         <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Secret ₹599 Vault, Free Sensi, Frequency या VIP स्टोर।</div>
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Premium UPI)</button>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Secret Sensi ₹599 (Classified Vault)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Secret Pack ₹599 (Photo + Video Vault)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
@@ -557,7 +591,7 @@
           </div>
           <div class="plan-name" style="font-size:16px;margin-top:8px;">${SECRET_PREMIUM_599.title}</div>
           <div class="plan-desc" style="margin-bottom:12px;">${SECRET_PREMIUM_599.desc}</div>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Unlock Secret ₹599 Sensi (Premium Pay)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Unlock Secret ₹599 Vault (Premium Pay)</button>
         </div>
 
         <div style="margin-top:14px;">
@@ -598,10 +632,10 @@
 
         <div class="card-box">
           <div class="field" style="margin-bottom:8px;">
-            <label for="unlockCodeInput">पेमेंट के बाद मिला Unlock Code डालें (बिना सही कोड के Sensi नहीं खुलेगी)</label>
+            <label for="unlockCodeInput">पेमेंट के बाद मिला Unlock Code डालें (बिना सही कोड के कंटेंट नहीं खुलेगा)</label>
             <input type="text" id="unlockCodeInput" placeholder="पेमेंट वेरिफ़ाई होने के बाद मिला कोड डालें" autocomplete="off" />
           </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="verifyCodeAndOpenSensi()">👑 कोड वेरिफ़ाई करके ₹${selectedPlan.price} Sensi खोलें</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="verifyCodeAndOpenSensi()">👑 कोड वेरिफ़ाई करके ₹${selectedPlan.price} अनलॉक करें</button>
           <div id="codeVerifyMsg" class="auth-msg"></div>
         </div>
 
@@ -635,13 +669,49 @@
       updateHeaderBadges();
       notifyAdmin("Plan Unlocked with Code", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
       renderUnlockedSensiView();
-      showToast(`₹${selectedPlan.price} Plan Sensi खुल गई!`);
+      showToast(`₹${selectedPlan.price} Plan अनलॉक हो गया!`);
     }
 
     function renderUnlockedSensiView() {
       const recs = getPaidRecords();
       const rec = recs[MEMBER_KEY];
       const plan = getAllPlans().find(p => p.id === (rec && rec.planId)) || selectedPlan;
+
+      if (plan.isCustomMediaVault) {
+        const photoItem = plan.mediaItems.find(m => m.type === "photo");
+        const videoItem = plan.mediaItems.find(m => m.type === "video");
+
+        viewContainer.innerHTML = `
+          <div class="panel-title">🔒 UNLOCKED ₹599 SECRET VAULT</div>
+          <div class="panel-sub">आपका ₹599 सीक्रेट वॉल्ट खुल चुका है। नीचे आपकी Sensi फ़ोटो और Android Internal Setting वीडियो दी गई है:</div>
+
+          ${photoItem ? `
+            <div class="card-box">
+              <div style="font-weight:900;color:var(--gold);">🖼️ ${photoItem.title}</div>
+              <img src="${photoItem.directImgUrl}" alt="${photoItem.title}" class="media-preview-img" onerror="this.style.display='none';" />
+              <div style="margin-top:10px;">
+                <button type="button" class="hbtn hbtn-premium" onclick="openDriveSafeUrl('${photoItem.viewUrl}')">🖼️ Full HD Sensi Photo खोलें (Google Drive)</button>
+              </div>
+            </div>
+          ` : ""}
+
+          ${videoItem ? `
+            <div class="card-box">
+              <div style="font-weight:900;color:var(--cyan);">🎬 ${videoItem.title}</div>
+              <iframe src="${videoItem.embedUrl}" class="media-iframe" allow="autoplay"></iframe>
+              <div style="margin-top:10px;">
+                <button type="button" class="hbtn hbtn-primary" onclick="openDriveSafeUrl('${videoItem.viewUrl}')">🎬 Video को Google Drive में खोलें / डाउनलोड करें</button>
+              </div>
+            </div>
+          ` : ""}
+
+          <div style="margin-top:12px;">
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
       const textOut = formatPaidSensi(plan);
 
       viewContainer.innerHTML = `
