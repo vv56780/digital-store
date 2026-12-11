@@ -294,6 +294,15 @@
       background: #050912;
     }
 
+    .panel-top-video {
+      width: 100%;
+      height: 250px;
+      border: 2px solid rgba(255, 213, 79, 0.55);
+      border-radius: 16px;
+      background: #050912;
+      margin-bottom: 12px;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -342,7 +351,7 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v11";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v12";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
@@ -358,6 +367,7 @@
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
     const PANEL_SHOP_URL = "https://t.me/abhi_panelshop_bot";
     const PANEL_CHANNEL_URL = "https://t.me/join_pannel_shop";
+    const PANEL_TOP_VIDEO_PREVIEW = "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/preview";
 
     function buildUpiIntentUrl(amount) {
       return `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
@@ -376,6 +386,12 @@
       insta: { url: INSTAGRAM_URL, hosts: ["www.instagram.com", "instagram.com"], label: "Instagram Link" },
       store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" }
     };
+
+    const PANEL_TIERS = [
+      { id: "panel1550", price: 1550, badge: "₹1550 PANEL", title: "₹1550 — यह पैनल मिलेगा", desc: "₹1550 वाला प्रीमियम पैनल पैक। नीचे QR कोड और UPI से ₹1550 पेमेंट करें।" },
+      { id: "panel200", price: 200, badge: "₹200 PANEL", title: "₹200 — यह पैनल मिलेगा", desc: "₹200 वाला पैनल पैक। नीचे QR कोड और UPI से ₹200 पेमेंट करें।" },
+      { id: "panel30", price: 30, badge: "₹30 PANEL", title: "₹30 — यह पैनल मिलेगा", desc: "₹30 वाला स्टार्टर पैनल पैक। नीचे QR कोड और UPI से ₹30 पेमेंट करें।" }
+    ];
 
     const RESELLER_PLANS = [
       { id: "r499", price: 499, badge: "STARTER RESELLER", title: "₹499 — Starter Reseller Upgrade", desc: "बेसिक रिसेलर एक्सेस, प्रो Sensi पैक्स और डायरेक्ट सपोर्ट।", bonus: "Starter Reseller Access + Sensi Packs" },
@@ -519,7 +535,7 @@
     };
 
     function getAllPlans() {
-      return [...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
+      return [...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS, ...PANEL_TIERS];
     }
 
     const MEMBER_KEY = "guest_imperial";
@@ -669,11 +685,11 @@
       const unlocked = recs[MEMBER_KEY];
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Reseller Upgrade, Panel, Ultimate ₹650 Secret Vault या Free Sensi।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Panel, Reseller Upgrade, Paid Sensi, Ultimate ₹650 Secret Vault या Free Sensi।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Auto QR & UPI)</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderPanelSection()">🎛️ Panel (VIP Panel Store • ₹1550 / ₹200 / ₹30)</button>
           <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (Starter / Pro / Master Reseller)</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderPanelSection()">🎛️ Panel (VIP Panel Shop & Channel Access)</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Auto QR & UPI)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
@@ -712,20 +728,70 @@
     }
 
     function renderPanelSection() {
-      viewContainer.innerHTML = `
-        <div class="panel-title">🎛️ VIP PANEL & ACCESS</div>
-        <div class="panel-sub">यहाँ से सीधे Panel Shop Bot, Panel Updates Channel और Admin सपोर्ट (<b>${ADMIN_PHONE_NUMBER}</b>) खोलें।</div>
-        <div class="card-box">
-          <div style="font-weight:900;color:var(--gold);margin-bottom:6px;">Panel Options</div>
-          <div class="menu-stack">
-            <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('panelshop')">🤖 Open Panel Shop Bot (@abhi_panelshop_bot)</button>
-            <button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('panelchannel')">📢 Open Panel Channel (/join_pannel_shop)</button>
-            <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade खोलें</button>
-            <a class="hbtn hbtn-ghost" href="https://wa.me/${ADMIN_WHATSAPP_NUMBER}" target="_blank" rel="noopener noreferrer">💬 WhatsApp Admin (${ADMIN_PHONE_NUMBER})</a>
+      const cardsHtml = PANEL_TIERS.map(p => `
+        <div class="plan-card">
+          <div>
+            <div class="plan-top">
+              <span class="plan-price">₹${p.price}</span>
+              <span class="plan-tag">${p.badge}</span>
+            </div>
+            <div class="plan-name">${p.title}</div>
+            <div class="plan-desc">${p.desc}</div>
           </div>
+          <button type="button" class="hbtn hbtn-premium" onclick="showPanelInlineQr('${p.id}')">👑 ₹${p.price} QR कोड देखें</button>
         </div>
-        <div style="margin-top:14px;">
+      `).join("");
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">🎛️ PANEL STORE</div>
+        <div class="panel-sub">ऊपर वीडियो देखें और नीचे से ₹1550, ₹200 या ₹30 वाला पैनल चुनें—क्लिक करते ही नीचे QR कोड और पैसा आ जाएगा।</div>
+
+        <iframe src="${PANEL_TOP_VIDEO_PREVIEW}" class="panel-top-video" allow="autoplay"></iframe>
+
+        <div class="plan-grid">${cardsHtml}</div>
+
+        <div id="panelInlineQrBox"></div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('panelshop')">🤖 Panel Shop Bot</button>
+          <button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('panelchannel')">📢 Panel Channel</button>
+        </div>
+
+        <div style="margin-top:12px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+      showPanelInlineQr("panel1550");
+    }
+
+    function showPanelInlineQr(planId) {
+      const tier = PANEL_TIERS.find(x => x.id === planId) || PANEL_TIERS[0];
+      selectedPlan = tier;
+      const qrSrc = buildDynamicQrUrl(tier.price);
+      const upiIntent = buildUpiIntentUrl(tier.price);
+      const waUrl = getWhatsAppContactUrl(tier);
+
+      document.getElementById("panelInlineQrBox").innerHTML = `
+        <div class="qr-wrap">
+          <div class="price-badge">${tier.title} — ₹${tier.price}</div>
+          <div class="panel-sub" style="margin-bottom:8px;"><b>₹${tier.price}</b> पेमेंट के लिए QR कोड और UPI ID <b>${PREMIUM_UPI_ID}</b> नीचे दिया गया है:</div>
+          <div class="qr-frame">
+            <img src="${qrSrc}" alt="Panel QR Code ₹${tier.price}" class="qr-img" onerror="this.style.display='none'; document.getElementById('panelQrErr').classList.remove('hidden');" />
+          </div>
+          <div id="panelQrErr" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${tier.price}</b> पेमेंट करें।</div>
+          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
+            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
+            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${tier.price}</span></div>
+            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
+            <div class="grid-2" style="margin-top:10px;">
+              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy UPI (${PREMIUM_UPI_ID})</button>
+              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Pay ₹${tier.price} in UPI App</a>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <a class="hbtn hbtn-success" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
+              <a class="hbtn hbtn-primary" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -888,7 +954,7 @@
           <div class="card-box">
             <div><b>Plan:</b> ${plan.title}</div>
             <div><b>Amount:</b> ₹${plan.price}</div>
-            <div><b>Included:</b> ${plan.bonus}</div>
+            ${plan.bonus ? `<div><b>Included:</b> ${plan.bonus}</div>` : ""}
           </div>
           <div style="margin-top:14px;">
             <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
