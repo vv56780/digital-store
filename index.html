@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ULTRA VIP HUB — IMPERIAL ROYALTY</title>
+  <title>ULTRA VIP HUB - IMPERIAL ROYALTY</title>
   <style>
     :root {
       --bg: #04060c;
@@ -11,7 +11,7 @@
       --panel-2: #101d3b;
       --border: rgba(255, 213, 79, 0.28);
       --border-soft: rgba(255, 255, 255, 0.09);
-      --text: #f8fbff;
+      --text: #f6fbff;
       --muted: #9aa8c4;
       --cyan: #00e5ff;
       --green: #00e676;
@@ -25,1362 +25,389 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 0%, rgba(255, 213, 79, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 86% 12%, rgba(0, 229, 255, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 12% 8%, rgba(255, 213, 79, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(0, 229, 255, 0.15) 0%, transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 16px 14px 70px;
     }
 
-    .wrap { max-width: 880px; margin: 0 auto; }
+    .wrap { max-width: 920px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    .auth-shell {
-      min-height: calc(100vh - 32px);
+    .card {
+      background: linear-gradient(165deg, rgba(16, 26, 48, 0.95), rgba(8, 12, 22, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      margin-bottom: 16px;
+    }
+
+    .top-bar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .auth-card {
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(160deg, rgba(18, 26, 48, 0.97), rgba(8, 12, 22, 0.99));
-      border: 1px solid rgba(255, 215, 79, 0.38);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 34px rgba(255, 213, 79, 0.09);
-      border-radius: 22px;
-      padding: 24px 20px;
-    }
-
-    .crown-pill {
-      display: inline-block;
-      font-size: 11px;
+    .brand-title {
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: 1px;
-      color: #140e00;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .auth-title {
-      font-size: 24px;
-      font-weight: 900;
+      letter-spacing: 0.6px;
       background: linear-gradient(90deg, #fff3b0, var(--gold), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
     }
 
-    .auth-sub { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .upi-pill {
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
 
-    .mode-tabs {
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      color: #140e00;
+      border-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .item-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .item-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .item-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+    .price { font-size: 18px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      color: #140e00;
+    }
+
+    .btn-cyan {
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+    }
+
+    .hz-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+
+    .hz-chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hz-chip.active {
+      background: var(--cyan);
+      color: #03131a;
+      border-color: transparent;
+    }
+
+    .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .qr-modal {
+      width: 100%;
+      max-width: 390px;
+      background: #0d162b;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .qr-img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 8px;
+      margin: 12px auto;
+      display: block;
+    }
+
+    .upi-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      word-break: break-all;
+    }
+
+    .row-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      border: 1px solid var(--border-soft);
+      margin-top: 8px;
     }
 
-    .mode-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .mode-tab.active {
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      color: #140e00;
-    }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #e6ecf8; margin-bottom: 6px; }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(5, 9, 18, 0.92);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .field input:focus, .field select:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.15);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      color: #140e00;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      box-shadow: 0 10px 26px rgba(255, 179, 0, 0.28);
-      margin-top: 4px;
-    }
-
-    .auth-msg { margin-top: 12px; font-size: 12px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; display: none; }
-    .auth-msg.err { display: block; background: rgba(255, 59, 107, 0.14); border: 1px solid rgba(255, 59, 107, 0.4); color: #ff9ab2; }
-    .auth-msg.ok { display: block; background: rgba(0, 230, 118, 0.12); border: 1px solid rgba(0, 230, 118, 0.35); color: #8effc8; }
-
-    .banner-box {
-      background: linear-gradient(145deg, rgba(16, 24, 46, 0.96), rgba(7, 11, 20, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .banner-pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .status-msg {
+      margin-top: 8px;
       font-size: 12px;
-      line-height: 1.35;
-      color: var(--gold);
-      white-space: pre;
-      overflow-x: auto;
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .brand-title { font-size: 17px; font-weight: 900; color: var(--gold); }
-    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .user-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
-
-    .user-email-badge {
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      color: var(--cyan);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .logout-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .panel-title { font-size: 16px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
-    .panel-sub { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
-    .menu-stack { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-
-    .hbtn {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-block;
-      color: #fff;
-    }
-
-    .hbtn-primary { background: linear-gradient(90deg, #1565c0, #00b0ff); }
-    .hbtn-success { background: linear-gradient(90deg, #00897b, #00e676); color: #04150c; }
-    .hbtn-danger { background: linear-gradient(90deg, #c2185b, #ff3b6b); }
-    .hbtn-gold { background: linear-gradient(90deg, var(--gold), var(--gold-2)); color: #140e00; box-shadow: 0 8px 24px rgba(255, 179, 0, 0.25); }
-    .hbtn-ghost { background: var(--panel-2); border-color: var(--border-soft); color: var(--text); }
-
-    .card-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
-
-    .plan-card {
-      background: linear-gradient(165deg, rgba(19, 32, 64, 0.96), rgba(9, 15, 32, 0.98));
-      border: 1px solid rgba(255, 213, 79, 0.34);
-      border-radius: 18px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .plan-price { font-size: 20px; font-weight: 900; color: var(--gold); }
-    .plan-tag {
-      font-size: 10px;
-      font-weight: 900;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(0, 229, 255, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 229, 255, 0.28);
-    }
-
-    .plan-name { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 6px; }
-    .plan-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
-
-    .qr-wrap {
-      text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.14), rgba(5, 9, 18, 0.95));
-      border: 2px solid rgba(255, 213, 79, 0.55);
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin: 12px 0;
-    }
-
-    .qr-frame {
-      display: inline-block;
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 18px;
-      border: 3px solid var(--gold);
-      margin: 10px auto;
-    }
-
-    .qr-canvas { width: 230px; height: 230px; display: block; image-rendering: pixelated; }
-
-    .price-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      color: #140e00;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .sensi-block {
-      background: rgba(5, 9, 18, 0.75);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--panel-2);
-      border: 1px solid var(--gold);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 999;
+      color: var(--green);
+      min-height: 16px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div id="authSection" class="auth-shell">
-      <div class="auth-card">
-        <div class="crown-pill">👑 ULTRA VIP HUB • IMPERIAL ROYALTY</div>
-        <h1 class="auth-title">लॉगिन / रजिस्टर करें</h1>
-        <p class="auth-sub">वेबसाइट खोलने के लिए अपना Gmail और पासवर्ड दर्ज करें।</p>
-
-        <div class="mode-tabs">
-          <button type="button" id="tabLogin" class="mode-tab active">लॉगिन करें</button>
-          <button type="button" id="tabRegister" class="mode-tab">नया अकाउंट बनाएं</button>
-        </div>
-
-        <form id="authForm">
-          <div class="field">
-            <label for="gmailInput">Gmail एड्रेस (@gmail.com)</label>
-            <input type="email" id="gmailInput" placeholder="example@gmail.com" required autocomplete="email" />
-          </div>
-          <div class="field">
-            <label for="passwordInput">पासवर्ड (न्यूनतम 6 अक्षर)</label>
-            <input type="password" id="passwordInput" placeholder="कम से कम 6 अक्षर डालें" minlength="6" required autocomplete="current-password" />
-          </div>
-          <button type="submit" id="authSubmitBtn" class="submit-btn">लॉगिन करें</button>
-          <div id="authMsg" class="auth-msg"></div>
-        </form>
-      </div>
-    </div>
-
-    <div id="appSection" class="hidden">
-      <div class="banner-box">
-        <div class="banner-pre">╔═════════════════════════╗
-  👑 𝐔𝐋𝐓𝐑𝐀 𝐕𝐈𝐏 𝐇𝐔𝐁 👑
-  ❖ 𝐈𝐌𝐏𝐄𝐑𝐈𝐀𝐋 𝐑𝐎𝐘𝐀𝐋𝐓𝐘 ❖
-╚═════════════════════════╝</div>
+    <div class="card">
+      <div class="top-bar">
+        <div class="brand-title">ULTRA VIP HUB</div>
+        <div class="upi-pill">UPI: 9135382402@ibl</div>
       </div>
 
-      <div class="topbar">
-        <div>
-          <div class="brand-title">GRAND IMPERIAL HUB</div>
-          <div class="brand-sub">
-            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span> •
-            Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('paid', this)">VIP Paid Plans</button>
+        <button class="tab-btn" onclick="switchTab('free', this)">Free Sensitivity</button>
+        <button class="tab-btn" onclick="switchTab('hz', this)">Frequency (Hz)</button>
+        <button class="tab-btn" onclick="switchTab('videos', this)">Info Videos</button>
+      </div>
+
+      <div id="tab-paid">
+        <div class="grid">
+          <div class="item-box">
+            <div class="item-title">One-Tap Headshot Pack</div>
+            <div class="item-sub">Close-range & drag headshot tuning for smooth aim.</div>
+            <div class="price">₹25</div>
+            <button class="btn btn-gold" onclick="openPayModal('One-Tap Headshot Pack', '25')">Pay via QR / UPI</button>
           </div>
-        </div>
-        <div class="user-chip">
-          <span id="activeUserEmail" class="user-email-badge"></span>
-          <button type="button" id="logoutBtn" class="logout-btn">लॉगआउट</button>
+          <div class="item-box">
+            <div class="item-title">Movement & Gloo Wall VIP</div>
+            <div class="item-sub">Fast rotation & gloo-wall placement sensitivity preset.</div>
+            <div class="price">₹49</div>
+            <button class="btn btn-gold" onclick="openPayModal('Movement & Gloo Wall VIP', '49')">Pay via QR / UPI</button>
+          </div>
+          <div class="item-box">
+            <div class="item-title">All-Device Pro Bundle</div>
+            <div class="item-sub">Complete sensitivity + DPI & custom HUD guide.</div>
+            <div class="price">₹99</div>
+            <button class="btn btn-gold" onclick="openPayModal('All-Device Pro Bundle', '99')">Pay via QR / UPI</button>
+          </div>
         </div>
       </div>
 
-      <div id="viewContainer" class="panel"></div>
+      <div id="tab-free" class="hidden">
+        <div class="grid">
+          <div class="item-box">
+            <div class="item-title">4GB RAM Preset</div>
+            <div class="item-sub">General: 192 | Red Dot: 185 | 2X: 176 | 4X: 168 | AWM: 145</div>
+            <button class="btn btn-cyan" onclick="copyText('4GB RAM -> Gen: 192, Red Dot: 185, 2X: 176, 4X: 168, AWM: 145', 'freeStatus')">Copy 4GB Sensi</button>
+          </div>
+          <div class="item-box">
+            <div class="item-title">6GB / 8GB RAM Preset</div>
+            <div class="item-sub">General: 198 | Red Dot: 190 | 2X: 182 | 4X: 174 | AWM: 155</div>
+            <button class="btn btn-cyan" onclick="copyText('6GB/8GB RAM -> Gen: 198, Red Dot: 190, 2X: 182, 4X: 174, AWM: 155', 'freeStatus')">Copy 8GB Sensi</button>
+          </div>
+          <div class="item-box">
+            <div class="item-title">12GB+ Flagship Preset</div>
+            <div class="item-sub">General: 200 | Red Dot: 195 | 2X: 188 | 4X: 180 | AWM: 160</div>
+            <button class="btn btn-cyan" onclick="copyText('12GB+ RAM -> Gen: 200, Red Dot: 195, 2X: 188, 4X: 180, AWM: 160', 'freeStatus')">Copy Flagship Sensi</button>
+          </div>
+        </div>
+        <div id="freeStatus" class="status-msg"></div>
+      </div>
+
+      <div id="tab-hz" class="hidden">
+        <div class="item-box">
+          <div class="item-title">Display Frequency (Hz) Configurator</div>
+          <div class="item-sub">Select your screen refresh rate to view recommended tuning.</div>
+          <div class="hz-row">
+            <button class="hz-chip active" onclick="setHz(60, this)">60Hz</button>
+            <button class="hz-chip" onclick="setHz(90, this)">90Hz</button>
+            <button class="hz-chip" onclick="setHz(120, this)">120Hz</button>
+            <button class="hz-chip" onclick="setHz(144, this)">144Hz</button>
+          </div>
+          <div id="hzResult" class="item-sub">60Hz Mode: High touch sample focus, smooth drag speed, balanced recoil.</div>
+        </div>
+      </div>
+
+      <div id="tab-videos" class="hidden">
+        <div class="grid">
+          <div class="item-box">
+            <div class="item-title">One-Tap Headshot Guide</div>
+            <div class="item-sub">Learn drag timing and crosshair placement for clean headshots.</div>
+            <a class="btn btn-cyan" href="https://www.youtube.com/@h4x_team555" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+          <div class="item-box">
+            <div class="item-title">Sensitivity & DPI Setup</div>
+            <div class="item-sub">Step-by-step setup guide for smooth movement without lag.</div>
+            <a class="btn btn-cyan" href="https://www.youtube.com/@h4x_team555" target="_blank" rel="noopener">Open Video Channel</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="qrModalBackdrop" class="qr-modal-backdrop hidden" onclick="closePayModal(event)">
+    <div class="qr-modal" onclick="event.stopPropagation()">
+      <div id="modalPlanTitle" class="item-title">VIP Plan</div>
+      <div id="modalPlanPrice" class="price">₹25</div>
+      <div class="item-sub">Scan QR with PhonePe or any UPI app</div>
+
+      <img
+        id="qrImage"
+        class="qr-img"
+        src="qr.jpg"
+        alt="PhonePe Payment QR Code"
+        onerror="this.style.display='none'; document.getElementById('qrFallback').classList.remove('hidden');"
+      />
+      <div id="qrFallback" class="item-sub hidden" style="color: var(--rose);">
+        QR image (qr.jpg) not loaded. Use UPI ID below.
+      </div>
+
+      <div class="upi-box">9135382402@ibl</div>
+
+      <div class="row-actions">
+        <button class="btn btn-cyan" onclick="copyText('9135382402@ibl', 'modalStatus')">Copy UPI ID</button>
+        <a id="upiIntentLink" class="btn btn-gold" href="upi://pay?pa=9135382402@ibl&pn=ULTRA%20VIP%20HUB&am=25&cu=INR">Open UPI App</a>
+      </div>
+
+      <div id="modalStatus" class="status-msg"></div>
+      <button class="btn btn-cyan" style="margin-top: 10px;" onclick="hidePayModal()">Close</button>
+    </div>
+  </div>
 
   <script>
-    const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
-    const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const USERS_STORAGE_KEY = "h4x_royal_users_v1";
-    const SESSION_STORAGE_KEY = "h4x_royal_session_v1";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v3";
-    const USED_UTRS_STORAGE_KEY = "h4x_royal_used_utrs_v1";
-    const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
-    const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
-
-    const SECRET_SALT = "H4X_ROYAL_9921";
-
     const UPI_ID = "9135382402@ibl";
-    const UPI_PAYEE_NAME = "H4X VIP STORE";
-    const INSTAGRAM_HANDLE = "@h4x_team555";
-    const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
-    const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
-    const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
-    const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
 
-    const FREE_SENSI_PRESETS = {
-      "2gb": { label: "2GB RAM", gen: 193, red: 189, x2: 182, x4: 176, snip: 158, free: 184, dpi: "375", fire: "40%" },
-      "3gb": { label: "3GB RAM", gen: 195, red: 191, x2: 184, x4: 179, snip: 162, free: 187, dpi: "398", fire: "42%" },
-      "4gb": { label: "4GB RAM", gen: 197, red: 193, x2: 187, x4: 182, snip: 166, free: 190, dpi: "428", fire: "44%" },
-      "6gb": { label: "6GB RAM", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 193, dpi: "478", fire: "46%" },
-      "8gb": { label: "8GB RAM", gen: 199, red: 197, x2: 193, x4: 188, snip: 176, free: 196, dpi: "538", fire: "48%" },
-      "12gb": { label: "12GB RAM", gen: 200, red: 199, x2: 196, x4: 191, snip: 182, free: 199, dpi: "602", fire: "50%" },
-      "iphone": { label: "iPhone", gen: 198, red: 196, x2: 191, x4: 186, snip: 174, free: 195, dpi: "Default (No DPI)", fire: "46%" }
-    };
-
-    const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "STARTER", title: "₹25 — Starter One-Tap Sensi", desc: "Basic One-Tap Headshot + Smooth Drag Settings.", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide" },
-      { id: "p50", price: 50, badge: "PRO", title: "₹50 — Pro Drag & Gloo Pack", desc: "Fast Gloo Wall + Mid/Close Range Headshot Lock.", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot" },
-      { id: "p99", price: 99, badge: "VIP PRO", title: "₹99 — VIP Pro Headshot Pack", desc: "High Accuracy One-Tap + Zero Recoil + With & Without DPI.", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile" },
-      { id: "p199", price: 199, badge: "ULTRA (199–249)", title: "₹199 — Ultra God-Level Pack", desc: "Ultra Fast Touch + Instant Head Lock + Custom Fire Size.", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock" },
-      { id: "p249", price: 249, badge: "SUPREME (199–249)", title: "₹249 — Supreme Tournament Pack", desc: "CS/BR Ranked & Custom Room Full Red Headshot Tuning.", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset" },
-      { id: "p300", price: 300, badge: "EMPEROR", title: "₹300 — Emperor Custom VIP Pack", desc: "Device-Specific Pro Sensitivity + Max Touch Response.", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold" },
-      { id: "p350", price: 350, badge: "IMMORTAL LEGEND", title: "₹350 — Immortal Legend Full VIP", desc: "All-in-One Ultimate Pack + Lifetime Device Tuning.", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Full VIP Access" }
-    ];
-
-    // =========================================================================
-    // REAL ISO/IEC 18004 QR CODE GENERATOR (GF(256) Reed-Solomon + Byte Mode)
-    // =========================================================================
-    const RealQR = (function () {
-      const EXP = new Array(256);
-      const LOG = new Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        EXP[i] = x;
-        LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-      function gfMul(a, b) {
-        if (a === 0 || b === 0) return 0;
-        return EXP[(LOG[a] + LOG[b]) % 255];
-      }
-
-      function polyMul(p, q) {
-        const res = new Array(p.length + q.length - 1).fill(0);
-        for (let i = 0; i < p.length; i++) {
-          for (let j = 0; j < q.length; j++) {
-            res[i + j] ^= gfMul(p[i], q[j]);
-          }
-        }
-        return res;
-      }
-
-      function rsGeneratorPoly(ecLen) {
-        let poly = [1];
-        for (let i = 0; i < ecLen; i++) {
-          poly = polyMul(poly, [1, EXP[i]]);
-        }
-        return poly;
-      }
-
-      function rsEncode(data, ecLen) {
-        const gen = rsGeneratorPoly(ecLen);
-        const msg = data.concat(new Array(ecLen).fill(0));
-        for (let i = 0; i < data.length; i++) {
-          const coef = msg[i];
-          if (coef !== 0) {
-            for (let j = 0; j < gen.length; j++) {
-              msg[i + j] ^= gfMul(gen[j], coef);
-            }
-          }
-        }
-        return msg.slice(data.length);
-      }
-
-      // Version 1..6 Byte mode (ECL = M) capacity table: [version, totalCodewords, ecCodewordsPerBlock, dataCodewords]
-      const SPECS = [
-        null,
-        { v: 1, size: 21, total: 26, ec: 10, data: 16, align: [] },
-        { v: 2, size: 25, total: 44, ec: 16, data: 28, align: [6, 18] },
-        { v: 3, size: 29, total: 70, ec: 26, data: 44, align: [6, 22] },
-        { v: 4, size: 33, total: 100, ec: 18, blocks: 2, data: 64, align: [6, 26] },
-        { v: 5, size: 37, total: 134, ec: 24, blocks: 2, data: 86, align: [6, 30] },
-        { v: 6, size: 41, total: 172, ec: 16, blocks: 4, data: 108, align: [6, 16, 34] }
-      ];
-
-      function utf8Bytes(str) {
-        if (window.TextEncoder) return Array.from(new TextEncoder().encode(str));
-        const out = [];
-        for (let i = 0; i < str.length; i++) {
-          let c = str.charCodeAt(i);
-          if (c < 0x80) out.push(c);
-          else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
-          else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
-        }
-        return out;
-      }
-
-      function buildCodewords(bytes, spec) {
-        const bits = [];
-        function pushBits(val, len) {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        }
-
-        // Mode indicator: 0100 (Byte)
-        pushBits(0b0100, 4);
-        // Character count indicator (8 bits for versions 1..9)
-        pushBits(bytes.length, 8);
-        for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
-
-        const maxBits = spec.data * 8;
-        const termLen = Math.min(4, Math.max(0, maxBits - bits.length));
-        pushBits(0, termLen);
-        while (bits.length % 8 !== 0) bits.push(0);
-
-        const codewords = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let b = 0;
-          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-          codewords.push(b);
-        }
-
-        const pads = [0xec, 0x11];
-        let pIdx = 0;
-        while (codewords.length < spec.data) {
-          codewords.push(pads[pIdx % 2]);
-          pIdx++;
-        }
-
-        const numBlocks = spec.blocks || 1;
-        const baseLen = Math.floor(spec.data / numBlocks);
-        const extra = spec.data % numBlocks;
-        const dataBlocks = [];
-        const ecBlocks = [];
-        let offset = 0;
-
-        for (let b = 0; b < numBlocks; b++) {
-          const len = baseLen + (b < extra ? 1 : 0);
-          const blk = codewords.slice(offset, offset + len);
-          offset += len;
-          dataBlocks.push(blk);
-          ecBlocks.push(rsEncode(blk, spec.ec));
-        }
-
-        const interleaved = [];
-        const maxDataLen = Math.max.apply(null, dataBlocks.map((d) => d.length));
-        for (let i = 0; i < maxDataLen; i++) {
-          for (let b = 0; b < numBlocks; b++) {
-            if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
-          }
-        }
-        for (let i = 0; i < spec.ec; i++) {
-          for (let b = 0; b < numBlocks; b++) {
-            interleaved.push(ecBlocks[b][i]);
-          }
-        }
-        return interleaved;
-      }
-
-      function createMatrix(size) {
-        return Array.from({ length: size }, () => new Array(size).fill(null));
-      }
-
-      function placeFinder(m, r, c) {
-        for (let dr = -1; dr <= 7; dr++) {
-          for (let dc = -1; dc <= 7; dc++) {
-            const rr = r + dr;
-            const cc = c + dc;
-            if (rr < 0 || cc < 0 || rr >= m.length || cc >= m.length) continue;
-            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-            const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-            const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-            m[rr][cc] = inBox && (border || center) ? 1 : 0;
-          }
-        }
-      }
-
-      function placeAlignment(m, r, c) {
-        for (let dr = -2; dr <= 2; dr++) {
-          for (let dc = -2; dc <= 2; dc++) {
-            const dist = Math.max(Math.abs(dr), Math.abs(dc));
-            m[r + dr][c + dc] = dist === 0 || dist === 2 ? 1 : 0;
-          }
-        }
-      }
-
-      function reserveFormatAreas(m) {
-        const n = m.length;
-        for (let i = 0; i <= 8; i++) {
-          if (i < n && m[8][i] === null) m[8][i] = 0;
-          if (i < n && m[i][8] === null) m[i][8] = 0;
-        }
-        for (let i = 0; i < 8; i++) {
-          if (m[8][n - 1 - i] === null) m[8][n - 1 - i] = 0;
-          if (m[n - 1 - i][8] === null) m[n - 1 - i][8] = 0;
-        }
-        m[n - 8][8] = 1;
-      }
-
-      // Format info for ECL = M (00) + mask (0..7)
-      const FORMAT_BITS = [
-        0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0
-      ];
-
-      function placeFormat(m, mask) {
-        const n = m.length;
-        const bits = FORMAT_BITS[mask];
-        const getBit = (idx) => (bits >> (14 - idx)) & 1;
-
-        // Around top-left finder
-        const tlCoords = [
-          [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
-          [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
-        ];
-        for (let i = 0; i < 15; i++) {
-          const [r, c] = tlCoords[i];
-          m[r][c] = getBit(i);
-        }
-
-        // Top-right & bottom-left
-        for (let i = 0; i < 8; i++) {
-          m[8][n - 1 - i] = getBit(i);
-        }
-        for (let i = 8; i < 15; i++) {
-          m[n - 15 + i][8] = getBit(i);
-        }
-      }
-
-      function maskFn(mask, r, c) {
-        switch (mask) {
-          case 0: return (r + c) % 2 === 0;
-          case 1: return r % 2 === 0;
-          case 2: return c % 3 === 0;
-          case 3: return (r + c) % 3 === 0;
-          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
-          default: return (r + c) % 2 === 0;
-        }
-      }
-
-      function generate(text) {
-        const bytes = utf8Bytes(text);
-        let spec = null;
-        for (let v = 1; v <= 6; v++) {
-          // 2 bytes overhead for mode + length
-          if (bytes.length + 2 <= SPECS[v].data) {
-            spec = SPECS[v];
-            break;
-          }
-        }
-        if (!spec) return null;
-
-        const n = spec.size;
-        const base = createMatrix(n);
-        const isFunction = Array.from({ length: n }, () => new Array(n).fill(false));
-
-        function setFunc(r, c, val) {
-          base[r][c] = val;
-          isFunction[r][c] = true;
-        }
-
-        const tempFn = createMatrix(n);
-        placeFinder(tempFn, 0, 0);
-        placeFinder(tempFn, 0, n - 7);
-        placeFinder(tempFn, n - 7, 0);
-
-        for (let i = 8; i < n - 8; i++) {
-          if (tempFn[6][i] === null) tempFn[6][i] = i % 2 === 0 ? 1 : 0;
-          if (tempFn[i][6] === null) tempFn[i][6] = i % 2 === 0 ? 1 : 0;
-        }
-
-        if (spec.align.length > 0) {
-          for (let r of spec.align) {
-            for (let c of spec.align) {
-              if (tempFn[r][c] === null) placeAlignment(tempFn, r, c);
-            }
-          }
-        }
-        reserveFormatAreas(tempFn);
-
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            if (tempFn[r][c] !== null) setFunc(r, c, tempFn[r][c]);
-          }
-        }
-
-        const codewords = buildCodewords(bytes, spec);
-        const dataBits = [];
-        for (let b of codewords) {
-          for (let i = 7; i >= 0; i--) dataBits.push((b >> i) & 1);
-        }
-
-        let bitIdx = 0;
-        let up = true;
-        for (let col = n - 1; col >= 1; col -= 2) {
-          if (col === 6) col = 5;
-          for (let count = 0; count < n; count++) {
-            const r = up ? n - 1 - count : count;
-            for (let d = 0; d < 2; d++) {
-              const c = col - d;
-              if (!isFunction[r][c]) {
-                base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx] : 0;
-                bitIdx++;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        // Use mask 0
-        const mask = 0;
-        const finalM = Array.from({ length: n }, (_, r) =>
-          Array.from({ length: n }, (_, c) => {
-            if (isFunction[r][c]) return base[r][c];
-            return maskFn(mask, r, c) ? base[r][c] ^ 1 : base[r][c];
-          })
-        );
-        placeFormat(finalM, mask);
-        return finalM;
-      }
-
-      function drawToCanvas(canvasId, text) {
-        const canvas = document.getElementById(canvasId);
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        const matrix = generate(text);
-        const size = canvas.width;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, size, size);
-
-        if (!matrix) return;
-        const count = matrix.length;
-        const quiet = 2;
-        const totalCells = count + quiet * 2;
-        const cellPx = Math.floor(size / totalCells);
-        const start = Math.floor((size - cellPx * totalCells) / 2);
-
-        for (let r = 0; r < count; r++) {
-          for (let c = 0; c < count; c++) {
-            if (matrix[r][c] === 1) {
-              ctx.fillStyle = "#000000";
-              ctx.fillRect(
-                start + (c + quiet) * cellPx,
-                start + (r + quiet) * cellPx,
-                cellPx,
-                cellPx
-              );
-            }
-          }
-        }
-      }
-
-      return { drawToCanvas };
-    })();
-
-    let mode = "login";
-    let currentUserEmail = "";
-
-    const authSection = document.getElementById("authSection");
-    const appSection = document.getElementById("appSection");
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
-    const authForm = document.getElementById("authForm");
-    const gmailInput = document.getElementById("gmailInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const authSubmitBtn = document.getElementById("authSubmitBtn");
-    const authMsg = document.getElementById("authMsg");
-    const activeUserEmail = document.getElementById("activeUserEmail");
-    const userRankBadge = document.getElementById("userRankBadge");
-    const userFreqBadge = document.getElementById("userFreqBadge");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const viewContainer = document.getElementById("viewContainer");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2400);
-    }
-
-    function copyText(txt) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast("कॉपी हो गया: " + txt)).catch(() => showToast(txt));
-      } else {
-        showToast(txt);
-      }
-    }
-
-    function showMsg(text, type) {
-      authMsg.textContent = text;
-      authMsg.className = "auth-msg " + type;
-    }
-
-    function setMode(newMode) {
-      mode = newMode;
-      authMsg.className = "auth-msg";
-      authMsg.textContent = "";
-      if (mode === "login") {
-        tabLogin.classList.add("active");
-        tabRegister.classList.remove("active");
-        authSubmitBtn.textContent = "लॉगिन करें";
-      } else {
-        tabRegister.classList.add("active");
-        tabLogin.classList.remove("active");
-        authSubmitBtn.textContent = "अकाउंट बनाएं और आगे बढ़ें";
-      }
-    }
-
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
-    }
-
-    function getPaidRecords() {
-      try { return JSON.parse(localStorage.getItem(PAID_SENSI_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
-    }
-
-    function savePaidRecords(records) {
-      localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(records));
-    }
-
-    function getUsedUtrs() {
-      try { return JSON.parse(localStorage.getItem(USED_UTRS_STORAGE_KEY) || "[]"); } catch (e) { return []; }
-    }
-
-    function saveUsedUtrs(arr) {
-      localStorage.setItem(USED_UTRS_STORAGE_KEY, JSON.stringify(arr));
-    }
-
-    function getFrequency() {
-      try { return localStorage.getItem(FREQ_STORAGE_KEY) || "120Hz"; } catch (e) { return "120Hz"; }
-    }
-
-    function setFrequency(val) {
-      const clean = (val || "120Hz").trim();
-      try { localStorage.setItem(FREQ_STORAGE_KEY, clean); } catch (e) {}
-      updateHeaderBadges();
-    }
-
-    function getFreqNote(freq) {
-      const num = parseInt(freq, 10) || 120;
-      if (num <= 60) return "60Hz Standard: हल्का और स्थिर upward drag रखें।";
-      if (num <= 90) return "90Hz Smooth: medium-fast drag और quick gloo wall timing रखें।";
-      if (num <= 120) return "120Hz High: तेज़ one-tap flick और instant gloo wall cancel रखें।";
-      return `${num}Hz Ultra: ultra-fast touch response—over-drag से बचें।`;
-    }
-
-    function isValidGmail(email) {
-      return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
-    }
-
-    function isStrictValidUtr(utr) {
-      if (!/^\d{12}$/.test(utr)) return false;
-      if (/^(\d)\1{11}$/.test(utr)) return false;
-      if (utr === "123456789012" || utr === "987654321098") return false;
-      return true;
-    }
-
-    function computeUnlockCode(utr, planId) {
-      const raw = `${SECRET_SALT}:${utr}:${planId}`;
-      let h = 2166136261;
-      for (let i = 0; i < raw.length; i++) {
-        h ^= raw.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return "VIP-" + (Math.abs(h) % 900000 + 100000);
-    }
-
-    function sendNotification(actionType, userEmail, extraNote) {
-      if (!NOTIFY_WEBHOOK_URL || NOTIFY_WEBHOOK_URL.includes("YOUR_FORM_ID")) return;
-      const payload = JSON.stringify({
-        _subject: "ULTRA VIP HUB — " + actionType,
-        admin_email: ADMIN_ALERT_EMAIL,
-        message: `${userEmail} ने वेबसाइट पर ${actionType} किया है।`,
-        event: actionType,
-        user_gmail: userEmail,
-        extra: extraNote || "",
-        timestamp: new Date().toISOString(),
-        page_url: window.location.href
+    function switchTab(name, btn) {
+      ["paid", "free", "hz", "videos"].forEach(id => {
+        document.getElementById("tab-" + id).classList.add("hidden");
       });
-
-      if (navigator.sendBeacon) {
-        try {
-          const blob = new Blob([payload], { type: "application/json" });
-          navigator.sendBeacon(NOTIFY_WEBHOOK_URL, blob);
-          return;
-        } catch (e) {}
-      }
-
-      fetch(NOTIFY_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: payload,
-        keepalive: true
-      }).catch(() => {});
+      document.getElementById("tab-" + name).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
     }
 
-    function sendPaidClickAlert(labelText) {
-      let count = 1;
-      try {
-        count = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
-        localStorage.setItem(PAID_CLICK_COUNT_KEY, String(count));
-      } catch (e) {}
-      sendNotification(
-        `Paid Sensi Click #${count} (${labelText})`,
-        currentUserEmail || "Guest User",
-        `Click Count: ${count} | Button: ${labelText} | Freq: ${getFrequency()}`
-      );
-    }
-
-    document.addEventListener("click", function (ev) {
-      const target = ev.target && ev.target.closest("[data-paid-click]");
-      if (target) {
-        const lbl = target.getAttribute("data-paid-click") || "Paid Sensi Button";
-        sendPaidClickAlert(lbl);
-      }
-    }, true);
-
-    function updateHeaderBadges() {
-      if (userRankBadge) {
-        const rec = getPaidRecords()[currentUserEmail];
-        if (rec && rec.verified) {
-          userRankBadge.textContent = `👑 PAID ₹${rec.amount} VIP`;
-        } else if (rec) {
-          userRankBadge.textContent = "⏳ VERIFYING UTR";
-        } else {
-          userRankBadge.textContent = "IMPERIAL VIP";
-        }
-      }
-      if (userFreqBadge) {
-        userFreqBadge.textContent = getFrequency();
-      }
-    }
-
-    function renderHome() {
-      updateHeaderBadges();
-      const rec = getPaidRecords()[currentUserEmail];
-      const freq = getFrequency();
-      let paidBtnLabel = "🔥 Paid Sensi Store (₹25 – ₹350 PLANS) 👑";
-      if (rec && rec.verified) {
-        paidBtnLabel = `👑 Paid Sensi (₹${rec.amount} UNLOCKED ✅)`;
-      } else if (rec) {
-        paidBtnLabel = `⏳ Paid Sensi Pending UTR Verify (₹${rec.amount})`;
-      }
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">👑 GRAND IMPERIAL HUB</div>
-        <p class="panel-sub">Active Frequency: <strong style="color:var(--cyan);">${freq}</strong> • Neeche se apna section chunein:</p>
-        <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-success" onclick="renderFreeSensiMenu()">🆓 Free Sensitivity (2GB – 12GB & iPhone)</button>
-          <button type="button" class="hbtn hbtn-gold" data-paid-click="Paid Sensi Store Button" onclick="renderPaidPlans()">${paidBtnLabel}</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderFrequencyMenu()">⚡ Frequency Setting (${freq})</button>
-          <a class="hbtn hbtn-success" href="${CAPCUT_URL}" target="_blank" rel="noopener noreferrer">💎 CapCut (VIP)</a>
-          <a class="hbtn hbtn-primary" href="${EXTRA_APK_URL}" target="_blank" rel="noopener noreferrer">⚡ Tracker (ELITE)</a>
-          <a class="hbtn hbtn-danger" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</a>
-          <a class="hbtn hbtn-ghost" href="${WEBSITE_URL}" target="_blank" rel="noopener noreferrer">🌐 Official Website</a>
-        </div>
-      `;
-    }
-
-    function renderFreeSensiMenu() {
-      const freq = getFrequency();
-      viewContainer.innerHTML = `
-        <div class="panel-title">🆓 FREE SENSITIVITY (ALL DEVICES)</div>
-        <p class="panel-sub">Frequency: <strong style="color:var(--cyan);">${freq}</strong> — अपना RAM या iPhone चुनें:</p>
-        <div class="grid-2">
-          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensiDetail('2gb', false)">2GB RAM</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensiDetail('3gb', false)">3GB RAM</button>
-          <button type="button" class="hbtn hbtn-success" onclick="renderFreeSensiDetail('4gb', false)">4GB RAM</button>
-          <button type="button" class="hbtn hbtn-success" onclick="renderFreeSensiDetail('6gb', false)">6GB RAM</button>
-          <button type="button" class="hbtn hbtn-gold" onclick="renderFreeSensiDetail('8gb', false)">8GB RAM</button>
-          <button type="button" class="hbtn hbtn-gold" onclick="renderFreeSensiDetail('12gb', false)">12GB RAM</button>
-          <button type="button" class="hbtn hbtn-danger" onclick="renderFreeSensiDetail('iphone', true)">🍎 iPhone</button>
-        </div>
-        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderHome()">↩️ Back to Imperial Menu</button>
-      `;
-    }
-
-    function renderFreeSensiDetail(tierKey, withoutDpi) {
-      const p = FREE_SENSI_PRESETS[tierKey] || FREE_SENSI_PRESETS["6gb"];
-      const freq = getFrequency();
-      const boost = withoutDpi ? 3 : 0;
-      const gen = Math.min(200, p.gen + boost);
-      const red = Math.min(200, p.red + boost);
-      const x2 = Math.min(200, p.x2 + boost);
-      const x4 = Math.min(200, p.x4 + boost);
-      const snip = Math.min(200, p.snip + boost);
-      const free = Math.min(200, p.free + boost);
-      const dpiText = withoutDpi ? "Default (No DPI)" : p.dpi;
-      const copyStr = `Free Sensi (${p.label}, ${freq}, ${dpiText}) | Gen:${gen} Red:${red} 2X:${x2} 4X:${x4} Snip:${snip} Free:${free} | Fire:${p.fire}`;
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">🆓 FREE SENSI — ${p.label} (${withoutDpi ? "Without DPI" : "With DPI"})</div>
-        <div class="sensi-block">Device / RAM : ${p.label}
-Frequency    : ${freq}
-DPI          : ${dpiText}
-Fire Button  : ${p.fire}
-
-General      : ${gen}
-Red Dot      : ${red}
-2X Scope     : ${x2}
-4X Scope     : ${x4}
-Sniper Scope : ${snip}
-Free Look    : ${free}
-
-Tip: ${getFreqNote(freq)}</div>
-        <div class="menu-stack" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-gold" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Free Sensitivity Copy Karein</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensiDetail('${tierKey}', ${!withoutDpi})">${withoutDpi ? "👑 With DPI Sensi देखें" : "🚫 Without DPI Sensi देखें"}</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderFreeSensiMenu()">↩️ Back to Free Sensi</button>
-        </div>
-      `;
-    }
-
-    function renderFrequencyMenu() {
-      const currentFreq = getFrequency();
-      viewContainer.innerHTML = `
-        <div class="panel-title">⚡ FREQUENCY SETTING (REFRESH / TOUCH RATE)</div>
-        <p class="panel-sub">वर्तमान Frequency: <strong style="color:var(--cyan);">${currentFreq}</strong> — अपना Hz चुनें:</p>
-        <div class="grid-2">
-          <button type="button" class="hbtn hbtn-ghost" onclick="saveFreqChoice('60Hz')">60Hz</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="saveFreqChoice('90Hz')">90Hz</button>
-          <button type="button" class="hbtn hbtn-gold" onclick="saveFreqChoice('120Hz')">120Hz</button>
-          <button type="button" class="hbtn hbtn-success" onclick="saveFreqChoice('144Hz')">144Hz</button>
-        </div>
-        <div class="card-box" style="margin-top:14px;">
-          <div class="field" style="margin-bottom:8px;">
-            <label for="customFreqInput">Custom Frequency (Hz)</label>
-            <input type="number" id="customFreqInput" min="30" max="360" placeholder="जैसे: 165 या 240" />
-          </div>
-          <button type="button" class="hbtn hbtn-primary" onclick="saveCustomFreq()">✅ Custom Hz सेव करें</button>
-          <div style="margin-top:10px;font-size:12px;color:var(--muted);">${getFreqNote(currentFreq)}</div>
-        </div>
-        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderHome()">↩️ Back to Imperial Menu</button>
-      `;
-    }
-
-    window.saveFreqChoice = function (freqVal) {
-      setFrequency(freqVal);
-      showToast(`Frequency सेट: ${freqVal}`);
-      renderFrequencyMenu();
-    };
-
-    window.saveCustomFreq = function () {
-      const inp = document.getElementById("customFreqInput");
-      const val = parseInt((inp && inp.value) || "", 10);
-      if (!val || val < 30 || val > 360) {
-        showToast("कृपया 30 से 360 के बीच वैध Hz डालें।");
-        return;
-      }
-      setFrequency(`${val}Hz`);
-      showToast(`Custom Frequency सेट: ${val}Hz`);
-      renderFrequencyMenu();
-    };
-
-    function renderPaidPlans() {
-      const rec = getPaidRecords()[currentUserEmail];
-      const freq = getFrequency();
-      let statusBanner = "";
-      if (rec && rec.verified) {
-        statusBanner = `
-          <div class="card-box" style="border-color:var(--green);margin-bottom:12px;">
-            <strong style="color:var(--green);">✅ ACTIVE PLAN: ${rec.planTitle} (₹${rec.amount})</strong><br />
-            <button type="button" class="hbtn hbtn-gold" style="margin-top:8px;" data-paid-click="Open Unlocked Sensi" onclick="renderPaidSensiUnlocked()">👑 अपना अनलॉक Paid Sensi खोलें</button>
-          </div>
-        `;
-      } else if (rec) {
-        statusBanner = `
-          <div class="card-box" style="border-color:var(--gold);margin-bottom:12px;">
-            <strong style="color:var(--gold);">⏳ UTR SUBMITTED (VERIFICATION PENDING): ${rec.planTitle}</strong><br />
-            ▸ UTR: ${rec.utr} &nbsp;|&nbsp; Device: ${rec.device} &nbsp;|&nbsp; Freq: ${rec.frequency || freq}<br />
-            <button type="button" class="hbtn hbtn-gold" style="margin-top:8px;" data-paid-click="Open Unlock Code Screen" onclick="renderPendingUnlock('${rec.planId}')">🔑 Admin Unlock Code डालकर अनलॉक करें</button>
-          </div>
-        `;
-      }
-
-      const cardsHtml = PAID_PLANS.map(
-        (p) => `
-        <div class="plan-card" data-paid-click="Plan Card ₹${p.price}">
-          <div>
-            <div class="plan-top">
-              <span class="plan-price">₹${p.price}</span>
-              <span class="plan-tag">${p.badge}</span>
-            </div>
-            <div class="plan-name">${p.title}</div>
-            <div class="plan-desc">${p.desc}</div>
-          </div>
-          <button type="button" class="hbtn hbtn-gold" data-paid-click="Open Scanner ₹${p.price}" onclick="renderPlanScanner('${p.id}')">📲 ₹${p.price} का स्कैनर खोलें</button>
-        </div>
-      `
-      ).join("");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">👑 PAID SENSI VIP STORE (₹25 – ₹350)</div>
-        <p class="panel-sub">UPI ID: <strong>${UPI_ID}</strong> • Freq: <strong style="color:var(--cyan);">${freq}</strong> • वैध 12-अंकों का UTR और एडमिन Unlock Code ज़रूरी है:</p>
-        ${statusBanner}
-        <div class="plan-grid">${cardsHtml}</div>
-        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderHome()">↩️ Back to Imperial Menu</button>
-      `;
-    }
-
-    function renderPlanScanner(planId, qrMode) {
-      const plan = PAID_PLANS.find((x) => x.id === planId);
-      if (!plan) return renderPaidPlans();
-
-      const activeQrMode = qrMode || "open";
-      const savedFreq = getFrequency();
-      const openUpiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&cu=INR`;
-      const lockedUpiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${plan.price}&cu=INR`;
-      const currentLink = activeQrMode === "locked" ? lockedUpiLink : openUpiLink;
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">📲 ${plan.title}</div>
-        <div class="qr-wrap" data-paid-click="QR Scanner Box ₹${plan.price}">
-          <div class="price-badge">PAY ₹${plan.price} ONLY • ${plan.badge}</div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
-            ${activeQrMode === "open"
-              ? "Open QR: स्कैन करने पर UPI ऐप में ₹" + plan.price + " डालकर पेमेंट करें।"
-              : "Amount QR: ₹" + plan.price + " अमाउंट के साथ QR।"}
-          </div>
-          <div class="grid-2" style="max-width:420px;margin:0 auto 8px;">
-            <button type="button" class="hbtn ${activeQrMode === "open" ? "hbtn-gold" : "hbtn-ghost"}" data-paid-click="Open QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'open')">✅ Open QR</button>
-            <button type="button" class="hbtn ${activeQrMode === "locked" ? "hbtn-gold" : "hbtn hbtn-ghost"}" data-paid-click="Fixed QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'locked')">₹${plan.price} Amount QR</button>
-          </div>
-          <div class="qr-frame">
-            <canvas id="realQrCanvas" class="qr-canvas" width="230" height="230"></canvas>
-          </div>
-          <div style="font-size:13px;font-weight:800;color:var(--cyan);">UPI ID: ${UPI_ID}</div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
-            <button type="button" class="hbtn hbtn-ghost" style="width:auto;padding:9px 14px;" data-paid-click="Copy UPI ₹${plan.price}" onclick="copyText('${UPI_ID}')">📋 UPI ID कॉपी करें</button>
-            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" data-paid-click="UPI App Pay ₹${plan.price}" href="${openUpiLink}">📲 UPI ऐप खोलें</a>
-          </div>
-        </div>
-
-        <div class="card-box">
-          <div class="field">
-            <label for="paidFreqSelect">Frequency (Hz) चुनें</label>
-            <select id="paidFreqSelect">
-              <option value="60Hz" ${savedFreq === "60Hz" ? "selected" : ""}>60Hz</option>
-              <option value="90Hz" ${savedFreq === "90Hz" ? "selected" : ""}>90Hz</option>
-              <option value="120Hz" ${savedFreq === "120Hz" ? "selected" : ""}>120Hz</option>
-              <option value="144Hz" ${savedFreq === "144Hz" ? "selected" : ""}>144Hz</option>
-              <option value="${savedFreq}" ${!["60Hz","90Hz","120Hz","144Hz"].includes(savedFreq) ? "selected" : ""}>${savedFreq}</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="paidDeviceInput">अपना मोबाइल नाम और RAM लिखें</label>
-            <input type="text" id="paidDeviceInput" placeholder="जैसे: OPPO K12 8GB / iPhone" />
-          </div>
-          <div class="field">
-            <label for="paidUtrInput">12-अंकों का असली UTR नंबर (सिर्फ 12 अंक)</label>
-            <input type="text" id="paidUtrInput" placeholder="12 अंकों का UTR नंबर डालें" maxlength="12" inputmode="numeric" />
-          </div>
-          <button type="button" class="hbtn hbtn-gold" data-paid-click="Submit UTR ₹${plan.price}" onclick="submitUtrForVerification('${plan.id}')">📩 ₹${plan.price} UTR सबमिट करें</button>
-          <div id="paidErrMsg" style="margin-top:8px;font-size:12px;color:#ff9ab2;"></div>
-        </div>
-
-        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderPaidPlans()">↩️ Back to Paid Sensi Plans</button>
-      `;
-
-      RealQR.drawToCanvas("realQrCanvas", currentLink);
-    }
-
-    window.submitUtrForVerification = function (planId) {
-      const plan = PAID_PLANS.find((x) => x.id === planId);
-      if (!plan) return;
-
-      const freqEl = document.getElementById("paidFreqSelect");
-      const devEl = document.getElementById("paidDeviceInput");
-      const utrEl = document.getElementById("paidUtrInput");
-      const errEl = document.getElementById("paidErrMsg");
-
-      const chosenFreq = ((freqEl && freqEl.value) || getFrequency()).trim();
-      setFrequency(chosenFreq);
-
-      const device = ((devEl && devEl.value) || "").trim();
-      const utr = ((utrEl && utrEl.value) || "").replace(/\s+/g, "");
-
-      if (device.length < 2) {
-        if (errEl) errEl.textContent = "कृपया अपने मोबाइल का नाम और RAM दर्ज करें।";
-        return;
-      }
-
-      if (!isStrictValidUtr(utr)) {
-        if (errEl) errEl.textContent = "❌ फ़ेक या गलत UTR अमान्य है! कृपया 12 अंकों का असली UTR नंबर डालें।";
-        return;
-      }
-
-      const usedUtrs = getUsedUtrs();
-      if (usedUtrs.includes(utr)) {
-        if (errEl) errEl.textContent = "❌ यह UTR नंबर पहले ही इस्तेमाल हो चुका है। नया वैध UTR डालें।";
-        return;
-      }
-
-      usedUtrs.push(utr);
-      saveUsedUtrs(usedUtrs);
-
-      const expectedCode = computeUnlockCode(utr, plan.id);
-      const records = getPaidRecords();
-      records[currentUserEmail] = {
-        planId: plan.id,
-        planTitle: plan.title,
-        amount: plan.price,
-        device,
-        frequency: chosenFreq,
-        utr,
-        expectedCode,
-        verified: false,
-        submittedAt: new Date().toISOString()
+    function setHz(hz, btn) {
+      document.querySelectorAll(".hz-chip").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const notes = {
+        60: "60Hz Mode: High touch sample focus, smooth drag speed, balanced recoil.",
+        90: "90Hz Mode: Fast swipe response, crisp aim tracking, fluid movement.",
+        120: "120Hz Mode: Ultra-fast screen refresh, quick flick shots, steady control.",
+        144: "144Hz Mode: Maximum frame smoothness, instant target lock, pro pace."
       };
-      savePaidRecords(records);
-
-      sendNotification(
-        `UTR Verify Request ₹${plan.price} (${plan.badge})`,
-        currentUserEmail,
-        `Plan: ${plan.title} | Device: ${device} | Freq: ${chosenFreq} | UTR: ${utr} | Unlock Code: ${expectedCode}`
-      );
-
-      showToast("UTR भेज दिया गया! अब Unlock Code डालें।");
-      updateHeaderBadges();
-      renderPendingUnlock(plan.id);
-    };
-
-    function renderPendingUnlock(planId) {
-      const rec = getPaidRecords()[currentUserEmail];
-      const plan = PAID_PLANS.find((x) => x.id === (planId || (rec && rec.planId))) || PAID_PLANS[0];
-      if (!rec) return renderPlanScanner(plan.id);
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">⏳ पेमेंट वेरिफ़िकेशन — ${plan.title}</div>
-        <div class="card-box">
-          <strong>▸ User:</strong> ${currentUserEmail}<br />
-          <strong>▸ Device:</strong> ${rec.device}<br />
-          <strong>▸ Frequency:</strong> ${rec.frequency || getFrequency()}<br />
-          <strong>▸ UTR:</strong> ${rec.utr}<br />
-          <strong>▸ Status:</strong> <span style="color:var(--gold);font-weight:800;">Pending Admin Approval</span>
-        </div>
-        <div class="card-box">
-          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
-            आपका UTR एडमिन Gmail (<code>${ADMIN_ALERT_EMAIL}</code>) पर भेज दिया गया है। पेमेंट कन्फ़र्म होने के बाद एडमिन से मिला <strong>Unlock Code</strong> नीचे डालें:
-          </div>
-          <div class="field">
-            <label for="unlockCodeInput">Unlock Code (जैसे: VIP-123456)</label>
-            <input type="text" id="unlockCodeInput" placeholder="VIP-XXXXXX" />
-          </div>
-          <button type="button" class="hbtn hbtn-gold" data-paid-click="Submit Unlock Code ₹${plan.price}" onclick="verifyUnlockCode('${plan.id}')">🔓 Unlock Code डालकर Paid Sensi खोलें</button>
-          <div id="codeErrMsg" style="margin-top:8px;font-size:12px;color:#ff9ab2;"></div>
-        </div>
-        <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderPaidPlans()">↩️ Back to Paid Sensi Plans</button>
-      `;
+      document.getElementById("hzResult").textContent = notes[hz] || notes[60];
     }
 
-    window.verifyUnlockCode = function (planId) {
-      const rec = getPaidRecords()[currentUserEmail];
-      const codeEl = document.getElementById("unlockCodeInput");
-      const errEl = document.getElementById("codeErrMsg");
-      if (!rec) return;
-
-      const entered = ((codeEl && codeEl.value) || "").trim().toUpperCase();
-      if (!entered || entered !== rec.expectedCode) {
-        if (errEl) errEl.textContent = "❌ गलत Unlock Code! फ़ेक UTR या बिना कन्फ़र्म कोड से सेंसी अनलॉक नहीं होगी।";
-        return;
-      }
-
-      rec.verified = true;
-      rec.verifiedAt = new Date().toISOString();
-      const records = getPaidRecords();
-      records[currentUserEmail] = rec;
-      savePaidRecords(records);
-
-      sendNotification(
-        `Paid Sensi Verified & Unlocked ₹${rec.amount}`,
-        currentUserEmail,
-        `Plan: ${rec.planTitle} | Freq: ${rec.frequency || getFrequency()} | UTR: ${rec.utr}`
-      );
-
-      showToast("Paid Sensi वेरिफ़ाई होकर अनलॉक हो गया!");
-      updateHeaderBadges();
-      renderPaidSensiUnlocked();
-    };
-
-    function renderPaidSensiUnlocked() {
-      const userPaid = getPaidRecords()[currentUserEmail];
-      if (!userPaid || !userPaid.verified) return renderPaidPlans();
-      const plan = PAID_PLANS.find((x) => x.id === userPaid.planId) || PAID_PLANS[2];
-      const freq = userPaid.frequency || getFrequency();
-      const copyStr = `${plan.title} (${userPaid.device}, ${freq}) | Gen:${plan.gen} Red:${plan.red} 2X:${plan.x2} 4X:${plan.x4} | DPI:${plan.dpi} | Fire:${plan.fire}`;
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">👑 ${plan.title} — UNLOCKED ✅</div>
-        <div class="card-box">
-          ▸ Member: ${currentUserEmail}<br />
-          ▸ Device: ${userPaid.device}<br />
-          ▸ Frequency: ${freq}<br />
-          ▸ UTR: ${userPaid.utr}
-        </div>
-        <div class="sensi-block">Frequency   : ${freq}
-General     : ${plan.gen}
-Red Dot     : ${plan.red}
-2X Scope    : ${plan.x2}
-4X Scope    : ${plan.x4}
-Sniper Scope: ${plan.snip}
-Free Look   : ${plan.free}
-Fire Button : ${plan.fire}
-DPI         : ${plan.dpi}
-Bonus       : ${plan.bonus}
-Freq Tip    : ${getFreqNote(freq)}</div>
-        <div class="menu-stack" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-gold" data-paid-click="Copy Unlocked Sensi ₹${plan.price}" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Paid VIP Sensi Copy Karein</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ Back to Imperial Menu</button>
-        </div>
-      `;
+    function openPayModal(planName, amount) {
+      document.getElementById("modalPlanTitle").textContent = planName;
+      document.getElementById("modalPlanPrice").textContent = "₹" + amount;
+      document.getElementById("modalStatus").textContent = "";
+      const img = document.getElementById("qrImage");
+      img.style.display = "block";
+      document.getElementById("qrFallback").classList.add("hidden");
+      document.getElementById("upiIntentLink").href =
+        "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
+        "&pn=" + encodeURIComponent("ULTRA VIP HUB") +
+        "&am=" + encodeURIComponent(amount) +
+        "&cu=INR";
+      document.getElementById("qrModalBackdrop").classList.remove("hidden");
     }
 
-    function unlockApp(email) {
-      currentUserEmail = email;
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ email, loggedInAt: Date.now() }));
-      activeUserEmail.textContent = email;
-      authSection.classList.add("hidden");
-      appSection.classList.remove("hidden");
-      renderHome();
+    function hidePayModal() {
+      document.getElementById("qrModalBackdrop").classList.add("hidden");
     }
 
-    function lockApp() {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      currentUserEmail = "";
-      appSection.classList.add("hidden");
-      authSection.classList.remove("hidden");
-      passwordInput.value = "";
+    function closePayModal(e) {
+      if (e.target.id === "qrModalBackdrop") hidePayModal();
     }
 
-    tabLogin.addEventListener("click", () => setMode("login"));
-    tabRegister.addEventListener("click", () => setMode("register"));
-    logoutBtn.addEventListener("click", lockApp);
-
-    authForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = gmailInput.value.trim().toLowerCase();
-      const password = passwordInput.value;
-
-      if (!isValidGmail(email)) {
-        showMsg("कृपया मान्य @gmail.com पता दर्ज करें।", "err");
-        return;
+    function copyText(text, targetId) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById(targetId).textContent = "Copied: " + text;
+        }).catch(() => fallbackCopy(text, targetId));
+      } else {
+        fallbackCopy(text, targetId);
       }
-      if (password.length < 6) {
-        showMsg("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", "err");
-        return;
-      }
+    }
 
-      const users = getUsers();
-      if (mode === "register" && users[email]) {
-        showMsg("यह Gmail पहले से रजिस्टर्ड है। कृपया लॉगिन टैब चुनें।", "err");
-        return;
-      }
-      if (users[email] && users[email].password !== password) {
-        showMsg("गलत पासवर्ड। कृपया सही पासवर्ड डालें।", "err");
-        return;
-      }
-
-      users[email] = { password, createdAt: new Date().toISOString() };
-      saveUsers(users);
-      showMsg("सफल! नोटिफ़िकेशन भेजा जा रहा है...", "ok");
-      sendNotification(mode === "register" ? "नया अकाउंट रजिस्टर हुआ" : "वेबसाइट पर लॉगिन किया", email);
-      unlockApp(email);
-    });
-
-    (function initSession() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
-        if (saved && saved.email && isValidGmail(saved.email)) {
-          unlockApp(saved.email);
-        }
-      } catch (e) {}
-    })();
+    function fallbackCopy(text, targetId) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      document.getElementById(targetId).textContent = "Copied: " + text;
+    }
   </script>
 </body>
 </html>
