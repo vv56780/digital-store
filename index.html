@@ -1,64 +1,319 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Store Portal</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>H4X FILEEXPERT — IMPERIAL ROYALTY</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: #0f1422;
+      --card-2: #151c30;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6ff;
+      --muted: #9aa6c7;
+      --accent: #00e5ff;
+      --accent-2: #7c4dff;
+      --free: #00e676;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131b33 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(124, 77, 255, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .free-pill {
+      display: inline-block;
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--free);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: clamp(24px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      color: var(--accent);
+    }
+
+    .desc {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--accent);
+      color: #050811;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(0, 229, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .free-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--free);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header class="hero">
+      <div class="free-pill">100% FREE ACCESS • NO PAYMENT REQUIRED</div>
+      <h1 class="title">H4X FILEEXPERT</h1>
+      <div class="subtitle">IMPERIAL ROYALTY</div>
+      <p class="desc">Free files, tools, scripts, and presets hub — open access for everyone.</p>
+    </header>
 
-  <div class="top-bar">
-    <button class="btn-red" onclick="openModal('Deposit Guide', 'यहाँ आप UPI या QR कोड से वॉलेट बैलेंस जोड़ने की जानकारी दिखा सकते हैं।')">HOW TO DEPOSIT?</button>
-    <div class="badge-circle">STORE</div>
+    <section class="controls">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="text"
+        placeholder="Search files, tools, scripts, presets..."
+        oninput="renderItems()"
+      />
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-cat="all" onclick="selectCategory(this)">All</button>
+        <button class="chip" data-cat="tools" onclick="selectCategory(this)">Tools</button>
+        <button class="chip" data-cat="scripts" onclick="selectCategory(this)">Scripts</button>
+        <button class="chip" data-cat="presets" onclick="selectCategory(this)">Presets</button>
+        <button class="chip" data-cat="packs" onclick="selectCategory(this)">Packs</button>
+      </div>
+    </section>
+
+    <main class="grid" id="itemsGrid"></main>
   </div>
 
-  <div class="banner-green" onclick="openModal('Support', 'सपोर्ट या कम्युनिटी हेल्प के लिए यहाँ अपना लिंक जोड़ें।')">
-    SUPPORT & HELP CENTER
-  </div>
+  <script>
+    const ITEMS = [
+      {
+        title: "H4X Utility Pack v1",
+        category: "packs",
+        desc: "Free starter bundle with quick setup notes and clean structure.",
+        link: "#free-pack-1"
+      },
+      {
+        title: "Quick Config Script",
+        category: "scripts",
+        desc: "Lightweight automation script ready for free download and testing.",
+        link: "#free-script-1"
+      },
+      {
+        title: "Clean UI Preset",
+        category: "presets",
+        desc: "Modern dark interface preset with zero lock or deposit steps.",
+        link: "#free-preset-1"
+      },
+      {
+        title: "File Helper Tool",
+        category: "tools",
+        desc: "Simple free helper utility for organizing files and assets.",
+        link: "#free-tool-1"
+      }
+    ];
 
-  <div class="balance-box">
-    <span class="balance-label">AVAILABLE BALANCE:</span>
-    <span class="balance-amount" id="walletBalance">₹0.00</span>
-  </div>
+    let activeCategory = "all";
 
-  <button class="guide-btn" onclick="openModal('How To Buy & Use', '1. पहले वॉलेट में बैलेंस जोड़ें। 2. अपना पसंदीदा पैक चुनें। 3. Purchase पर क्लिक करके तुरंत एक्सेस पाएं।')">
-    ▶ HOW TO BUY AND HOW TO USE
-  </button>
+    function selectCategory(el) {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      el.classList.add("active");
+      activeCategory = el.dataset.cat;
+      renderItems();
+    }
 
-  <div class="section-title">&gt;&gt; SEARCH PRODUCT</div>
-  <input type="text" id="searchInput" class="search-input" placeholder="TYPE PRODUCT OR ITEM NAME TO SEARCH..." onkeyup="filterProducts()" />
+    function renderItems() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("itemsGrid");
 
-  <div class="section-title">&gt;&gt; FILTER DASHBOARD</div>
-  <div class="filter-panel">
-    <div class="filter-label">CATEGORY FILTER</div>
-    <div class="chip-row" id="gameFilters">
-      <div class="chip active-game" data-game="all" onclick="selectGame(this)">All Categories</div>
-      <div class="chip" data-game="gaming" onclick="selectGame(this)">GAMING TOOLS</div>
-      <div class="chip" data-game="editing" onclick="selectGame(this)">EDITING PACKS</div>
-      <div class="chip" data-game="bots" onclick="selectGame(this)">BOT SCRIPTS</div>
-      <div class="chip" data-game="presets" onclick="selectGame(this)">UI TEMPLATES</div>
-    </div>
+      const filtered = ITEMS.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchText =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
-    <div class="filter-label">PLATFORM FILTER</div>
-    <div class="chip-row" id="deviceFilters">
-      <div class="chip active-device" data-device="all" onclick="selectDevice(this)">All Systems</div>
-      <div class="chip device-chip" data-device="android" onclick="selectDevice(this)">ANDROID</div>
-      <div class="chip device-chip" data-device="ios" onclick="selectDevice(this)">ANDROID + iOS + PC</div>
-    </div>
-  </div>
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No matching free items found.</div>';
+        return;
+      }
 
-  <div class="section-title">&gt;&gt; MARKETPLACE / USER STOCK</div>
-  <div class="grid" id="productGrid"></div>
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="tag">${item.category}</span>
+                <span class="free-badge">FREE</span>
+              </div>
+              <h2 class="card-title">${item.title}</h2>
+              <p class="card-desc">${item.desc}</p>
+            </div>
+            <a class="btn" href="${item.link}">Get Free Access</a>
+          </article>
+        `
+        )
+        .join("");
+    }
 
-  <div class="modal" id="infoModal">
-    <div class="modal-box">
-      <h3 id="modalTitle">Title</h3>
-      <p id="modalText">Details</p>
-      <button class="modal-close" onclick="closeModal()">OK</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+    renderItems();
+  </script>
 </body>
 </html>
