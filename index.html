@@ -36,110 +36,8 @@
     .wrap { max-width: 880px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    .auth-shell {
-      min-height: calc(100vh - 32px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(160deg, rgba(18, 26, 48, 0.97), rgba(8, 12, 22, 0.99));
-      border: 1px solid rgba(255, 215, 79, 0.38);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 34px rgba(255, 213, 79, 0.09);
-      border-radius: 22px;
-      padding: 24px 20px;
-    }
-
-    .crown-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #140e00;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .auth-title {
-      font-size: 24px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #fff3b0, var(--gold), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-    }
-
-    .auth-sub { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
-
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .mode-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .mode-tab.active {
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      color: #140e00;
-    }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #e6ecf8; margin-bottom: 6px; }
-
-    .field input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(5, 9, 18, 0.92);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .field input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.15);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      color: #140e00;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      box-shadow: 0 10px 26px rgba(255, 179, 0, 0.28);
-      margin-top: 4px;
-    }
-
     .auth-msg { margin-top: 12px; font-size: 12px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; display: none; }
     .auth-msg.err { display: block; background: rgba(255, 59, 107, 0.14); border: 1px solid rgba(255, 59, 107, 0.4); color: #ff9ab2; }
-    .auth-msg.ok { display: block; background: rgba(0, 230, 118, 0.12); border: 1px solid rgba(0, 230, 118, 0.35); color: #8effc8; }
 
     .banner-box {
       background: linear-gradient(145deg, rgba(16, 24, 46, 0.96), rgba(7, 11, 20, 0.98));
@@ -176,24 +74,13 @@
     .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .user-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
 
-    .user-email-badge {
+    .user-vip-badge {
       background: rgba(0, 229, 255, 0.12);
       border: 1px solid rgba(0, 229, 255, 0.3);
       color: var(--cyan);
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-weight: 700;
-    }
-
-    .logout-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .panel {
@@ -258,12 +145,12 @@
     }
 
     .secret-vault-box {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 18px;
-      background: linear-gradient(155deg, rgba(36, 22, 4, 0.96), rgba(10, 14, 26, 0.98));
-      border: 1px solid rgba(255, 213, 79, 0.6);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(255, 213, 79, 0.08);
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(44, 26, 4, 0.98), rgba(10, 14, 26, 0.99));
+      border: 2px solid rgba(255, 213, 79, 0.72);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62), inset 0 0 28px rgba(255, 213, 79, 0.1);
     }
 
     .secret-pill {
@@ -273,10 +160,18 @@
       letter-spacing: 1px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 213, 79, 0.16);
+      background: rgba(255, 213, 79, 0.18);
       color: var(--gold);
-      border: 1px solid rgba(255, 213, 79, 0.45);
+      border: 1px solid rgba(255, 213, 79, 0.5);
       margin-bottom: 8px;
+    }
+
+    .feature-list {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #e6ecf8;
+      line-height: 1.7;
     }
 
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
@@ -352,6 +247,53 @@
       white-space: pre-wrap;
     }
 
+    .step-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      color: #140e00;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .vault-item-card {
+      background: rgba(6, 11, 22, 0.92);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .media-preview-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      background: #050912;
+      display: block;
+    }
+
+    .media-iframe {
+      width: 100%;
+      height: 220px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 10px;
+      background: #050912;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -370,33 +312,7 @@
 </head>
 <body>
   <div class="wrap">
-    <div id="authSection" class="auth-shell">
-      <div class="auth-card">
-        <div class="crown-pill">👑 ULTRA VIP HUB • IMPERIAL ROYALTY</div>
-        <h1 class="auth-title">लॉगिन / रजिस्टर करें</h1>
-        <p class="auth-sub">वेबसाइट खोलने के लिए अपना Gmail और पासवर्ड दर्ज करें।</p>
-
-        <div class="mode-tabs">
-          <button type="button" id="tabLogin" class="mode-tab active">लॉगिन करें</button>
-          <button type="button" id="tabRegister" class="mode-tab">नया अकाउंट बनाएं</button>
-        </div>
-
-        <form id="authForm">
-          <div class="field">
-            <label for="gmailInput">Gmail एड्रेस (@gmail.com)</label>
-            <input type="email" id="gmailInput" placeholder="example@gmail.com" required autocomplete="email" />
-          </div>
-          <div class="field">
-            <label for="passwordInput">पासवर्ड (न्यूनतम 6 अक्षर)</label>
-            <input type="password" id="passwordInput" placeholder="कम से कम 6 अक्षर डालें" minlength="6" required autocomplete="current-password" />
-          </div>
-          <button type="submit" id="authSubmitBtn" class="submit-btn">लॉगिन करें</button>
-          <div id="authMsg" class="auth-msg"></div>
-        </form>
-      </div>
-    </div>
-
-    <div id="appSection" class="hidden">
+    <div id="appSection">
       <div class="banner-box">
         <div class="banner-pre">╔═════════════════════════╗
   👑 𝐔𝐋𝐓𝐑𝐀 𝐕𝐈𝐏 𝐇𝐔𝐁 👑
@@ -413,8 +329,7 @@
           </div>
         </div>
         <div class="user-chip">
-          <span id="activeUserEmail" class="user-email-badge"></span>
-          <button type="button" id="logoutBtn" class="logout-btn">लॉगआउट</button>
+          <span class="user-vip-badge">👑 ROYAL MEMBER</span>
         </div>
       </div>
 
@@ -427,19 +342,16 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const USERS_STORAGE_KEY = "h4x_royal_users_v1";
-    const SESSION_STORAGE_KEY = "h4x_royal_session_v1";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v3";
-    const USED_UTRS_STORAGE_KEY = "h4x_royal_used_utrs_v1";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v8";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
-
-    const SECRET_SALT = "H4X_ROYAL_9921";
 
     const QR_IMAGE_PATH = "qr.jpg";
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
     const UPI_PAYEE_NAME = "H4X IMPERIAL VIP";
+    const ADMIN_PHONE_NUMBER = "9135382402";
+    const ADMIN_WHATSAPP_NUMBER = "919135382402";
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
@@ -464,53 +376,139 @@
     };
 
     const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹25 वाली One-Tap Sensi खुलेगी।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
-      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹50 वाली Pro Drag & Gloo Sensi खुलेगी।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
-      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹99 वाली VIP Pro Sensi खुलेगी।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
-      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹199 वाली Ultra Sensi खुलेगी।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
-      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹249 वाली Supreme Sensi खुलेगी।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
-      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹300 वाली Emperor Sensi खुलेगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
-      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹350 वाली Immortal Legend Sensi खुलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
+      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की One-Tap Sensi खुल जाएगी।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
+      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की Pro Drag & Gloo Sensi खुल जाएगी।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
+      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की VIP Pro Sensi खुल जाएगी।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
+      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की Ultra Sensi खुल जाएगी।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
+      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की Supreme Sensi खुल जाएगी।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
+      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की Emperor Sensi खुल जाएगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
+      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट और कन्फ़र्मेशन के बाद इस प्लान की Immortal Legend Sensi खुल जाएगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
 
-    const SECRET_PREMIUM_599 = {
-      id: "p599",
-      price: 599,
-      badge: "SECRET VAULT • ₹599",
-      title: "₹599 — Secret Phantom Headshot Sensi",
-      desc: "गुप्त प्रीमियम कॉन्फ़िग—₹599 पेमेंट के बाद UTR डालने पर ही यह सीक्रेट Sensi खुलेगी।",
-      gen: 200,
-      red: 200,
-      x2: 199,
-      x4: 197,
-      snip: 190,
-      free: 200,
-      dpi: "650 / Custom Secret",
-      fire: "49%",
-      bonus: "Secret Micro-Drag + Instant Head Lock Vault (₹599)"
+    function driveFile(id, title, kind, note) {
+      return {
+        id,
+        title,
+        kind,
+        note,
+        viewUrl: `https://drive.google.com/file/d/${id}/view?usp=drivesdk`,
+        thumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`,
+        previewUrl: `https://drive.google.com/file/d/${id}/preview`
+      };
+    }
+
+    const SECRET_PREMIUM_650 = {
+      id: "p650",
+      price: 650,
+      isCustomMediaVault: true,
+      badge: "👑 ULTIMATE SECRET VAULT • ₹650",
+      title: "₹650 — Grand Imperial All-in-One Secret Pack (43 VIP Files)",
+      desc: "प्रो प्लेयर्स का सबसे पावरफुल सीक्रेट बंडल! इसमें 2GB से 16GB RAM और iPhone 12/13 तक की अलग-अलग सेंसिटिविटी फ़ोटो, सभी ड्रैग तकनीक (Rotation, Straight, Down Touch, Left Drag, Head-to-Head), फायर बटन साइज़ व पोज़िशन, ग्राफ़िक्स सेटिंग, 3 VIP वीडियो और 4 मास्टर PDF गाइड्स शामिल हैं।",
+      highlights: [
+        "🔥 हर डिवाइस के लिए अलग-अलग Pro Sensi (2GB, 3GB, 4GB, 6GB, 8GB, 12GB, 16GB व iPhone 12/13)",
+        "🎯 वन-टैप ड्रैग मास्टरी (Straight Drag, Rotation Drag, Down Touch, White Left Drag, Head-to-Head)",
+        "🎬 3 एक्सक्लूसिव VIP सेटअप वीडियो (Android Internal Setting, Vorzilo Sensi Pack & Aimbot Guide)",
+        "⚙️ परफ़ेक्ट Fire Button Size & Placement + 3-Finger HUD + Smooth High-FPS Graphics सेटिंग",
+        "📘 4 मास्टर PDF फ़ाइलें और Step-by-Step हिंदी गाइड—ताकि हर गोली सीधे हेड पर लगे!"
+      ],
+      sections: [
+        {
+          step: "STEP 1",
+          heading: "🎬 VIP Internal & Headshot Setup Videos (पहले ये 3 वीडियो देखें)",
+          guide: "सबसे पहले अपने फ़ोन की टच रिस्पॉन्स और इन-गेम सेटिंग को परफ़ेक्ट करने के लिए नीचे दिए गए तीनों वीडियो ध्यान से देखें।",
+          items: [
+            driveFile("1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv", "Android Internal Setting Video", "video", "फ़ोन की हिडन टच और पॉइंटर सेटिंग वीडियो।"),
+            driveFile("18sefkl8vVvY3TYC2goZVxHl0QYvg472C", "Vorzilo Sensi Pack Full Video", "video", "कम्प्लीट Vorzilo VIP पैक वीडियो गाइड।"),
+            driveFile("1Gl3gGf__bfNI2mx1w8nIgmNr9IYCi56L", "Aimbot & Headshot Lock Video", "video", "एक्यूरेट हेडशॉट और ड्रैग स्पीड वीडियो।")
+          ]
+        },
+        {
+          step: "STEP 2",
+          heading: "📱 Device-Wise Sensitivity (2GB से 16GB RAM & iPhone 12/13)",
+          guide: "अपने फ़ोन की RAM या iPhone मॉडल के अनुसार सही सेंसिटिविटी फ़ोटो और PDF चुनकर गेम में लगाएँ।",
+          items: [
+            driveFile("1NOznWKeAUM3l1LcHpOhz1hzWF4o7nRLQ", "2GB RAM Pro Sensitivity", "photo", "2GB RAM डिवाइस के लिए हाई-रेस्पॉन्स सेटिंग।"),
+            driveFile("1XmwOSKSiZBdUyaBHgm2IhBVQtve4nq6X", "2GB RAM Alternative Sensi", "photo", "2GB RAM के लिए दूसरी स्मूथ सेटिंग।"),
+            driveFile("1pRUk4c2BLRxN-2ZpSTBmG-vtQfAet864", "2 & 3 GB RAM Phone Sensi (DPI 400)", "photo", "2GB और 3GB RAM फ़ोन के लिए खास सेटिंग।"),
+            driveFile("1-muExzqs9A9fGkDwqBnuI1EED1zRkUb6", "3GB RAM Pro Sensitivity", "photo", "3GB RAM फ़ोन के लिए संतुलित वन-टैप सेटिंग।"),
+            driveFile("1XiWo00Rrd4xrnpx36J1NrDtKJ0mWjV3m", "3GB / 4GB RAM Combo Sensi", "photo", "3GB और 4GB RAM दोनों के लिए कॉम्बो सेटिंग।"),
+            driveFile("1CRym3nrqEubgXZ4OYsLSxXcHkP4mEMmg", "Vorzilo 2GB–4GB RAM Pro Sensi", "photo", "Vorzilo स्पेशल 2GB–4GB RAM कॉन्फ़िग।"),
+            driveFile("1fgJ-SQlI__Uw0cjyn0fbzHu9kBgD1hYP", "4GB RAM Phone VIP Sensi", "photo", "4GB RAM फ़ोन के लिए बेस्ट हेडशॉट सेटिंग।"),
+            driveFile("19KRiQHUXqHyA09rc5TuqSGvojpOWy7GE", "4GB RAM High Sensitivity", "photo", "4GB RAM में तेज़ मूवमेंट के लिए सेटिंग।"),
+            driveFile("1Na9zW6pdrXwK7-zDUCtxNawenQJieYWp", "4GB RAM Balanced Sensi", "photo", "4GB RAM में स्थिर एम के लिए सेटिंग।"),
+            driveFile("1ZyielUmqjcb98u8m8eRW1Y6ZMWjhZSb9", "4GB RAM Average Processor (PDF)", "pdf", "सामान्य प्रोसेसर वाले 4GB फ़ोन की DPI व Sensi PDF।"),
+            driveFile("1BS2SazRvGgIwkB-XQGT51uYEuL7-7XcE", "6GB RAM Phone VIP Sensi", "photo", "6GB RAM फ़ोन के लिए प्रो सेंसिटिविटी।"),
+            driveFile("1XeBEMcZi769QqHpT-Oemp-mlFSHsmS3u", "6GB RAM Pro Config", "photo", "6GB RAM के लिए अपग्रेडेड सेटिंग।"),
+            driveFile("1NhxJZ2VNC-REnxpA4Hv_LXscFkyzXMG4", "6GB RAM Ultra Drag Sensi", "photo", "6GB RAM में वन-टैप ड्रैग सेटिंग।"),
+            driveFile("130_XjY9wY-J_svi1TWNP0C3sTlze8cYH", "6GB RAM RedSpicy Preset", "photo", "6GB RAM के लिए खास क्लोज़-रेंज सेटिंग।"),
+            driveFile("1feXKD63sbZNQWbOmcbOtEJ6ZgatL4h51", "Vorzilo 6GB–8GB RAM Sensi", "photo", "Vorzilo 6GB और 8GB RAM प्रो सेटिंग।"),
+            driveFile("1_0xgoKCIcJ25ZnaOktKmmGuq54lhT6Cv", "6GB & 8GB RAM DPI 450 Guide (PDF)", "pdf", "6GB/8GB RAM के लिए DPI 450 और बटन साइज़ PDF।"),
+            driveFile("1XfoslpdciE5djcWUhVKoj0TCXLGC0bO1", "8GB RAM Pro Sensitivity", "photo", "8GB RAM डिवाइस के लिए स्मूथ सेटिंग।"),
+            driveFile("130oNNkZxeOLwhwey22lAg8ljIurNW6D0", "8GB RAM Headshot Preset", "photo", "8GB RAM के लिए हाई-एक्यूरेसी सेटिंग।"),
+            driveFile("1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F", "8 & 12 GB RAM Phone VIP Sensi", "photo", "8GB और 12GB RAM फ़ोन की खास सेंसिटिविटी।"),
+            driveFile("1XZtHn_NjR1aXKeyHUvdCi5J5TCeJ89OZ", "12GB RAM Pro Sensitivity", "photo", "12GB RAM फ़्लैगशिप डिवाइस सेटिंग।"),
+            driveFile("1iYdZhF7nBGkhxWdMfWgSpZYIglyxy2BX", "Vorzilo 12GB–16GB RAM Sensi", "photo", "12GB से 16GB RAM के लिए प्रो सेटिंग।"),
+            driveFile("1139UpcVps0-ZYTSmEdWmt4QDBulvyQeR", "iPhone 12 VIP Sensitivity", "photo", "iPhone 12 के लिए परफ़ेक्ट हेडशॉट सेटिंग।"),
+            driveFile("11LOFhRt2gLJO0S9kGVM7KTvO-0G-zCiB", "iPhone 13 VIP Sensitivity", "photo", "iPhone 13 के लिए प्रो सेंसिटिविटी सेटिंग।")
+          ]
+        },
+        {
+          step: "STEP 3",
+          heading: "🎯 Fire Button Size, Placement & Custom HUD Setup",
+          guide: "सही फायर बटन साइज़ और HUD पोज़िशन सेट करें ताकि ड्रैग करते समय अँगूठा फ़िसले नहीं।",
+          items: [
+            driveFile("1X67RnDHgAhdGg5UV6Bejs0-2Y6jbJkiV", "Fire Button Placement Guide", "photo", "फायर बटन को स्क्रीन पर कहाँ रखना है, इसका सही स्थान।"),
+            driveFile("1XEzB5E8Nn5NtH0UD-nFjcd6sJ9aXX7w3", "Perfect Fire Button Size (48%)", "photo", "वन-टैप के लिए सही फायर बटन साइज़।"),
+            driveFile("1dsjM7tTldxlHBIF4X67QxZBoLpo5ut9U", "Fire Button & HUD (2GB–4GB RAM)", "photo", "2GB–4GB RAM के लिए 45% फायर बटन HUD।"),
+            driveFile("1tz66d7pjkT7RIKYYJIq92cQMgzc1jOxp", "Fire Button & HUD (8GB–12GB RAM)", "photo", "8GB–12GB RAM के लिए 45% फायर बटन HUD।"),
+            driveFile("11n0TIqAvUAWDp1cptKlxqHbaW8RlE3vp", "4-Flag Gamer Pro Custom HUD", "photo", "तेज़ मूवमेंट और ग्लू वॉल के लिए प्रो HUD।"),
+            driveFile("1-VH3Xcy624VCOinFJX8-uB4jE0lOYCSN", "In-Match Display & Special Settings", "photo", "Smooth + High FPS + Notch Display सेटिंग।")
+          ]
+        },
+        {
+          step: "STEP 4",
+          heading: "🔥 One-Tap Drag Techniques (हर रेंज में हेडशॉट मारने का तरीका)",
+          guide: "दुश्मन की दूरी के हिसाब से Straight Drag, Rotation Drag या Down Touch का इस्तेमाल करें।",
+          items: [
+            driveFile("1X4fBX6qmoqsgPHkY88QVUXnzsKBgUZd8", "Straight Drag Technique", "photo", "सीधे ऊपर की तरफ़ तेज़ ड्रैग करने का सही तरीका।"),
+            driveFile("1X4BWeE4cFI8CJR3hunhI9_o3SH5Vm5MW", "Rotation Drag Technique", "photo", "क्लोज़ रेंज में रोटेशन ड्रैग से वन-टैप मारने का तरीका।"),
+            driveFile("1WzJXar863KPulAHCEEmO6awSPXyIJUBo", "Down Touch Drag Method", "photo", "नीचे से ऊपर खींचकर एम लॉक करने की तकनीक।"),
+            driveFile("1Wp7KE3osocnJJIW-c--PJhuPep5RFS-P", "White Left Drag Technique", "photo", "लेफ़्ट साइड ड्रैग से एक्यूरेट हेडशॉट।"),
+            driveFile("1Wm0V3INILAdO0MkJeeT6PYA2Le2JY6EQ", "Head-to-Head Aim Placement", "photo", "क्रॉसहेयर को दुश्मन के सिर की सीध में रखने का तरीका।"),
+            driveFile("1Z9lx-HHT7Qz1_k5uOCKzqPwvriyhfqpd", "Rotation Drag Master Guide (PDF)", "pdf", "रोटेशन ड्रैग की पूरी जानकारी वाली PDF।")
+          ]
+        },
+        {
+          step: "STEP 5",
+          heading: "⚡ Device Graphics Optimization (No-Lag Smooth Gameplay)",
+          guide: "गेम लैग न हो और FPS स्थिर रहे, इसके लिए अपनी RAM के अनुसार ग्राफ़िक्स सेटिंग लगाएँ।",
+          items: [
+            driveFile("1zswcMTU9DS3GcV55yaLyjuI01vEmpw3z", "Vorzilo Graphics (2GB–4GB RAM)", "photo", "Smooth + High FPS ग्राफ़िक्स सेटिंग।"),
+            driveFile("10YCSON41x4tkmySXQKhfObbBhfTWokgF", "Vorzilo Graphics (6GB–8GB RAM)", "photo", "6GB–8GB RAM के लिए नो-लैग डिस्प्ले सेटिंग।"),
+            driveFile("1GVfAiauLxvEVV4o2zZZ6CPuDVndVnaZj", "Vorzilo Graphics (12GB–16GB RAM)", "photo", "12GB–16GB RAM के लिए हाई-परफ़ॉर्मेंस सेटिंग।")
+          ]
+        },
+        {
+          step: "STEP 6",
+          heading: "📘 Master Sensi PDF & Pro Rules (अंतिम ज़रूरी नियम)",
+          guide: "सभी सेटिंग्स लगाने के बाद इन नियमों को फ़ॉलो करें और ट्रेनिंग ग्राउंड में प्रैक्टिस करें।",
+          items: [
+            driveFile("1qKOFW-W06Z0szbQcKspqrL-UBajkK9dT", "Complete All-RAM Sensi & HUD (PDF)", "pdf", "2GB से 12GB RAM, 3-Finger HUD कोड और ऐप्स की मास्टर PDF।"),
+            driveFile("1m_Qd71TKFGFp4l49AsFJGdXHv0LgoBLK", "Important Pro Rules & Instructions", "photo", "स्टोरेज, स्क्रीन रोटेशन और प्रैक्टिस के 7 ज़रूरी नियम।")
+          ]
+        }
+      ]
     };
 
     function getAllPlans() {
-      return [...PAID_PLANS, SECRET_PREMIUM_599];
+      return [...PAID_PLANS, SECRET_PREMIUM_650];
     }
 
-    let mode = "login";
-    let currentUserEmail = "";
+    const MEMBER_KEY = "guest_imperial";
     let selectedPlan = PAID_PLANS[0];
 
-    const authSection = document.getElementById("authSection");
-    const appSection = document.getElementById("appSection");
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
-    const authForm = document.getElementById("authForm");
-    const gmailInput = document.getElementById("gmailInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const authSubmitBtn = document.getElementById("authSubmitBtn");
-    const authMsg = document.getElementById("authMsg");
-    const activeUserEmail = document.getElementById("activeUserEmail");
     const userRankBadge = document.getElementById("userRankBadge");
     const userFreqBadge = document.getElementById("userFreqBadge");
-    const logoutBtn = document.getElementById("logoutBtn");
     const viewContainer = document.getElementById("viewContainer");
     const toastEl = document.getElementById("toast");
 
@@ -522,4 +520,392 @@
     }
 
     function copyText(txt) {
-  
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("कॉपी हो गया: " + txt)).catch(() => showToast(txt));
+      } else {
+        showToast(txt);
+      }
+    }
+
+    function getPaidRecords() {
+      try { return JSON.parse(localStorage.getItem(PAID_SENSI_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+    }
+
+    function savePaidRecords(records) {
+      localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function getFrequency() {
+      try { return localStorage.getItem(FREQ_STORAGE_KEY) || "120Hz"; } catch (e) { return "120Hz"; }
+    }
+
+    function setFrequency(val) {
+      const clean = (val || "120Hz").trim();
+      try { localStorage.setItem(FREQ_STORAGE_KEY, clean); } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    function getFreqNote(freq) {
+      const num = parseInt(freq, 10) || 120;
+      if (num <= 60) return "60Hz Standard: हल्का और स्थिर upward drag रखें।";
+      if (num <= 90) return "90Hz Smooth: medium-fast drag और quick gloo wall timing रखें।";
+      if (num <= 120) return "120Hz High: तेज़ one-tap flick और instant gloo wall cancel रखें।";
+      return `${num}Hz Ultra: ultra-fast touch response—over-drag से बचें।`;
+    }
+
+    function validateStrictUrl(rawUrl, allowedHosts) {
+      if (!rawUrl || typeof rawUrl !== "string") return { ok: false, reason: "URL खाली है।" };
+      const trimmed = rawUrl.trim();
+      if (!trimmed || /\s/.test(trimmed)) return { ok: false, reason: "URL में खाली जगह या अमान्य अक्षर हैं।" };
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol !== "https:") {
+          return { ok: false, reason: "सिर्फ़ https:// वाला सुरक्षित URL ही मान्य है।" };
+        }
+        const host = parsed.hostname.toLowerCase();
+        if (Array.isArray(allowedHosts) && allowedHosts.length > 0) {
+          const matched = allowedHosts.some(h => host === h.toLowerCase());
+          if (!matched) {
+            return { ok: false, reason: `यह URL मान्य डोमेन (${allowedHosts.join(", ")}) का नहीं है।` };
+          }
+        }
+        return { ok: true, href: parsed.toString() };
+      } catch (e) {
+        return { ok: false, reason: "URL का फ़ॉर्मेट ग़लत है।" };
+      }
+    }
+
+    function openVerifiedLink(key) {
+      const rule = LINK_RULES[key];
+      if (!rule) {
+        showToast("⚠️ लिंक कॉन्फ़िगर नहीं है।");
+        return;
+      }
+      const check = validateStrictUrl(rule.url, rule.hosts);
+      if (!check.ok) {
+        showToast("⛔ ब्लॉक: " + check.reason);
+        return;
+      }
+      window.open(check.href, "_blank", "noopener,noreferrer");
+    }
+
+    function openDriveSafeUrl(rawUrl) {
+      const check = validateStrictUrl(rawUrl, ["drive.google.com", "docs.google.com"]);
+      if (!check.ok) {
+        showToast("⛔ ब्लॉक: " + check.reason);
+        return;
+      }
+      window.open(check.href, "_blank", "noopener,noreferrer");
+    }
+
+    function getWhatsAppContactUrl(plan) {
+      const msg = encodeURIComponent(`नमस्ते भाई, मैंने ${plan.title} (₹${plan.price}) के लिए पेमेंट कर दिया है।`);
+      return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    function notifyAdmin(subject, details) {
+      if (!NOTIFY_WEBHOOK_URL) return;
+      try {
+        fetch(NOTIFY_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: subject,
+            admin_email: ADMIN_ALERT_EMAIL,
+            user_email: MEMBER_KEY,
+            details: details,
+            time: new Date().toISOString()
+          })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function updateHeaderBadges() {
+      const recs = getPaidRecords();
+      const userRec = recs[MEMBER_KEY];
+      userRankBadge.textContent = userRec ? `VIP UNLOCKED (₹${userRec.price})` : "IMPERIAL VIP";
+      userFreqBadge.textContent = getFrequency();
+    }
+
+    function formatPaidSensi(plan) {
+      const freq = getFrequency();
+      return (
+        `👑 ${plan.title} (${freq})\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `Plan Amount : ₹${plan.price}\n` +
+        `General     : ${plan.gen}\n` +
+        `Red Dot     : ${plan.red}\n` +
+        `2X Scope    : ${plan.x2}\n` +
+        `4X Scope    : ${plan.x4}\n` +
+        `Sniper Scope: ${plan.snip}\n` +
+        `Free Look   : ${plan.free}\n` +
+        `DPI         : ${plan.dpi}\n` +
+        `Fire Button : ${plan.fire}\n` +
+        `Bonus       : ${plan.bonus}\n` +
+        `Tip         : ${getFreqNote(freq)}`
+      );
+    }
+
+    function renderHome() {
+      const recs = getPaidRecords();
+      const unlocked = recs[MEMBER_KEY];
+      viewContainer.innerHTML = `
+        <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Ultimate ₹650 Secret Vault (43 VIP Files), Free Sensi या VIP स्टोर।</div>
+        <div class="menu-stack">
+          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Premium UPI)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
+          ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
+          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
+          <button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('capcut')">🎬 CapCut VIP Download / Channel</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
+          <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
+        </div>
+      `;
+    }
+
+    function renderPaidPlans() {
+      const cardsHtml = PAID_PLANS.map(p => `
+        <div class="plan-card">
+          <div>
+            <div class="plan-top">
+              <span class="plan-price">₹${p.price}</span>
+              <span class="plan-tag">${p.badge}</span>
+            </div>
+            <div class="plan-name">${p.title}</div>
+            <div class="plan-desc">${p.desc}</div>
+          </div>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} Premium Pay</button>
+        </div>
+      `).join("");
+
+      const highlightsHtml = SECRET_PREMIUM_650.highlights.map(h => `<li>${h}</li>`).join("");
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
+        <div class="panel-sub">प्रीमियम QR/UPI से पेमेंट करें और अपना प्लान खोलें। पेमेंट अपडेट के लिए <b>${ADMIN_PHONE_NUMBER}</b> (WhatsApp / Call) पर संपर्क करें।</div>
+        <div class="plan-grid">${cardsHtml}</div>
+
+        <div class="secret-vault-box">
+          <div class="secret-pill">🔒 MOST DEMANDED • ALL-IN-ONE PRO BUNDLE</div>
+          <div class="plan-top">
+            <span class="plan-price" style="font-size:24px;">₹${SECRET_PREMIUM_650.price}</span>
+            <span class="plan-tag" style="background:rgba(255,213,79,0.2);color:var(--gold);border-color:rgba(255,213,79,0.55);">43 VIP FILES INCLUDED</span>
+          </div>
+          <div class="plan-name" style="font-size:17px;margin-top:8px;color:var(--gold);">${SECRET_PREMIUM_650.title}</div>
+          <div class="plan-desc" style="margin-top:6px;color:#dbe4f5;">${SECRET_PREMIUM_650.desc}</div>
+          <ul class="feature-list">${highlightsHtml}</ul>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('p650')">👑 ₹650 में पूरा Secret Mega Vault खोलें</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    function openQrPayment(planId) {
+      selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
+      const isSecret = selectedPlan.id === "p650";
+      try {
+        const cnt = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
+        localStorage.setItem(PAID_CLICK_COUNT_KEY, String(cnt));
+      } catch (e) {}
+      notifyAdmin("Paid Plan Selected", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
+
+      const upiIntent = `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${selectedPlan.price}&cu=INR`;
+      const waUrl = getWhatsAppContactUrl(selectedPlan);
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">${isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 PREMIUM UPI & QR SCANNER"}</div>
+        <div class="qr-wrap">
+          <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
+          <div class="panel-sub" style="margin-bottom:8px;">प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पेमेंट करें।</div>
+          <div class="qr-frame">
+            <img src="${QR_IMAGE_PATH}" alt="Payment QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
+          </div>
+          <div id="qrErrBox" class="auth-msg err hidden">⚠️ ${QR_IMAGE_PATH} लोड नहीं हो पाई—कृपया GitHub रिपॉजिटरी में qr.jpg अपलोड चेक करें या नीचे प्रीमियम UPI ID से पेमेंट करें।</div>
+          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
+            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
+            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
+            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
+            <div class="grid-2" style="margin-top:10px;">
+              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy Premium UPI</button>
+              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Open Premium UPI App</a>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <a class="hbtn hbtn-success" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
+              <a class="hbtn hbtn-primary" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <button type="button" class="hbtn hbtn-premium" onclick="openPlanContentDirectly()">👑 ₹${selectedPlan.price} प्लान कंटेंट खोलें</button>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderPaidPlans()">↩️ प्लान बदलें</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    function openPlanContentDirectly() {
+      const recs = getPaidRecords();
+      recs[MEMBER_KEY] = {
+        planId: selectedPlan.id,
+        title: selectedPlan.title,
+        price: selectedPlan.price,
+        unlockedAt: Date.now()
+      };
+      savePaidRecords(recs);
+      updateHeaderBadges();
+      notifyAdmin("Plan Opened", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
+      renderUnlockedSensiView();
+      showToast(`₹${selectedPlan.price} Plan खुल गया!`);
+    }
+
+    function renderVaultItemCard(item) {
+      if (item.kind === "video") {
+        return `
+          <div class="vault-item-card">
+            <div>
+              <div style="font-weight:900;color:var(--cyan);font-size:13px;">🎬 ${item.title}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+              <iframe src="${item.previewUrl}" class="media-iframe" allow="autoplay"></iframe>
+            </div>
+            <button type="button" class="hbtn hbtn-primary" onclick="openDriveSafeUrl('${item.viewUrl}')">🎬 Video Full Screen खोलें</button>
+          </div>
+        `;
+      }
+
+      if (item.kind === "pdf") {
+        return `
+          <div class="vault-item-card">
+            <div>
+              <div style="font-weight:900;color:var(--gold);font-size:13px;">📘 ${item.title}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+            </div>
+            <button type="button" class="hbtn hbtn-gold" onclick="openDriveSafeUrl('${item.viewUrl}')">📘 PDF खोलें / डाउनलोड करें</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="vault-item-card">
+          <div>
+            <div style="font-weight:900;color:var(--gold);font-size:13px;">🖼️ ${item.title}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+            <img src="${item.thumbUrl}" alt="${item.title}" class="media-preview-img" loading="lazy" onerror="this.style.display='none';" />
+          </div>
+          <button type="button" class="hbtn hbtn-premium" onclick="openDriveSafeUrl('${item.viewUrl}')">🖼️ Full HD Photo खोलें</button>
+        </div>
+      `;
+    }
+
+    function renderUnlockedSensiView() {
+      const recs = getPaidRecords();
+      const rec = recs[MEMBER_KEY];
+      const plan = getAllPlans().find(p => p.id === (rec && rec.planId)) || selectedPlan;
+
+      if (plan.isCustomMediaVault) {
+        const sectionsHtml = plan.sections.map(sec => `
+          <div class="card-box" style="margin-top:14px;">
+            <div class="step-badge">${sec.step}</div>
+            <div style="font-size:15px;font-weight:900;color:var(--gold);">${sec.heading}</div>
+            <div style="font-size:12.5px;color:#d6e2f7;margin-top:4px;">${sec.guide}</div>
+            <div class="vault-grid">
+              ${sec.items.map(renderVaultItemCard).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        viewContainer.innerHTML = `
+          <div class="panel-title">👑 UNLOCKED ₹650 ULTIMATE SECRET VAULT</div>
+          <div class="panel-sub">आपका ₹650 का पूरा प्रो बंडल खुल चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में वीडियो, अपने फ़ोन की RAM वाली Sensi, Fire Button, Drag तकनीक और PDF सेटअप करें:</div>
+          ${sectionsHtml}
+          <div style="margin-top:14px;">
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
+      const textOut = formatPaidSensi(plan);
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
+        <div class="panel-sub">आपका प्लान खुल चुका है। नीचे केवल इसी प्लान (₹${plan.price}) की Sensi दी गई है।</div>
+        <div class="sensi-block" id="paidSensiText">${textOut}</div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('paidSensiText').innerText)">👑 Copy Unlocked Sensi</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    function renderFreeSensi() {
+      const buttons = Object.entries(FREE_SENSI_PRESETS).map(([key, item]) =>
+        `<button type="button" class="hbtn hbtn-ghost" onclick="showFreePreset('${key}')">${item.label}</button>`
+      ).join("");
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">⚡ FREE SENSITIVITY PRESETS</div>
+        <div class="panel-sub">अपनी RAM या iPhone चुनें:</div>
+        <div class="grid-2">${buttons}</div>
+        <div id="freePresetBox"></div>
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+      showFreePreset("8gb");
+    }
+
+    function showFreePreset(key) {
+      const item = FREE_SENSI_PRESETS[key];
+      if (!item) return;
+      const freq = getFrequency();
+      const txt =
+        `⚡ FREE SENSI — ${item.label} (${freq})\n` +
+        `General: ${item.gen} | Red Dot: ${item.red}\n` +
+        `2X: ${item.x2} | 4X: ${item.x4} | Sniper: ${item.snip} | Free Look: ${item.free}\n` +
+        `DPI: ${item.dpi} | Fire Btn: ${item.fire}\n` +
+        `Tip: ${getFreqNote(freq)}`;
+
+      document.getElementById("freePresetBox").innerHTML = `
+        <div class="sensi-block" id="freeOutBlock">${txt}</div>
+        <div style="margin-top:10px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('freeOutBlock').innerText)">👑 Copy ${item.label} Sensi</button>
+        </div>
+      `;
+    }
+
+    function renderFrequencyView() {
+      const cur = getFrequency();
+      const rates = ["60Hz", "90Hz", "120Hz", "144Hz"];
+      viewContainer.innerHTML = `
+        <div class="panel-title">🖥️ DISPLAY FREQUENCY (Hz)</div>
+        <div class="panel-sub">अपनी डिस्प्ले रिफ्रेश रेट चुनें:</div>
+        <div class="grid-2">
+          ${rates.map(r => `<button type="button" class="hbtn ${cur === r ? "hbtn-premium" : "hbtn-ghost"}" onclick="setFrequency('${r}'); renderFrequencyView();">${r}</button>`).join("")}
+        </div>
+        <div class="card-box">
+          <div><b>Selected Frequency:</b> <span style="color:var(--cyan);">${cur}</span></div>
+          <div style="margin-top:6px;">${getFreqNote(cur)}</div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    (function init() {
+      updateHeaderBadges();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
