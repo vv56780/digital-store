@@ -279,6 +279,13 @@
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
 
+    const LINK_RULES = {
+      capcut: { url: CAPCUT_URL, hosts: ["t.me", "telegram.me"], label: "CapCut VIP Link" },
+      tracker: { url: EXTRA_APK_URL, hosts: ["t.me", "telegram.me"], label: "Tracker Elite Link" },
+      insta: { url: INSTAGRAM_URL, hosts: ["www.instagram.com", "instagram.com"], label: "Instagram Link" },
+      store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" }
+    };
+
     const FREE_SENSI_PRESETS = {
       "2gb": { label: "2GB RAM", gen: 193, red: 189, x2: 182, x4: 176, snip: 158, free: 184, dpi: "375", fire: "40%" },
       "3gb": { label: "3GB RAM", gen: 195, red: 191, x2: 184, x4: 179, snip: 162, free: 187, dpi: "398", fire: "42%" },
@@ -320,6 +327,42 @@
       } else {
         showToast(txt);
       }
+    }
+
+    function validateStrictUrl(rawUrl, allowedHosts) {
+      if (!rawUrl || typeof rawUrl !== "string") return { ok: false, reason: "URL खाली है।" };
+      const trimmed = rawUrl.trim();
+      if (!trimmed || /\s/.test(trimmed)) return { ok: false, reason: "URL में खाली जगह या अमान्य अक्षर हैं।" };
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol !== "https:") {
+          return { ok: false, reason: "सिर्फ़ https:// वाला सुरक्षित URL ही मान्य है।" };
+        }
+        const host = parsed.hostname.toLowerCase();
+        if (Array.isArray(allowedHosts) && allowedHosts.length > 0) {
+          const matched = allowedHosts.some(h => host === h.toLowerCase());
+          if (!matched) {
+            return { ok: false, reason: `यह URL मान्य डोमेन (${allowedHosts.join(", ")}) का नहीं है।` };
+          }
+        }
+        return { ok: true, href: parsed.toString() };
+      } catch (e) {
+        return { ok: false, reason: "URL का फ़ॉर्मेट ग़लत है।" };
+      }
+    }
+
+    function openVerifiedLink(key) {
+      const rule = LINK_RULES[key];
+      if (!rule) {
+        showToast("⚠️ लिंक कॉन्फ़िगर नहीं है।");
+        return;
+      }
+      const check = validateStrictUrl(rule.url, rule.hosts);
+      if (!check.ok) {
+        showToast("⛔ ब्लॉक: " + check.reason);
+        return;
+      }
+      window.open(check.href, "_blank", "noopener,noreferrer");
     }
 
     function getPaidRecords() {
@@ -416,10 +459,10 @@
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Paid Sensi (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
-          <a class="hbtn hbtn-success" href="${CAPCUT_URL}" target="_blank" rel="noopener">🎬 CapCut VIP Download / Channel</a>
-          <a class="hbtn hbtn-primary" href="${EXTRA_APK_URL}" target="_blank" rel="noopener">🎯 Tracker Elite Download / Channel</a>
-          <a class="hbtn hbtn-danger" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</a>
-          <a class="hbtn hbtn-ghost" href="${WEBSITE_URL}" target="_blank" rel="noopener">🌐 Official Store Link</a>
+          <button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('capcut')">🎬 CapCut VIP Download / Channel</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
+          <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
         </div>
       `;
     }
