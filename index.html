@@ -7,16 +7,15 @@
   <style>
     :root {
       --bg: #04060c;
-      --panel: rgba(13, 18, 32, 0.92);
-      --panel-2: #131c33;
-      --border: rgba(255, 215, 102, 0.22);
+      --panel: rgba(10, 16, 32, 0.92);
+      --panel-2: #101c38;
+      --border: rgba(255, 215, 102, 0.25);
       --border-soft: rgba(255, 255, 255, 0.09);
-      --text: #f6f8ff;
-      --muted: #9aa8ca;
+      --text: #f8fbff;
+      --muted: #9aa8c4;
       --cyan: #00e5ff;
       --purple: #7c4dff;
       --green: #00e676;
-      --rose: #ff3b6b;
       --gold: #ffd54f;
       --gold-2: #ffb300;
     }
@@ -35,11 +34,11 @@
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 68px;
+      padding: 18px 14px 60px;
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -47,9 +46,8 @@
       display: none !important;
     }
 
-    /* AUTH GATE SCREEN */
     .auth-shell {
-      min-height: calc(100vh - 90px);
+      min-height: calc(100vh - 40px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -59,8 +57,8 @@
       width: 100%;
       max-width: 440px;
       background: linear-gradient(160deg, rgba(18, 25, 45, 0.96), rgba(9, 13, 24, 0.98));
-      border: 1px solid rgba(255, 213, 79, 0.35);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 213, 79, 0.08);
+      border: 1px solid rgba(255, 215, 79, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 215, 79, 0.08);
       border-radius: 22px;
       padding: 24px 20px;
     }
@@ -80,1004 +78,383 @@
     .auth-title {
       font-size: 24px;
       font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, var(--gold), var(--cyan));
+      background: linear-gradient(90deg, #fff3b0, var(--gold), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
     }
 
     .auth-sub {
       font-size: 13px;
       color: var(--muted);
-      margin-top: 6px;
       line-height: 1.5;
+      margin-bottom: 18px;
     }
 
-    .auth-tabs {
+    .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: #090d18;
+      background: rgba(255, 255, 255, 0.04);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 14px;
+      margin-bottom: 18px;
       border: 1px solid var(--border-soft);
-      margin: 18px 0 14px;
     }
 
-    .auth-tab {
-      padding: 10px;
+    .mode-tab {
       border: none;
-      border-radius: 9px;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
       font-weight: 800;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
-    .auth-tab.active {
+    .mode-tab.active {
       background: linear-gradient(90deg, var(--gold), var(--gold-2));
       color: #140e00;
     }
 
-    .field-label {
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--gold);
-      margin-top: 10px;
-      margin-bottom: 5px;
-    }
-
-    .input,
-    .textarea {
-      width: 100%;
-      background: #0a0f1d;
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 12px 13px;
-      font-size: 13px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .input:focus,
-    .textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .textarea {
-      min-height: 90px;
-      resize: vertical;
-      margin-top: 8px;
-      margin-bottom: 10px;
-    }
-
-    .auth-error {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 59, 107, 0.14);
-      border: 1px solid rgba(255, 59, 107, 0.4);
-      color: #ff8aa6;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .gold-btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      color: #140e00;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 179, 0, 0.25);
-    }
-
-    .auth-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* MAIN HUB */
-    .banner {
-      background: linear-gradient(135deg, rgba(255, 213, 79, 0.12), rgba(0, 229, 255, 0.11), rgba(124, 77, 255, 0.15));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .banner-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .online-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--green);
-      background: rgba(0, 230, 118, 0.12);
-      border: 1px solid rgba(0, 230, 118, 0.3);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .online-pill::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .mini-btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-btn.logout {
-      border-color: rgba(255, 59, 107, 0.4);
-      color: #ff8aa6;
-    }
-
-    .brand-main {
-      font-size: clamp(22px, 5vw, 35px);
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, #ffffff, var(--gold), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-sub {
-      margin-top: 4px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--gold);
-    }
-
-    .brand-meta {
-      margin-top: 9px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-strip {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .nav-pill {
-      background: var(--panel);
-      border: 1px solid var(--border-soft);
-      color: var(--muted);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-pill.active,
-    .nav-pill:hover {
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      color: #140e00;
-      border-color: var(--gold);
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .bot-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      transition: transform 0.14s ease;
-    }
-
-    .bot-btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #1565c0, #00acc1);
-    }
-
-    .btn-success {
-      background: linear-gradient(90deg, #00897b, #00c853);
-    }
-
-    .btn-danger {
-      background: linear-gradient(90deg, #c2185b, #ff3b6b);
-    }
-
-    .btn-gold {
-      background: linear-gradient(90deg, #d99b00, #ffb300);
-      color: #140e00;
-    }
-
-    .btn-ghost {
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 17px;
-      font-weight: 800;
+      color: #e6ecf8;
       margin-bottom: 6px;
     }
 
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border-soft);
-      margin: 12px 0;
-    }
-
-    .sensi-box {
-      background: var(--panel-2);
-      border: 1px solid rgba(255, 213, 79, 0.24);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .sensi-heading {
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 9, 18, 0.9);
+      color: var(--text);
       font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.15);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
       font-weight: 900;
+      cursor: pointer;
+      color: #140e00;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      box-shadow: 0 10px 26px rgba(255, 179, 0, 0.28);
+      margin-top: 4px;
+    }
+
+    .auth-msg {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .auth-msg.err {
+      display: block;
+      background: rgba(255, 59, 107, 0.14);
+      border: 1px solid rgba(255, 59, 107, 0.4);
+      color: #ff9ab2;
+    }
+
+    .auth-msg.ok {
+      display: block;
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      color: #8effc8;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .user-email-badge {
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--cyan);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      font-size: 15px;
       color: var(--gold);
       margin-bottom: 8px;
     }
 
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
+    .panel p {
       font-size: 13px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      line-height: 1.55;
     }
 
-    .stat-row:last-child {
-      border-bottom: none;
-    }
-
-    .stat-val {
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    .models-box {
+    .bot-box {
       background: var(--panel-2);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      color: var(--text);
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-
-    .action-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 11px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 13px;
-      color: #041109;
-      background: var(--green);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
       margin-top: 10px;
-    }
-
-    .feedback-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-top: 8px;
       font-size: 13px;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- LOCKED AUTH GATE -->
-    <section id="authGate" class="auth-shell">
+    <div id="authSection" class="auth-shell">
       <div class="auth-card">
-        <div class="crown-pill">👑 IMPERIAL ROYALTY ACCESS GATE</div>
+        <div class="crown-pill">IMPERIAL ROYALTY ACCESS</div>
         <h1 class="auth-title">H4X फाइल एक्सपोर्ट</h1>
-        <p class="auth-sub">
-          पहली बार प्रवेश के लिए अपनी <strong>Gmail ID और Password</strong> से अकाउंट बनाएं या लॉगिन करें, तभी पूरा बोट हब खुलेगा।
-        </p>
+        <p class="auth-sub">आगे बढ़ने के लिए अपना वैध Gmail पता और कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।</p>
 
-        <div class="auth-tabs">
-          <button id="tabSignup" class="auth-tab active" onclick="switchAuthMode('signup')">Create Account</button>
-          <button id="tabLogin" class="auth-tab" onclick="switchAuthMode('login')">Login</button>
+        <div class="mode-tabs">
+          <button type="button" id="tabRegister" class="mode-tab active">नया अकाउंट बनाएं</button>
+          <button type="button" id="tabLogin" class="mode-tab">लॉगिन करें</button>
         </div>
 
-        <form id="authForm" onsubmit="handleAuthSubmit(event)">
-          <div id="nameGroup">
-            <label class="field-label" for="authName">आपका नाम (Player Name)</label>
-            <input id="authName" class="input" type="text" placeholder="जैसे: Pritam / Aman" />
+        <form id="authForm">
+          <div class="field">
+            <label for="gmailInput">Gmail एड्रेस (@gmail.com)</label>
+            <input type="email" id="gmailInput" placeholder="example@gmail.com" required autocomplete="email" />
           </div>
 
-          <label class="field-label" for="authEmail">Gmail ID (@gmail.com)</label>
-          <input id="authEmail" class="input" type="email" placeholder="example@gmail.com" required />
+          <div class="field">
+            <label for="passwordInput">पासवर्ड (न्यूनतम 6 अक्षर)</label>
+            <input type="password" id="passwordInput" placeholder="कम से कम 6 अक्षर डालें" minlength="6" required autocomplete="current-password" />
+          </div>
 
-          <label class="field-label" for="authPass">Password (कम से कम 6 अक्षर)</label>
-          <input id="authPass" class="input" type="password" placeholder="अपना पासवर्ड बनाएं" required />
-
-          <div id="authError" class="auth-error hidden"></div>
-
-          <button id="authSubmitBtn" class="gold-btn" type="submit">
-            🔓 Create ID &amp; Open H4X फाइल एक्सपोर्ट
-          </button>
+          <button type="submit" id="authSubmitBtn" class="submit-btn">अकाउंट बनाएं और आगे बढ़ें</button>
+          <div id="authMsg" class="auth-msg"></div>
         </form>
+      </div>
+    </div>
 
-        <div class="auth-note">
-          🔒 Verified Gmail Account Required • H4X FILEEXPERT VIP Portal
+    <div id="appSection" class="hidden">
+      <div class="topbar">
+        <div class="brand-title">H4X फाइल एक्सपोर्ट — IMPERIAL ROYALTY</div>
+        <div class="user-chip">
+          <span id="activeUserEmail" class="user-email-badge"></span>
+          <button type="button" id="logoutBtn" class="logout-btn">लॉगआउट</button>
         </div>
       </div>
-    </section>
 
-    <!-- UNLOCKED MAIN BOT PORTAL -->
-    <div id="mainPortal" class="hidden">
-      <header class="banner">
-        <div class="banner-top">
-          <span class="online-pill" id="onlineBadge">H4X फाइल एक्सपोर्ट • UNLOCKED</span>
-          <div class="top-actions">
-            <button class="mini-btn" id="langBtn" onclick="toggleLang()">हिंदी / English</button>
-            <button class="mini-btn logout" onclick="logoutUser()">Logout</button>
-          </div>
+      <div class="panel">
+        <h2>Royal Bot Hub</h2>
+        <p>आपका सेशन सुरक्षित रूप से सक्रिय है। रजिस्ट्रेशन/लॉगिन की सूचना Formspree के माध्यम से <strong>amank1852951@gmail.com</strong> पर भेजी जा रही है।</p>
+        <div class="bot-box">
+          <strong>Status:</strong> Verified Session Active<br />
+          <strong>Theme:</strong> H4X फाइल एक्सपोर्ट — IMPERIAL ROYALTY
         </div>
-        <div class="brand-main">👑 H4X फाइल एक्सपोर्ट 👑</div>
-        <div class="brand-sub">H4X FILEEXPERT • IMPERIAL ROYALTY</div>
-        <div class="brand-meta" id="heroSub">
-          Verified Member Portal • Sensitivity • APK Vault • Social &amp; Feedback
-        </div>
-      </header>
-
-      <div class="nav-strip">
-        <button class="nav-pill active" id="pillHome" onclick="goHome()">🏠 Main Menu</button>
-        <button class="nav-pill" id="pillDevice" onclick="openDeviceMenu()">📱 Sensitivity</button>
-        <button class="nav-pill" id="pillApk" onclick="openApkMenu()">💎 APK Vault</button>
-        <button class="nav-pill" id="pillProfile" onclick="openProfile()">👤 Profile</button>
-        <button class="nav-pill" id="pillFb" onclick="openFeedback()">💬 Feedback</button>
       </div>
-
-      <main id="viewContainer"></main>
     </div>
   </div>
 
   <script>
-    const INSTA_HANDLE = "@h4x_team555";
-    const INSTA_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
-    const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
-    const TRACKER_URL = "https://t.me/join_pannel_shop/72";
+    const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
+    const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
+    const USERS_STORAGE_KEY = "h4x_royal_users_v1";
+    const SESSION_STORAGE_KEY = "h4x_royal_session_v1";
 
-    const USERS_KEY = "h4x_fe_users_v1";
-    const SESSION_KEY = "h4x_fe_session_v1";
-    const FB_KEY = "h4x_fe_feedback_v1";
+    let mode = "register";
 
-    const BRANDS = {
-      oppo: {
-        name: "OPPO",
-        models: {
-          "2gb": "OPPO A12, OPPO A15, OPPO A15s, OPPO A16K",
-          "3gb": "OPPO A31, OPPO A53, OPPO A54, OPPO A16",
-          "4gb": "OPPO A17, OPPO A57, OPPO A58, OPPO F21s Pro",
-          "6gb": "OPPO A78 5G, OPPO F23 5G, OPPO Reno 8 5G, OPPO F21 Pro 5G",
-          "8gb": "OPPO K12 5G, OPPO F25 Pro 5G, OPPO Reno 11 5G, OPPO Reno 10 5G",
-          "12gb": "OPPO Reno 12 Pro 5G, OPPO Reno 11 Pro 5G, OPPO Find X7 Ultra",
-          "iphone": "Apple iPhone 11, Apple iPhone 12, Apple iPhone 13, Apple iPhone 14, Apple iPhone 15, Apple iPhone 15 Pro Max"
-        }
-      },
-      vivo: {
-        name: "Vivo",
-        models: {
-          "2gb": "Vivo Y91i, Vivo Y1s, Vivo Y81i",
-          "3gb": "Vivo Y12s, Vivo Y20G, Vivo Y15s, Vivo Y12G",
-          "4gb": "Vivo Y22, Vivo T2x 5G, Vivo Y16, Vivo Y35",
-          "6gb": "Vivo T2 5G, Vivo Y27, Vivo V27 5G, Vivo T1 5G",
-          "8gb": "Vivo T3 5G, Vivo V30 5G, Vivo V40 5G, Vivo Y200 5G",
-          "12gb": "Vivo X100 5G, Vivo X100 Pro 5G, Vivo V30 Pro 5G, Vivo V40 Pro 5G",
-          "iphone": "Apple iPhone 11, Apple iPhone 12, Apple iPhone 13, Apple iPhone 14, Apple iPhone 15, Apple iPhone 15 Pro Max"
-        }
-      },
-      redmi: {
-        name: "Redmi",
-        models: {
-          "2gb": "Redmi 8A Dual, Redmi 9A Sport, Redmi Go",
-          "3gb": "Redmi 9 Prime, Redmi 10A, Redmi 9 Power",
-          "4gb": "Redmi Note 10, Redmi 12C, Redmi 13C, Redmi Note 11",
-          "6gb": "Redmi Note 11 Pro, Redmi Note 12 5G, Redmi Note 13 5G, Redmi Note 10 Pro",
-          "8gb": "Redmi Note 13 Pro 5G, Redmi Note 14 Pro 5G, Redmi Note 12 Pro 5G",
-          "12gb": "Redmi Note 13 Pro+ 5G, Redmi Note 14 Pro+ 5G, Redmi K50i 5G",
-          "iphone": "Apple iPhone 11, Apple iPhone 12, Apple iPhone 13, Apple iPhone 14, Apple iPhone 15, Apple iPhone 15 Pro Max"
-        }
-      },
-      poco: {
-        name: "POCO",
-        models: {
-          "2gb": "POCO C3, POCO C31",
-          "3gb": "POCO C50, POCO C51, POCO M3",
-          "4gb": "POCO M4 Pro 5G, POCO M6 Pro 5G, POCO C55, POCO C65",
-          "6gb": "POCO X5 5G, POCO M6 5G, POCO X4 Pro 5G, POCO M4 Pro 4G",
-          "8gb": "POCO X6 5G, POCO X6 Pro 5G, POCO F6 5G, POCO X5 Pro 5G",
-          "12gb": "POCO F6 5G (12GB), POCO X6 Pro 5G (12GB), POCO F5 5G (12GB)",
-          "iphone": "Apple iPhone 11, Apple iPhone 12, Apple iPhone 13, Apple iPhone 14, Apple iPhone 15, Apple iPhone 15 Pro Max"
-        }
-      },
-      samsung: {
-        name: "Samsung",
-        models: {
-          "2gb": "Samsung Galaxy A03 Core, Samsung Galaxy M01 Core, Samsung Galaxy A02",
-          "3gb": "Samsung Galaxy M02s, Samsung Galaxy F04, Samsung Galaxy A03",
-          "4gb": "Samsung Galaxy A14 5G, Samsung Galaxy M13, Samsung Galaxy F14 5G, Samsung Galaxy A15 5G",
-          "6gb": "Samsung Galaxy F54 5G, Samsung Galaxy M34 5G, Samsung Galaxy A34 5G, Samsung Galaxy M33 5G",
-          "8gb": "Samsung Galaxy A55 5G, Samsung Galaxy S23 FE 5G, Samsung Galaxy M55 5G, Samsung Galaxy A35 5G",
-          "12gb": "Samsung Galaxy S23 Ultra 5G, Samsung Galaxy S24 Ultra 5G, Samsung Galaxy S24 Plus 5G",
-          "iphone": "Apple iPhone 11, Apple iPhone 12, Apple iPhone 13, Apple iPhone 14, Apple iPhone 15, Apple iPhone 15 Pro Max"
-        }
-      },
-      moto: {
-        name: "Moto",
-        models: {
-          "2gb": "Motorola Moto E7i Power, Motorola Moto E22s, Motorola Moto E6s",
-          "3gb": "Motorola Moto G10 Power, Motorola Moto E32, Motorola Moto G22",
-          "4gb": "Motorola Moto G32, Motorola Moto G14, Motorola Moto G24 Power, Motorola Moto G34 5G",
-          "6gb": "Motorola Moto G62 5G, Motorola Moto G54 5G, Motorola Moto G73 5G, Motorola Moto G42",
-          "8gb": "Motorola Moto Edge 40, Motorola Moto Edge 50 Fusion, Motorola Moto G84 5G, Motorola Moto G85 5G",
-          "12gb": "Motorola Moto Edge 50 Pro, Motorola Moto Edge 40 Pro, Motorola Moto Edge 50 Ultra",
-          "iphone": "Apple iPhone 11, Apple iPhone 12, Apple iPhone 13, Apple iPhone 14, Apple iPhone 15, Apple iPhone 15 Pro Max"
-        }
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const tabRegister = document.getElementById("tabRegister");
+    const tabLogin = document.getElementById("tabLogin");
+    const authForm = document.getElementById("authForm");
+    const gmailInput = document.getElementById("gmailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authMsg = document.getElementById("authMsg");
+    const activeUserEmail = document.getElementById("activeUserEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function showMsg(text, type) {
+      authMsg.textContent = text;
+      authMsg.className = "auth-msg " + type;
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      authMsg.className = "auth-msg";
+      authMsg.textContent = "";
+      if (mode === "register") {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        authSubmitBtn.textContent = "अकाउंट बनाएं और आगे बढ़ें";
+      } else {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        authSubmitBtn.textContent = "लॉगिन करें";
       }
-    };
-
-    const RAM_TIERS = {
-      "2gb": { idx: 0, label: "2GB RAM", dpi: "375", fire: "40" },
-      "3gb": { idx: 1, label: "3GB RAM", dpi: "398", fire: "42" },
-      "4gb": { idx: 2, label: "4GB RAM", dpi: "428", fire: "44" },
-      "6gb": { idx: 3, label: "6GB RAM", dpi: "478", fire: "46" },
-      "8gb": { idx: 4, label: "8GB RAM", dpi: "538", fire: "48" },
-      "12gb": { idx: 5, label: "12GB RAM", dpi: "602", fire: "50" },
-      "iphone": { idx: 4, label: "iPhone", dpi: "iOS High Touch", fire: "46" }
-    };
-
-    let authMode = "signup";
-    let isHindi = true;
-    let currentUser = null;
+    }
 
     function getUsers() {
       try {
-        return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
-      } catch (_) {
+        return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "{}");
+      } catch (e) {
         return {};
       }
     }
 
     function saveUsers(users) {
-      try {
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      } catch (_) {}
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
     }
 
-    function getFeedbackList() {
+    function isValidGmail(email) {
+      return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
+    }
+
+    async function sendNotification(actionType, userEmail) {
+      if (!NOTIFY_WEBHOOK_URL || NOTIFY_WEBHOOK_URL.includes("YOUR_FORM_ID")) return;
       try {
-        return JSON.parse(localStorage.getItem(FB_KEY) || "[]");
-      } catch (_) {
-        return [];
+        await fetch(NOTIFY_WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: "H4X फाइल एक्सपोर्ट — " + actionType,
+            admin_email: ADMIN_ALERT_EMAIL,
+            event: actionType,
+            user_gmail: userEmail,
+            timestamp: new Date().toISOString(),
+            page_url: window.location.href
+          })
+        });
+      } catch (err) {
       }
     }
 
-    function saveFeedbackList(list) {
-      try {
-        localStorage.setItem(FB_KEY, JSON.stringify(list));
-      } catch (_) {}
+    function unlockApp(email) {
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ email, loggedInAt: Date.now() }));
+      activeUserEmail.textContent = email;
+      authSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
     }
 
-    function switchAuthMode(mode) {
-      authMode = mode;
-      const err = document.getElementById("authError");
-      err.classList.add("hidden");
-
-      document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
-      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
-      document.getElementById("nameGroup").classList.toggle("hidden", mode === "login");
-      document.getElementById("authSubmitBtn").textContent =
-        mode === "signup"
-          ? "🔓 Create ID & Open H4X फाइल एक्सपोर्ट"
-          : "🔓 Login & Open H4X फाइल एक्सपोर्ट";
+    function lockApp() {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      appSection.classList.add("hidden");
+      authSection.classList.remove("hidden");
+      passwordInput.value = "";
     }
 
-    function showAuthError(msg) {
-      const err = document.getElementById("authError");
-      err.textContent = msg;
-      err.classList.remove("hidden");
-    }
+    tabRegister.addEventListener("click", () => setMode("register"));
+    tabLogin.addEventListener("click", () => setMode("login"));
 
-    function handleAuthSubmit(e) {
+    logoutBtn.addEventListener("click", () => {
+      lockApp();
+    });
+
+    authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nameVal = (document.getElementById("authName").value || "").trim();
-      const emailVal = (document.getElementById("authEmail").value || "").trim().toLowerCase();
-      const passVal = (document.getElementById("authPass").value || "").trim();
+      const email = gmailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
 
-      if (!emailVal.endsWith("@gmail.com") || emailVal.length < 13) {
-        showAuthError("कृपया सही Gmail ID डालें (उदाहरण: yourname@gmail.com)।");
+      if (!isValidGmail(email)) {
+        showMsg("कृपया मान्य @gmail.com पता दर्ज करें।", "err");
         return;
       }
 
-      if (passVal.length < 6) {
-        showAuthError("पासवर्ड कम से कम 6 अक्षर या अंकों का होना चाहिए।");
+      if (password.length < 6) {
+        showMsg("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", "err");
         return;
       }
 
       const users = getUsers();
 
-      if (authMode === "signup") {
-        if (!nameVal) {
-          showAuthError("कृपया अपना नाम (Player Name) लिखें।");
+      if (mode === "register") {
+        if (users[email]) {
+          showMsg("यह Gmail पहले से रजिस्टर्ड है। कृपया लॉगिन टैब चुनें।", "err");
           return;
         }
-        if (users[emailVal]) {
-          showAuthError("यह Gmail ID पहले से रजिस्टर्ड है — ऊपर Login टैब से लॉगिन करें।");
-          return;
-        }
-        users[emailVal] = {
-          name: nameVal,
-          email: emailVal,
-          pass: passVal,
-          visits: 1,
-          joinedAt: new Date().toLocaleDateString("hi-IN")
-        };
+        users[email] = { password, createdAt: new Date().toISOString() };
         saveUsers(users);
-        localStorage.setItem(SESSION_KEY, emailVal);
-        unlockPortal(users[emailVal]);
+        showMsg("अकाउंट सफलतापूर्वक बन गया! अलर्ट भेजा जा रहा है...", "ok");
+        await sendNotification("नया अकाउंट रजिस्टर हुआ", email);
+        unlockApp(email);
       } else {
-        const existing = users[emailVal];
-        if (!existing) {
-          showAuthError("इस Gmail ID से कोई अकाउंट नहीं मिला — पहले Create Account करें।");
+        if (!users[email] || users[email].password !== password) {
+          showMsg("गलत Gmail या पासवर्ड। कृपया दोबारा जांचें।", "err");
           return;
         }
-        if (existing.pass !== passVal) {
-          showAuthError("पासवर्ड गलत है, कृपया सही पासवर्ड डालें।");
-          return;
-        }
-        existing.visits = (existing.visits || 0) + 1;
-        users[emailVal] = existing;
-        saveUsers(users);
-        localStorage.setItem(SESSION_KEY, emailVal);
-        unlockPortal(existing);
+        showMsg("लॉगिन सफल! अलर्ट भेजा जा रहा है...", "ok");
+        await sendNotification("यूज़र ने लॉगिन किया", email);
+        unlockApp(email);
       }
-    }
-
-    function unlockPortal(user) {
-      currentUser = user;
-      document.getElementById("authGate").classList.add("hidden");
-      document.getElementById("mainPortal").classList.remove("hidden");
-      goHome();
-    }
-
-    function logoutUser() {
-      localStorage.removeItem(SESSION_KEY);
-      currentUser = null;
-      document.getElementById("mainPortal").classList.add("hidden");
-      document.getElementById("authGate").classList.remove("hidden");
-      document.getElementById("authPass").value = "";
-      switchAuthMode("login");
-    }
-
-    function buildProfile(rkey) {
-      const t = RAM_TIERS[rkey];
-      const i = t.idx;
-      return {
-        label: t.label,
-        dpi: t.dpi,
-        fire: t.fire,
-        mov: {
-          gen: Math.min(200, 196 + Math.floor(i / 2)),
-          red: Math.min(200, 192 + i),
-          x2: Math.min(200, 185 + i),
-          x4: Math.min(200, 180 + i),
-          snip: Math.min(200, 160 + i * 3),
-          free: Math.min(200, 182 + i * 3)
-        },
-        acc: {
-          gen: Math.min(200, 190 + i),
-          red: Math.min(200, 185 + i),
-          x2: Math.min(200, 178 + i),
-          x4: Math.min(200, 172 + i),
-          snip: Math.min(200, 150 + i * 3),
-          free: Math.min(200, 168 + i * 2)
-        }
-      };
-    }
-
-    function setActivePill(id) {
-      document.querySelectorAll(".nav-pill").forEach((p) => p.classList.remove("active"));
-      const el = document.getElementById(id);
-      if (el) el.classList.add("active");
-    }
-
-    function toggleLang() {
-      isHindi = !isHindi;
-      document.getElementById("onlineBadge").textContent = isHindi
-        ? "H4X फाइल एक्सपोर्ट • अनलॉक"
-        : "H4X FILEEXPERT • UNLOCKED";
-      document.getElementById("heroSub").textContent = isHindi
-        ? "वेरिफ़ाइड मेंबर पोर्टल • सेंसिटिविटी • APK वॉल्ट • इंस्टाग्राम • फ़ीडबैक"
-        : "Verified Member Portal • Sensitivity • APK Vault • Instagram • Feedback";
-      goHome();
-    }
-
-    function goHome() {
-      setActivePill("pillHome");
-      const visits = currentUser?.visits || 1;
-      const rank = visits >= 10 ? "DIAMOND LEGEND" : visits >= 4 ? "ROYAL ELITE" : "IMPERIAL VIP";
-      const pname = escapeHtml(currentUser?.name || "VIP Member");
-      const pmail = escapeHtml(currentUser?.email || "");
-
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">${isHindi ? "👑 ग्रैंड इम्पीरियल हब — H4X फाइल एक्सपोर्ट" : "👑 GRAND IMPERIAL HUB — H4X FILEEXPERT"}</div>
-          <div class="muted">
-            ${isHindi ? "स्वागत है" : "Welcome"}: <strong>${pname}</strong> (${pmail})<br/>
-            ${isHindi ? "रैंक" : "Rank"}: <strong>${rank}</strong> • ${isHindi ? "विज़िट" : "Visits"}: <strong>${visits}</strong>
-          </div>
-        </div>
-        <div class="menu-grid">
-          <button class="bot-btn btn-primary" onclick="openDeviceMenu()">
-            <span>📱 ${isHindi ? "डिवाइस और सेंसिटिविटी (IMPERIAL PRO)" : "Device & Sensitivity (IMPERIAL PRO)"}</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-success" onclick="openApkMenu()">
-            <span>💎 ${isHindi ? "प्रीमियम APK वॉल्ट (GRAND VIP)" : "Premium APK Vault (GRAND VIP)"}</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-gold" onclick="openVipPass()">
-            <span>🏆 ${isHindi ? "VIP पास और फ़ायदे (ROYAL CARD)" : "VIP Pass & Benefits (ROYAL CARD)"}</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-danger" onclick="openInstaCard()">
-            <span>🔥 ${isHindi ? "इंस्टाग्राम फ़ॉलो करें" : "Follow Instagram"} (${INSTA_HANDLE}) 👑</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-primary" onclick="openProTips()">
-            <span>🎯 ${isHindi ? "प्रो गेमप्ले टिप्स (ONE-TAP)" : "Pro Gameplay Tips (ONE-TAP)"}</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-success" onclick="openProfile()">
-            <span>👤 ${isHindi ? "मेरी प्रोफ़ाइल (IMPERIAL MEMBER)" : "My Profile (IMPERIAL MEMBER)"}</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-danger" onclick="openFeedback()">
-            <span>💬 ${isHindi ? "फ़ीडबैक और ऐप रिक्वेस्ट" : "Feedback & App Request"}</span>
-            <span>›</span>
-          </button>
-        </div>
-      `;
-    }
-
-    function openDeviceMenu() {
-      setActivePill("pillDevice");
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">📱 ${isHindi ? "अपना फ़ोन ब्रांड चुनें" : "Select Device Brand"}</div>
-          <div class="muted">${isHindi ? "RAM या iPhone चुनने के बाद Movement और Accuracy सेट दिखेंगे।" : "Pick RAM or iPhone to view Movement & Accuracy sets."}</div>
-          <div class="divider"></div>
-          <div class="two-col">
-            <button class="bot-btn btn-primary" onclick="openRamMenu('oppo')"><span>💎 OPPO</span><span>›</span></button>
-            <button class="bot-btn btn-danger" onclick="openRamMenu('vivo')"><span>🔥 Vivo</span><span>›</span></button>
-            <button class="bot-btn btn-primary" onclick="openRamMenu('redmi')"><span>⚡ Redmi</span><span>›</span></button>
-            <button class="bot-btn btn-danger" onclick="openRamMenu('poco')"><span>🚀 POCO</span><span>›</span></button>
-            <button class="bot-btn btn-success" onclick="openRamMenu('samsung')"><span>👑 Samsung</span><span>›</span></button>
-            <button class="bot-btn btn-gold" onclick="openRamMenu('moto')"><span>🎯 Moto</span><span>›</span></button>
-          </div>
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-        </div>
-      `;
-    }
-
-    function openRamMenu(bkey) {
-      const b = BRANDS[bkey];
-      if (!b) return;
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">⚡ ${b.name} — ${isHindi ? "RAM / iPhone चुनें" : "Select RAM / iPhone"}</div>
-          <div class="muted">${isHindi ? "सेंसिटिविटी प्रोफ़ाइल देखने के लिए ऑप्शन दबाएं:" : "Tap an option to load sensitivity:"}</div>
-          <div class="divider"></div>
-          <div class="two-col">
-            <button class="bot-btn btn-primary" onclick="openSensi('${bkey}','2gb')"><span>2GB RAM</span><span>›</span></button>
-            <button class="bot-btn btn-danger" onclick="openSensi('${bkey}','3gb')"><span>3GB RAM</span><span>›</span></button>
-            <button class="bot-btn btn-primary" onclick="openSensi('${bkey}','4gb')"><span>4GB RAM</span><span>›</span></button>
-            <button class="bot-btn btn-danger" onclick="openSensi('${bkey}','6gb')"><span>6GB RAM</span><span>›</span></button>
-            <button class="bot-btn btn-primary" onclick="openSensi('${bkey}','8gb')"><span>8GB RAM</span><span>›</span></button>
-            <button class="bot-btn btn-success" onclick="openSensi('${bkey}','12gb')"><span>12GB RAM</span><span>›</span></button>
-          </div>
-          <div style="margin-top:10px;">
-            <button class="bot-btn btn-gold" onclick="openSensi('${bkey}','iphone')"><span>🍎 iPhone</span><span>›</span></button>
-          </div>
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="openDeviceMenu()"><span>↩️ ${isHindi ? "ब्रांड लिस्ट पर जाएं" : "Back to Brands"}</span></button>
-        </div>
-      `;
-    }
-
-    function openSensi(bkey, rkey) {
-      const b = BRANDS[bkey];
-      const p = buildProfile(rkey);
-      const models = b.models[rkey] || "";
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">👑 ${b.name} • ${p.label} — H4X फाइल एक्सपोर्ट</div>
-          <div class="models-box">
-            <strong>${isHindi ? "सपोर्टेड मॉडल्स:" : "Supported Models:"}</strong><br/>${models}
-          </div>
-          <div class="stat-row"><span>DPI</span><span class="stat-val">${p.dpi}</span></div>
-          <div class="stat-row"><span>${isHindi ? "फ़ायर बटन" : "Fire Button"}</span><span class="stat-val">${p.fire}%</span></div>
-        </div>
-
-        <div class="sensi-box">
-          <div class="sensi-heading">⚡ ${isHindi ? "मूवमेंट सेट (MOVEMENT SET)" : "MOVEMENT SET"}</div>
-          <div class="stat-row"><span>General</span><span class="stat-val">${p.mov.gen}</span></div>
-          <div class="stat-row"><span>Red Dot</span><span class="stat-val">${p.mov.red}</span></div>
-          <div class="stat-row"><span>2X Scope</span><span class="stat-val">${p.mov.x2}</span></div>
-          <div class="stat-row"><span>4X Scope</span><span class="stat-val">${p.mov.x4}</span></div>
-          <div class="stat-row"><span>Sniper Scope</span><span class="stat-val">${p.mov.snip}</span></div>
-          <div class="stat-row"><span>Free Look</span><span class="stat-val">${p.mov.free}</span></div>
-        </div>
-
-        <div class="sensi-box">
-          <div class="sensi-heading">🎯 ${isHindi ? "एक्यूरेसी सेट (ACCURACY SET)" : "ACCURACY SET"}</div>
-          <div class="stat-row"><span>General</span><span class="stat-val">${p.acc.gen}</span></div>
-          <div class="stat-row"><span>Red Dot</span><span class="stat-val">${p.acc.red}</span></div>
-          <div class="stat-row"><span>2X Scope</span><span class="stat-val">${p.acc.x2}</span></div>
-          <div class="stat-row"><span>4X Scope</span><span class="stat-val">${p.acc.x4}</span></div>
-          <div class="stat-row"><span>Sniper Scope</span><span class="stat-val">${p.acc.snip}</span></div>
-          <div class="stat-row"><span>Free Look</span><span class="stat-val">${p.acc.free}</span></div>
-        </div>
-
-        <div class="menu-grid">
-          <button class="bot-btn btn-danger" onclick="openFeedback('${b.name} ${p.label}')">
-            <span>💬 ${isHindi ? "इस सेंसिटिविटी पर फ़ीडबैक दें" : "Give Feedback on This Setup"}</span>
-            <span>›</span>
-          </button>
-          <button class="bot-btn btn-primary" onclick="openRamMenu('${bkey}')">
-            <span>↩️ ${isHindi ? "RAM / iPhone बदलें" : "Change RAM / iPhone"}</span>
-          </button>
-          <button class="bot-btn btn-ghost" onclick="goHome()">
-            <span>🏠 ${isHindi ? "मेन मेन्यू" : "Main Menu"}</span>
-          </button>
-        </div>
-      `;
-    }
-
-    function openApkMenu() {
-      setActivePill("pillApk");
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">💎 ${isHindi ? "प्रीमियम APK वॉल्ट — H4X फाइल एक्सपोर्ट" : "PREMIUM APK VAULT — H4X FILEEXPERT"}</div>
-          <div class="muted">${isHindi ? "बोट के लिंक से सीधे पैक और टूल खोलें:" : "Open packs and tools directly via bot links:"}</div>
-          <div class="divider"></div>
-          <div class="card-title" style="font-size:15px;">CapCut (VIP)</div>
-          <div class="muted">${isHindi ? "एडिटिंग हाइलाइट्स और अपडेट्स के लिए चैनल/लिंक।" : "Channel / link for editing highlights and updates."}</div>
-          <a class="action-link" href="${CAPCUT_URL}" target="_blank" rel="noopener noreferrer">🚀 CapCut VIP Download / Channel</a>
-          <div class="divider"></div>
-          <div class="card-title" style="font-size:15px;">Tracker (ELITE)</div>
-          <div class="muted">${isHindi ? "लेटेस्ट अपडेट और रिसोर्स के लिए चैनल/लिंक।" : "Channel / link for latest updates and resources."}</div>
-          <a class="action-link" href="${TRACKER_URL}" target="_blank" rel="noopener noreferrer">⚡ Tracker Elite Download / Channel</a>
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-        </div>
-      `;
-    }
-
-    function openVipPass() {
-      setActivePill("pillHome");
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">🏆 IMPERIAL ROYAL VIP PASS</div>
-          <div class="muted">
-            • ${isHindi ? "सभी 6 ब्रांड्स और RAM/iPhone के लिए मूवमेंट व एक्यूरेसी सेट" : "Movement & Accuracy sets across all 6 brands and RAM/iPhone"}<br/>
-            • ${isHindi ? "CapCut (VIP) और Tracker (ELITE) के सीधे लिंक" : "Direct links for CapCut (VIP) and Tracker (ELITE)"}<br/>
-            • ${isHindi ? "Gmail अकाउंट से वेरिफ़ाइड मेंबर एक्सेस" : "Verified Gmail member portal access"}
-          </div>
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-        </div>
-      `;
-    }
-
-    function openInstaCard() {
-      setActivePill("pillHome");
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">👑 H4X TEAM IMPERIAL INSTAGRAM</div>
-          <div class="muted">
-            <strong>Creator ID:</strong> ${INSTA_HANDLE}<br/>
-            <strong>Specialty:</strong> One-Tap Headshots | Fast Movement<br/>
-            ${isHindi ? "रोज़ नए क्लिप्स और अपडेट के लिए फ़ॉलो करें।" : "Follow for daily highlights and updates."}
-          </div>
-          <a class="action-link" href="${INSTA_URL}" target="_blank" rel="noopener noreferrer">🔥 Follow ${INSTA_HANDLE} Now</a>
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-        </div>
-      `;
-    }
-
-    function openProTips() {
-      setActivePill("pillHome");
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">🎯 PRO GAMEPLAY TIPS (ONE-TAP)</div>
-          <div class="muted">
-            1. ${isHindi ? "एम (Aim) को हमेशा एनिमी के पैर/चेस्ट के पास रखकर स्मूथ ऊपर ड्रैग करें।" : "Place aim near chest/feet and drag smoothly upward."}<br/>
-            2. ${isHindi ? "शॉट मारते ही तुरंत ग्लू वॉल या मूवमेंट बटन पर टैप करें।" : "Switch to gloo wall or movement immediately after firing."}<br/>
-            3. ${isHindi ? "नई DPI या सेंसिटिविटी लगाने के बाद ट्रेनिंग ग्राउंड में 5 मिनट प्रैक्टिस करें।" : "Practice 5 minutes in training grounds after changing DPI or sensitivity."}
-          </div>
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-        </div>
-      `;
-    }
-
-    function openProfile() {
-      setActivePill("pillProfile");
-      const visits = currentUser?.visits || 1;
-      const rank = visits >= 10 ? "DIAMOND LEGEND" : visits >= 4 ? "ROYAL ELITE" : "IMPERIAL VIP";
-      const feedbackList = getFeedbackList();
-
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">👤 IMPERIAL MEMBER — H4X फाइल एक्सपोर्ट</div>
-          <div class="stat-row"><span>${isHindi ? "नाम" : "Name"}</span><span class="stat-val">${escapeHtml(currentUser?.name || "VIP")}</span></div>
-          <div class="stat-row"><span>Gmail ID</span><span class="stat-val">${escapeHtml(currentUser?.email || "")}</span></div>
-          <div class="stat-row"><span>${isHindi ? "मेंबर रैंक" : "Member Rank"}</span><span class="stat-val">${rank}</span></div>
-          <div class="stat-row"><span>${isHindi ? "कुल विज़िट" : "Total Visits"}</span><span class="stat-val">${visits}</span></div>
-          <div class="stat-row"><span>${isHindi ? "सेव फ़ीडबैक" : "Saved Feedback"}</span><span class="stat-val">${feedbackList.length}</span></div>
-          <div class="divider"></div>
-          <button class="bot-btn btn-danger" onclick="logoutUser()"><span>🚪 ${isHindi ? "लॉगआउट करें" : "Logout Account"}</span></button>
-          <div style="margin-top:10px;">
-            <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-          </div>
-        </div>
-      `;
-    }
-
-    function openFeedback(presetTopic = "") {
-      setActivePill("pillFb");
-      const feedbackList = getFeedbackList();
-      const rowsHtml = feedbackList.length
-        ? feedbackList
-            .slice()
-            .reverse()
-            .map(
-              (f) => `
-              <div class="feedback-item">
-                <strong>${escapeHtml(f.topic || "General")}</strong> • <span class="muted">${escapeHtml(f.by || "")}</span><br/>
-                <span class="muted">${escapeHtml(f.msg)}</span>
-              </div>
-            `
-            )
-            .join("")
-        : `<div class="muted" style="margin-top:8px;">${isHindi ? "अभी कोई फ़ीडबैक सेव नहीं है।" : "No feedback saved yet."}</div>`;
-
-      document.getElementById("viewContainer").innerHTML = `
-        <div class="card">
-          <div class="card-title">💬 ${isHindi ? "फ़ीडबैक और ऐप रिक्वेस्ट" : "Feedback & App Request"}</div>
-          <div class="muted">${isHindi ? "अपना डिवाइस, सेंसिटिविटी रिव्यू या ऐप/टूल की रिक्वेस्ट लिखें:" : "Write your device, sensitivity review, or app request:"}</div>
-          <input id="fbTopic" class="input" type="text" placeholder="${isHindi ? "टॉपिक (जैसे OPPO 8GB या CapCut)" : "Topic (e.g., OPPO 8GB or CapCut)"}" value="${escapeAttr(presetTopic)}" />
-          <textarea id="fbMsg" class="textarea" placeholder="${isHindi ? "यहाँ अपना मैसेज लिखें..." : "Write your message here..."}"></textarea>
-          <button class="bot-btn btn-success" onclick="submitFeedback()">
-            <span>✅ ${isHindi ? "फ़ीडबैक सेव करें" : "Save Feedback"}</span>
-          </button>
-          <div class="divider"></div>
-          <div class="card-title" style="font-size:15px;">${isHindi ? "हालिया फ़ीडबैक" : "Recent Feedback"}</div>
-          ${rowsHtml}
-          <div class="divider"></div>
-          <button class="bot-btn btn-ghost" onclick="goHome()"><span>↩️ ${isHindi ? "मेन मेन्यू में वापस जाएं" : "Back to Main Menu"}</span></button>
-        </div>
-      `;
-    }
-
-    function submitFeedback() {
-      const topic = (document.getElementById("fbTopic")?.value || "").trim();
-      const msg = (document.getElementById("fbMsg")?.value || "").trim();
-      if (!msg) return;
-      const list = getFeedbackList();
-      list.push({
-        topic: topic || "H4X फाइल एक्सपोर्ट",
-        by: currentUser?.email || "Member",
-        msg
-      });
-      saveFeedbackList(list);
-      openFeedback("");
-    }
-
-    function escapeHtml(s) {
-      return String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(s) {
-      return escapeHtml(s).replace(/'/g, "&#39;");
-    }
+    });
 
     (function initSession() {
-      const savedEmail = localStorage.getItem(SESSION_KEY);
-      const users = getUsers();
-      if (savedEmail && users[savedEmail]) {
-        users[savedEmail].visits = (users[savedEmail].visits || 0) + 1;
-        saveUsers(users);
-        unlockPortal(users[savedEmail]);
+      try {
+        const saved = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+        if (saved && saved.email && isValidGmail(saved.email)) {
+          unlockApp(saved.email);
+        }
+      } catch (e) {
       }
     })();
   </script>
