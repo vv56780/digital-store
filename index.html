@@ -270,6 +270,10 @@
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
+    // यहाँ अपना UTR नंबर जोड़ें (जैसे "412345678901") और STRICT_ALLOWLIST_ONLY = true करने पर केवल इन्हीं UTR से अनलॉक होगा
+    const ALLOWED_UTRS = [];
+    const STRICT_ALLOWLIST_ONLY = false;
+
     const QR_IMAGE_PATH = "qr.jpg";
     const UPI_ID = "9135382402@ibl";
     const UPI_PAYEE_NAME = "H4X VIP STORE";
@@ -402,7 +406,14 @@
     function isStrictValidUtr(utr) {
       if (!/^\d{12}$/.test(utr)) return false;
       if (/^(\d)\1{11}$/.test(utr)) return false;
-      if (utr === "123456789012" || utr === "987654321098") return false;
+      if (/(\d)\1{4,}/.test(utr)) return false;
+      if ("01234567890123456789".includes(utr) || "98765432109876543210".includes(utr)) return false;
+      const firstDigit = utr[0];
+      if (!["1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(firstDigit)) return false;
+      if (STRICT_ALLOWLIST_ONLY || ALLOWED_UTRS.length > 0) {
+        const cleanAllowed = ALLOWED_UTRS.map(x => String(x).trim());
+        if (STRICT_ALLOWLIST_ONLY && !cleanAllowed.includes(utr)) return false;
+      }
       return true;
     }
 
@@ -430,11 +441,12 @@
       userFreqBadge.textContent = getFrequency();
     }
 
-    function formatPaidSensi(plan) {
+    function formatPaidSensi(plan, utrValue) {
       const freq = getFrequency();
       return (
         `👑 ${plan.title} (${freq})\n` +
         `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `Saved UTR   : ${utrValue || "Verified"}\n` +
         `General     : ${plan.gen}\n` +
         `Red Dot     : ${plan.red}\n` +
         `2X Scope    : ${plan.x2}\n` +
@@ -526,7 +538,7 @@
             <label for="utrInput">12-Digit UTR / Transaction Reference Number दर्ज करें</label>
             <input type="text" id="utrInput" maxlength="12" inputmode="numeric" placeholder="उदाहरण: 412345678901" />
           </div>
-          <button type="button" class="hbtn hbtn-success" onclick="verifyAndUnlockSensi()">✅ पेमेंट कन्फ़र्म करें और Paid Sensi खोलें</button>
+          <button type="button" class="hbtn hbtn-success" onclick="verifyAndUnlockSensi()">✅ पेमेंट सेव करें और Paid Sensi खोलें</button>
           <div id="payVerifyMsg" class="auth-msg"></div>
         </div>
 
@@ -543,14 +555,14 @@
       const utr = (utrEl ? utrEl.value : "").trim();
 
       if (!isStrictValidUtr(utr)) {
-        msgEl.textContent = "⚠️ कृपया मान्य 12-अंकों का UTR नंबर दर्ज करें।";
+        msgEl.textContent = "⚠️ कृपया मान्य 12-अंकों का असली/सही UTR नंबर दर्ज करें (रैंडम या दोहराए गए अंक मान्य नहीं हैं)।";
         msgEl.className = "auth-msg err";
         return;
       }
 
       const used = getUsedUtrs();
       if (used.includes(utr)) {
-        msgEl.textContent = "⚠️ यह UTR नंबर पहले ही इस्तेमाल हो चुका है।";
+        msgEl.textContent = "⚠️ यह UTR नंबर पहले ही सेव हो चुका है—नया UTR डालें या 'My Unlocked Paid Sensi' देखें।";
         msgEl.className = "auth-msg err";
         return;
       }
@@ -568,20 +580,20 @@
       };
       savePaidRecords(recs);
       updateHeaderBadges();
-      notifyAdmin("Paid Sensi Unlocked", `Plan: ${selectedPlan.title}, UTR: ${utr}`);
+      notifyAdmin("Paid Sensi Unlocked & Saved", `Plan: ${selectedPlan.title}, UTR: ${utr}`);
       renderUnlockedSensiView();
-      showToast("Paid Sensi अनलॉक हो गई!");
+      showToast("UTR सेव हो गया और Paid Sensi खुल गई!");
     }
 
     function renderUnlockedSensiView() {
       const recs = getPaidRecords();
       const rec = recs[MEMBER_KEY];
       const plan = PAID_PLANS.find(p => p.id === (rec && rec.planId)) || selectedPlan;
-      const textOut = formatPaidSensi(plan);
+      const textOut = formatPaidSensi(plan, rec && rec.utr);
 
       viewContainer.innerHTML = `
         <div class="panel-title">🔓 UNLOCKED PAID SENSITIVITY</div>
-        <div class="panel-sub">आपका प्लान अनलॉक है। नीचे दी गई सेटिंग्स गेम में लगाएं।</div>
+        <div class="panel-sub">आपका UTR और प्लान सेव है। नीचे दी गई सेटिंग्स गेम में लगाएं।</div>
         <div class="sensi-block" id="paidSensiText">${textOut}</div>
         <div class="grid-2" style="margin-top:12px;">
           <button type="button" class="hbtn hbtn-gold" onclick="copyText(document.getElementById('paidSensiText').innerText)">📋 Copy Paid Sensi</button>
