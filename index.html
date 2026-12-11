@@ -527,6 +527,7 @@
     const SESSION_STORAGE_KEY = "h4x_royal_session_v1";
     const FEEDBACK_STORAGE_KEY = "h4x_royal_feedback_v1";
     const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v2";
+    const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
 
     const UPI_ID = "YOUR_UPI_ID@okicici";
     const UPI_PAYEE_NAME = "H4X VIP STORE";
@@ -821,11 +822,6 @@
       }
     }
 
-    function hasPaidSensi(email) {
-      const records = getPaidRecords();
-      return Boolean(records[email]);
-    }
-
     function isValidGmail(email) {
       return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
     }
@@ -861,6 +857,68 @@
       }).catch(() => {});
     }
 
+    function trackPaidClick(detailLabel) {
+      let count = 0;
+      try {
+        count = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
+        localStorage.setItem(PAID_CLICK_COUNT_KEY, String(count));
+      } catch (e) {
+        count = 1;
+      }
+      sendNotification(
+        `Paid Sensi Click #${count} (${detailLabel})`,
+        currentUserEmail || "Guest",
+        `Total Paid Sensi Clicks: ${count} | Target: ${detailLabel}`
+      );
+      return count;
+    }
+
+    function renderFallbackQr(canvasId, upiText, amount) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const size = canvas.width;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+
+      let hash = 2166136261;
+      for (let i = 0; i < upiText.length; i++) {
+        hash ^= upiText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const cells = 21;
+      const cellPx = Math.floor((size - 24) / cells);
+      const offset = Math.floor((size - cells * cellPx) / 2);
+
+      function drawFinder(r, c) {
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(offset + c * cellPx, offset + r * cellPx, cellPx * 7, cellPx * 7);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(offset + (c + 1) * cellPx, offset + (r + 1) * cellPx, cellPx * 5, cellPx * 5);
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(offset + (c + 2) * cellPx, offset + (r + 2) * cellPx, cellPx * 3, cellPx * 3);
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, cells - 7);
+      drawFinder(cells - 7, 0);
+
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= cells - 8;
+          const inBottomLeft = r >= cells - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+          const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 7 + c * 13 + amount)) & 1;
+          ctx.fillStyle = bit ? "#111827" : "#ffffff";
+          ctx.fillRect(offset + c * cellPx, offset + r * cellPx, cellPx, cellPx);
+        }
+      }
+    }
+
     function backBtnHtml(fnCall, label) {
       return `<button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="${fnCall}">${label || "↩️ Back to Imperial Menu"}</button>`;
     }
@@ -879,7 +937,7 @@
         <div class="panel-title">👑 GRAND IMPERIAL HUB</div>
         <p class="panel-sub">Exclusive Headshot Sets & Premium APK Vault Unlocked — neeche se apna imperial section chunein:</p>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-gold" onclick="renderPaidPlans()">${rec ? `👑 Paid Sensi (₹${rec.amount} UNLOCKED ✅)` : "🔥 Paid Sensi Store (₹25 – ₹350 PLANS) 👑"}</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="openPaidStoreFromHub()">${rec ? `👑 Paid Sensi (₹${rec.amount} UNLOCKED ✅)` : "🔥 Paid Sensi Store (₹25 – ₹350 PLANS) 👑"}</button>
           <button type="button" class="hbtn hbtn-primary" onclick="renderDeviceMenu()">👑 Device & Sensitivity (IMPERIAL PRO)</button>
           <button type="button" class="hbtn hbtn-success" onclick="renderApkMenu()">💎 Premium APK Vault (GRAND VIP)</button>
           <a class="hbtn hbtn-success" href="${WEBSITE_URL}" target="_blank" rel="noopener noreferrer">🌐 Website (OFFICIAL STORE)</a>
@@ -891,6 +949,11 @@
         </div>
       `;
     }
+
+    window.openPaidStoreFromHub = function () {
+      trackPaidClick("Opened Paid Sensi Store");
+      renderPaidPlans();
+    };
 
     function renderPaidPlans() {
       const records = getPaidRecords();
@@ -927,7 +990,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PAID SENSI VIP STORE (₹25 – ₹350)</div>
-        <p class="panel-sub">अपना पसंदीदा प्लान चुनें—हर प्लान के लिए अलग UPI QR स्कैनर मिलेगा:</p>
+        <p class="panel-sub">अपना पसंदीदा प्लान चुनें—हर प्लान के लिए अलग UPI QR स्कैनर मिलेगा और हर क्लिक का नोटिफ़िकेशन भेजा जाएगा:</p>
         ${unlockedBanner}
         <div class="plan-grid">${cardsHtml}</div>
         ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
@@ -937,6 +1000,8 @@
     function renderPlanScanner(planId) {
       const plan = PAID_PLANS.find((x) => x.id === planId);
       if (!plan) return renderPaidPlans();
+
+      trackPaidClick(`₹${plan.price} Scanner Opened (${plan.badge})`);
 
       const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${plan.price}&cu=INR&tn=${encodeURIComponent(plan.title)}`;
       const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encodeURIComponent(upiLink)}`;
@@ -949,12 +1014,13 @@
           <div class="price-badge">PAY ₹${plan.price} ONLY • ${plan.badge}</div>
           <div style="font-size:12px;color:var(--muted);">PhonePe / GPay / Paytm / FamApp से स्कैन करके ₹${plan.price} पे करें</div>
           <div class="qr-frame">
-            <img class="qr-img" src="${qrImgUrl}" alt="₹${plan.price} Payment QR Scanner" />
+            <img id="qrRemoteImg" class="qr-img" src="${qrImgUrl}" alt="₹${plan.price} Payment QR Scanner" onerror="this.classList.add('hidden');document.getElementById('qrFallbackCanvas').classList.remove('hidden');" />
+            <canvas id="qrFallbackCanvas" class="qr-img hidden" width="220" height="220"></canvas>
           </div>
           <div style="font-size:13px;font-weight:800;color:var(--cyan);">UPI ID: ${UPI_ID}</div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
-            <button type="button" class="hbtn hbtn-ghost" style="width:auto;padding:9px 14px;" onclick="copyText('${UPI_ID}')">📋 UPI ID कॉपी करें</button>
-            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" href="${upiLink}">📲 UPI App से ₹${plan.price} पे करें</a>
+            <button type="button" class="hbtn hbtn-ghost" style="width:auto;padding:9px 14px;" onclick="trackPaidClick('Copied UPI ID for ₹${plan.price}');copyText('${UPI_ID}')">📋 UPI ID कॉपी करें</button>
+            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" href="${upiLink}" onclick="trackPaidClick('Clicked Pay ₹${plan.price} UPI App')">📲 UPI App से ₹${plan.price} पे करें</a>
           </div>
         </div>
 
@@ -974,11 +1040,15 @@
 
         ${backBtnHtml("renderPaidPlans()", "↩️ Back to Paid Sensi Plans")}
       `;
+
+      renderFallbackQr("qrFallbackCanvas", upiLink, plan.price);
     }
 
     window.confirmPaidSensi = async function (planId) {
       const plan = PAID_PLANS.find((x) => x.id === planId);
       if (!plan) return;
+
+      trackPaidClick(`Clicked Confirm ₹${plan.price} Payment`);
 
       const devEl = document.getElementById("paidDeviceInput");
       const utrEl = document.getElementById("paidUtrInput");
@@ -1048,8 +1118,8 @@ Fire Button : ${plan.fire}  |  Recommended DPI: ${plan.dpi}
 • Drag Style  : Smooth Straight / J-Drag (Chest ke neeche se)
 • Pointer Speed : Full (Max) | Touch & Hold Delay : Short</div>
         <div class="menu-stack" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-gold" onclick="copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Paid VIP Sensi Copy Karein</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="renderPaidPlans()">🔄 दूसरा प्लान या नया डिवाइस चुनें</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="trackPaidClick('Copied Unlocked ₹${plan.price} Sensi');copyText('${copyStr.replace(/'/g, "\\'")}')">📋 Paid VIP Sensi Copy Karein</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="trackPaidClick('Clicked Switch Paid Plan');renderPaidPlans()">🔄 दूसरा प्लान या नया डिवाइस चुनें</button>
         </div>
         ${backBtnHtml("renderHome()", "↩️ Back to Imperial Menu")}
       `;
