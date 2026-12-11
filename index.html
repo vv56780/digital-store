@@ -36,26 +36,6 @@
     .wrap { max-width: 880px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #e6ecf8; margin-bottom: 6px; }
-
-    .field input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(5, 9, 18, 0.92);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .field input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.15);
-    }
-
     .auth-msg { margin-top: 12px; font-size: 12px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; display: none; }
     .auth-msg.err { display: block; background: rgba(255, 59, 107, 0.14); border: 1px solid rgba(255, 59, 107, 0.4); color: #ff9ab2; }
 
@@ -362,30 +342,29 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v6";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v9";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
-    const PLAN_UNLOCK_CODES = {
-      p25: "VIP25OK",
-      p50: "VIP50OK",
-      p99: "VIP99OK",
-      p199: "VIP199OK",
-      p249: "VIP249OK",
-      p300: "VIP300OK",
-      p350: "VIP350OK",
-      p650: "SECRET650VIP"
-    };
-
-    const QR_IMAGE_PATH = "qr.jpg";
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
     const UPI_PAYEE_NAME = "H4X IMPERIAL VIP";
+    const ADMIN_PHONE_NUMBER = "9135382402";
+    const ADMIN_WHATSAPP_NUMBER = "919135382402";
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
+
+    function buildUpiIntentUrl(amount) {
+      return `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
+    }
+
+    function buildDynamicQrUrl(amount) {
+      const upiData = buildUpiIntentUrl(amount);
+      return `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upiData)}`;
+    }
 
     const LINK_RULES = {
       capcut: { url: CAPCUT_URL, hosts: ["t.me", "telegram.me"], label: "CapCut VIP Link" },
@@ -405,13 +384,13 @@
     };
 
     const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹25 वाली One-Tap Sensi खुलेगी।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
-      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹50 वाली Pro Drag & Gloo Sensi खुलेगी।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
-      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹99 वाली VIP Pro Sensi खुलेगी।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
-      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹199 वाली Ultra Sensi खुलेगी।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
-      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹249 वाली Supreme Sensi खुलेगी।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
-      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹300 वाली Emperor Sensi खुलेगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
-      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "पेमेंट के बाद एडमिन से मिला Unlock Code डालने पर ही केवल ₹350 वाली Immortal Legend Sensi खुलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
+      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट के बाद इस प्लान की One-Tap Sensi खोलें।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
+      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट के बाद इस प्लान की Pro Drag & Gloo Sensi खोलें।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
+      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट के बाद इस प्लान की VIP Pro Sensi खोलें।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
+      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट के बाद इस प्लान की Ultra Sensi खोलें।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
+      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट के बाद इस प्लान की Supreme Sensi खोलें।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
+      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट के बाद इस प्लान की Emperor Sensi खोलें।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
+      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट के बाद इस प्लान की Immortal Legend Sensi खोलें।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
 
     function driveFile(id, title, kind, note) {
@@ -627,6 +606,11 @@
       window.open(check.href, "_blank", "noopener,noreferrer");
     }
 
+    function getWhatsAppContactUrl(plan) {
+      const msg = encodeURIComponent(`नमस्ते भाई, मैंने ${plan.title} (₹${plan.price}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है।`);
+      return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
     function notifyAdmin(subject, details) {
       if (!NOTIFY_WEBHOOK_URL) return;
       try {
@@ -677,7 +661,7 @@
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
         <div class="panel-sub">अपना सेक्शन चुनें—Paid Sensi, Ultimate ₹650 Secret Vault (43 VIP Files), Free Sensi या VIP स्टोर।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Premium UPI)</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Auto QR & UPI)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
@@ -701,7 +685,7 @@
             <div class="plan-name">${p.title}</div>
             <div class="plan-desc">${p.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} Premium Pay</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} QR & UPI Pay</button>
         </div>
       `).join("");
 
@@ -709,7 +693,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">पहले प्रीमियम QR/UPI से पेमेंट करें, फिर पेमेंट चेक होने के बाद मिलने वाला Unlock Code डालेंगे तभी उस प्लान की Sensi खुलेगी।</div>
+        <div class="panel-sub">प्लान चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR अपने आप तैयार होगा। पेमेंट अपडेट के लिए <b>${ADMIN_PHONE_NUMBER}</b> (WhatsApp / Call) पर संपर्क करें।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
@@ -721,7 +705,7 @@
           <div class="plan-name" style="font-size:17px;margin-top:8px;color:var(--gold);">${SECRET_PREMIUM_650.title}</div>
           <div class="plan-desc" style="margin-top:6px;color:#dbe4f5;">${SECRET_PREMIUM_650.desc}</div>
           <ul class="feature-list">${highlightsHtml}</ul>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('p650')">👑 ₹650 में पूरा Secret Mega Vault अनलॉक करें</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('p650')">👑 ₹650 Secret Mega Vault का QR & UPI खोलें</button>
         </div>
 
         <div style="margin-top:14px;">
@@ -739,34 +723,37 @@
       } catch (e) {}
       notifyAdmin("Paid Plan Selected", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
 
-      const upiIntent = `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${selectedPlan.price}&cu=INR`;
+      const upiIntent = buildUpiIntentUrl(selectedPlan.price);
+      const qrSrc = buildDynamicQrUrl(selectedPlan.price);
+      const waUrl = getWhatsAppContactUrl(selectedPlan);
 
       viewContainer.innerHTML = `
-        <div class="panel-title">${isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 PREMIUM UPI & QR SCANNER"}</div>
+        <div class="panel-title">${isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT"}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पेमेंट करें। पेमेंट पूरा होते ही एडमिन से अपना Unlock Code लें।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ।</div>
           <div class="qr-frame">
-            <img src="${QR_IMAGE_PATH}" alt="Payment QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
+            <img src="${qrSrc}" alt="Auto Generated UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
           </div>
-          <div id="qrErrBox" class="auth-msg err hidden">⚠️ ${QR_IMAGE_PATH} लोड नहीं हो पाई—कृपया GitHub रिपॉजिटरी में qr.jpg अपलोड चेक करें या नीचे प्रीमियम UPI ID से पेमेंट करें।</div>
+          <div id="qrErrBox" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> कॉपी करके सीधे अपने UPI ऐप से <b>₹${selectedPlan.price}</b> पेमेंट करें।</div>
           <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
             <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
             <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
+            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
+            <div class="panel-sub" style="margin:6px 0 8px;color:#dbe4f5;font-size:12px;">नोट: ब्राउज़र से UPI ऐप खुल सकता है, लेकिन बैंक/ऐप से अपने आप पेमेंट वेरिफ़ाई होने के लिए Payment Gateway की ज़रूरत होती है। पेमेंट के बाद <b>${ADMIN_PHONE_NUMBER}</b> पर अपडेट करें और नीचे कंटेंट खोलें।</div>
             <div class="grid-2" style="margin-top:10px;">
               <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy Premium UPI</button>
               <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Open Premium UPI App</a>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <a class="hbtn hbtn-success" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
+              <a class="hbtn hbtn-primary" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
             </div>
           </div>
         </div>
 
         <div class="card-box">
-          <div class="field" style="margin-bottom:8px;">
-            <label for="unlockCodeInput">पेमेंट के बाद मिला Unlock Code डालें (बिना सही कोड के कंटेंट नहीं खुलेगा)</label>
-            <input type="text" id="unlockCodeInput" placeholder="पेमेंट वेरिफ़ाई होने के बाद मिला कोड डालें" autocomplete="off" />
-          </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="verifyCodeAndOpenSensi()">👑 कोड वेरिफ़ाई करके ₹${selectedPlan.price} अनलॉक करें</button>
-          <div id="codeVerifyMsg" class="auth-msg"></div>
+          <button type="button" class="hbtn hbtn-premium" onclick="openPlanContentDirectly()">👑 ₹${selectedPlan.price} प्लान कंटेंट खोलें</button>
         </div>
 
         <div class="grid-2" style="margin-top:12px;">
@@ -776,18 +763,7 @@
       `;
     }
 
-    function verifyCodeAndOpenSensi() {
-      const codeEl = document.getElementById("unlockCodeInput");
-      const msgEl = document.getElementById("codeVerifyMsg");
-      const entered = (codeEl ? codeEl.value : "").trim().toUpperCase();
-      const expected = String(PLAN_UNLOCK_CODES[selectedPlan.id] || "").trim().toUpperCase();
-
-      if (!entered || !expected || entered !== expected) {
-        msgEl.textContent = "⛔ गलत या खाली कोड! पहले ₹" + selectedPlan.price + " पेमेंट करें और सही Unlock Code डालें।";
-        msgEl.className = "auth-msg err";
-        return;
-      }
-
+    function openPlanContentDirectly() {
       const recs = getPaidRecords();
       recs[MEMBER_KEY] = {
         planId: selectedPlan.id,
@@ -797,9 +773,9 @@
       };
       savePaidRecords(recs);
       updateHeaderBadges();
-      notifyAdmin("Plan Unlocked with Code", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
+      notifyAdmin("Plan Opened", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
       renderUnlockedSensiView();
-      showToast(`₹${selectedPlan.price} Plan अनलॉक हो गया!`);
+      showToast(`₹${selectedPlan.price} Plan खुल गया!`);
     }
 
     function renderVaultItemCard(item) {
@@ -859,7 +835,7 @@
 
         viewContainer.innerHTML = `
           <div class="panel-title">👑 UNLOCKED ₹650 ULTIMATE SECRET VAULT</div>
-          <div class="panel-sub">बधाई हो! आपका ₹650 का पूरा प्रो बंडल अनलॉक हो चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में वीडियो, अपने फ़ोन की RAM वाली Sensi, Fire Button, Drag तकनीक और PDF सेटअप करें:</div>
+          <div class="panel-sub">आपका ₹650 का पूरा प्रो बंडल खुल चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में वीडियो, अपने फ़ोन की RAM वाली Sensi, Fire Button, Drag तकनीक और PDF सेटअप करें:</div>
           ${sectionsHtml}
           <div style="margin-top:14px;">
             <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
