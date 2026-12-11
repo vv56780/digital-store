@@ -130,7 +130,7 @@
     }
 
     .row-title { font-size: 15px; font-weight: 800; color: var(--text); }
-    .row-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .row-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
     .row-price { font-size: 16px; font-weight: 900; color: var(--gold); white-space: nowrap; }
 
     .btn {
@@ -154,6 +154,11 @@
       background: rgba(0, 229, 255, 0.14);
       color: var(--cyan);
       border: 1px solid rgba(0, 229, 255, 0.36);
+    }
+
+    .btn-green {
+      background: linear-gradient(90deg, #00e676, #00c853);
+      color: #041b0d;
     }
 
     .hz-line {
@@ -200,17 +205,19 @@
 
     .modal-box {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       background: #0d162b;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
       text-align: center;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .qr-img {
       width: 100%;
-      max-width: 250px;
+      max-width: 245px;
       border-radius: 12px;
       background: #ffffff;
       padding: 8px;
@@ -236,6 +243,19 @@
       gap: 8px;
       margin-top: 8px;
     }
+
+    .sensi-box {
+      text-align: left;
+      background: rgba(0, 230, 118, 0.08);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-line;
+    }
   </style>
 </head>
 <body>
@@ -244,13 +264,13 @@
       <div class="header-line">
         <div>
           <div class="title-gold">ULTRA VIP HUB • IMPERIAL ROYALTY</div>
-          <div class="sub-line">VIP Plans • Free Sensi • Display Hz • CapCut & Info Videos</div>
+          <div class="sub-line">Paid Sensi • Free Sensi • Hz Setup • CapCut & Videos</div>
         </div>
         <div class="upi-chip">UPI: 9135382402@ibl</div>
       </div>
 
       <div class="nav-line">
-        <button class="nav-btn active" onclick="openSec('paid', this)">VIP Paid</button>
+        <button class="nav-btn active" onclick="openSec('paid', this)">Paid Sensi</button>
         <button class="nav-btn" onclick="openSec('free', this)">Free Sensi</button>
         <button class="nav-btn" onclick="openSec('hz', this)">Hz Setup</button>
         <button class="nav-btn" onclick="openSec('capcut', this)">CapCut & Videos</button>
@@ -259,29 +279,29 @@
       <div id="sec-paid" class="row-list">
         <div class="row-item">
           <div>
-            <div class="row-title">One-Tap Headshot Pack</div>
-            <div class="row-desc">Close-range & drag headshot tuning</div>
+            <div class="row-title">One-Tap Headshot VIP Sensi</div>
+            <div class="row-desc">Aim hawa mein jaata hai ya drag lock nahi hota? Close-range one-tap & headshot tuning ke liye best pack.</div>
           </div>
           <div class="row-price">₹25</div>
-          <button class="btn btn-gold" onclick="showPay('One-Tap Headshot Pack', '25')">Pay QR</button>
+          <button class="btn btn-gold" onclick="showPay('onetap')">Get Paid Sensi</button>
         </div>
 
         <div class="row-item">
           <div>
-            <div class="row-title">Movement & Gloo Wall VIP</div>
-            <div class="row-desc">Fast rotation & gloo-wall placement preset</div>
+            <div class="row-title">Movement & Gloo Wall VIP Sensi</div>
+            <div class="row-desc">Fast rotation, jump-shot aur instant gloo wall lagane ke liye beast speed sensitivity.</div>
           </div>
           <div class="row-price">₹49</div>
-          <button class="btn btn-gold" onclick="showPay('Movement & Gloo Wall VIP', '49')">Pay QR</button>
+          <button class="btn btn-gold" onclick="showPay('movement')">Get Paid Sensi</button>
         </div>
 
         <div class="row-item">
           <div>
-            <div class="row-title">All-Device Pro Bundle</div>
-            <div class="row-desc">Complete sensitivity + DPI & custom HUD guide</div>
+            <div class="row-title">All-Device Imperial Pro Bundle</div>
+            <div class="row-desc">Headshot + Speed + Without-DPI Safe Set — sabhi devices aur full rank push ke liye complete combo.</div>
           </div>
           <div class="row-price">₹99</div>
-          <button class="btn btn-gold" onclick="showPay('All-Device Pro Bundle', '99')">Pay QR</button>
+          <button class="btn btn-gold" onclick="showPay('bundle')">Get Paid Sensi</button>
         </div>
       </div>
 
@@ -353,7 +373,7 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div id="mTitle" class="row-title">VIP Plan</div>
       <div id="mPrice" class="row-price" style="margin-top: 4px;">₹25</div>
-      <div class="row-desc">PhonePe ya kisi bhi UPI app se QR scan karein</div>
+      <div class="row-desc">Scanner scan karke payment karein, phir niche Paid Sensi kholein</div>
 
       <img
         id="mQr"
@@ -373,6 +393,15 @@
         <a id="mUpiLink" class="btn btn-gold" href="upi://pay?pa=9135382402@ibl&pn=ULTRA%20VIP%20HUB&am=25&cu=INR">Open UPI</a>
       </div>
 
+      <button class="btn btn-green" style="width: 100%; margin-top: 10px;" onclick="unlockPaidSensi()">
+        Payment Done — Show Paid Sensi
+      </button>
+
+      <div id="mSensiBox" class="sensi-box hidden"></div>
+      <button id="mCopySensiBtn" class="btn btn-cyan hidden" style="width: 100%; margin-top: 8px;" onclick="copyUnlockedSensi()">
+        Copy Paid Sensi
+      </button>
+
       <div id="mStatus" class="status-text"></div>
       <button class="btn btn-cyan" style="width: 100%; margin-top: 8px;" onclick="closeModal()">Close</button>
     </div>
@@ -380,6 +409,43 @@
 
   <script>
     const UPI = "9135382402@ibl";
+    let activePlanKey = "onetap";
+    let lastUnlockedText = "";
+
+    const PAID_PLANS = {
+      onetap: {
+        title: "One-Tap Headshot VIP Sensi",
+        price: "25",
+        sensi:
+          "ONE-TAP HEADSHOT VIP SENSI (₹25)\n" +
+          "General: 199 | Red Dot: 196\n" +
+          "2X Scope: 189 | 4X Scope: 184\n" +
+          "Sniper: 168 | Free Look: 192\n" +
+          "Fire Button: 46% | DPI: 520–560\n" +
+          "Tip: Aim chest ke niche rakh kar smooth upward drag karein."
+      },
+      movement: {
+        title: "Movement & Gloo Wall VIP Sensi",
+        price: "49",
+        sensi:
+          "MOVEMENT & GLOO WALL VIP SENSI (₹49)\n" +
+          "General: 200 | Red Dot: 198\n" +
+          "2X Scope: 192 | 4X Scope: 186\n" +
+          "Sniper: 172 | Free Look: 196\n" +
+          "Fire Button: 48% | DPI: 580–620\n" +
+          "Tip: Fast swipe aur quick gloo wall placement ke saath use karein."
+      },
+      bundle: {
+        title: "All-Device Imperial Pro Bundle",
+        price: "99",
+        sensi:
+          "ALL-DEVICE IMPERIAL PRO BUNDLE (₹99)\n" +
+          "Headshot: Gen 199 | Red 196 | 2X 189 | 4X 184\n" +
+          "Movement: Gen 200 | Red 198 | 2X 192 | 4X 186\n" +
+          "No-DPI Safe: Gen 197 | Red 194 | 2X 187 | 4X 182\n" +
+          "Fire Button: 45%–48% | DPI: 450–600"
+      }
+    };
 
     function openSec(id, btn) {
       ["paid", "free", "hz", "capcut"].forEach(k => {
@@ -402,19 +468,40 @@
       document.getElementById("hzNote").textContent = map[hz] || map[60];
     }
 
-    function showPay(title, amt) {
-      document.getElementById("mTitle").textContent = title;
-      document.getElementById("mPrice").textContent = "₹" + amt;
+    function showPay(planKey) {
+      activePlanKey = planKey;
+      const p = PAID_PLANS[planKey] || PAID_PLANS.onetap;
+      document.getElementById("mTitle").textContent = p.title;
+      document.getElementById("mPrice").textContent = "₹" + p.price;
       document.getElementById("mStatus").textContent = "";
+      document.getElementById("mSensiBox").classList.add("hidden");
+      document.getElementById("mSensiBox").textContent = "";
+      document.getElementById("mCopySensiBtn").classList.add("hidden");
+      lastUnlockedText = "";
+
       const img = document.getElementById("mQr");
       img.style.display = "block";
       document.getElementById("mQrErr").classList.add("hidden");
       document.getElementById("mUpiLink").href =
         "upi://pay?pa=" + encodeURIComponent(UPI) +
         "&pn=" + encodeURIComponent("ULTRA VIP HUB") +
-        "&am=" + encodeURIComponent(amt) +
+        "&am=" + encodeURIComponent(p.price) +
         "&cu=INR";
       document.getElementById("payModal").classList.remove("hidden");
+    }
+
+    function unlockPaidSensi() {
+      const p = PAID_PLANS[activePlanKey] || PAID_PLANS.onetap;
+      lastUnlockedText = p.sensi;
+      const box = document.getElementById("mSensiBox");
+      box.textContent = p.sensi;
+      box.classList.remove("hidden");
+      document.getElementById("mCopySensiBtn").classList.remove("hidden");
+      document.getElementById("mStatus").textContent = "Paid Sensi unlocked!";
+    }
+
+    function copyUnlockedSensi() {
+      if (lastUnlockedText) copyVal(lastUnlockedText);
     }
 
     function closeModal() {
@@ -427,7 +514,7 @@
 
     function copyVal(val) {
       const done = () => {
-        const msg = "Copied: " + val;
+        const msg = "Copied!";
         document.getElementById("mainStatus").textContent = msg;
         if (!document.getElementById("payModal").classList.contains("hidden")) {
           document.getElementById("mStatus").textContent = msg;
