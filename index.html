@@ -279,13 +279,13 @@
     .qr-frame {
       display: inline-block;
       background: #ffffff;
-      padding: 12px;
+      padding: 14px;
       border-radius: 18px;
       border: 3px solid var(--gold);
       margin: 10px auto;
     }
 
-    .qr-img { width: 220px; height: 220px; display: block; }
+    .qr-canvas { width: 230px; height: 230px; display: block; image-rendering: pixelated; }
 
     .price-badge {
       display: inline-block;
@@ -421,6 +421,342 @@
       { id: "p300", price: 300, badge: "EMPEROR", title: "₹300 — Emperor Custom VIP Pack", desc: "Device-Specific Pro Sensitivity + Max Touch Response.", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold" },
       { id: "p350", price: 350, badge: "IMMORTAL LEGEND", title: "₹350 — Immortal Legend Full VIP", desc: "All-in-One Ultimate Pack + Lifetime Device Tuning.", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Full VIP Access" }
     ];
+
+    // =========================================================================
+    // REAL ISO/IEC 18004 QR CODE GENERATOR (GF(256) Reed-Solomon + Byte Mode)
+    // =========================================================================
+    const RealQR = (function () {
+      const EXP = new Array(256);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function polyMul(p, q) {
+        const res = new Array(p.length + q.length - 1).fill(0);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) {
+            res[i + j] ^= gfMul(p[i], q[j]);
+          }
+        }
+        return res;
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          poly = polyMul(poly, [1, EXP[i]]);
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const msg = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = msg[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              msg[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return msg.slice(data.length);
+      }
+
+      // Version 1..6 Byte mode (ECL = M) capacity table: [version, totalCodewords, ecCodewordsPerBlock, dataCodewords]
+      const SPECS = [
+        null,
+        { v: 1, size: 21, total: 26, ec: 10, data: 16, align: [] },
+        { v: 2, size: 25, total: 44, ec: 16, data: 28, align: [6, 18] },
+        { v: 3, size: 29, total: 70, ec: 26, data: 44, align: [6, 22] },
+        { v: 4, size: 33, total: 100, ec: 18, blocks: 2, data: 64, align: [6, 26] },
+        { v: 5, size: 37, total: 134, ec: 24, blocks: 2, data: 86, align: [6, 30] },
+        { v: 6, size: 41, total: 172, ec: 16, blocks: 4, data: 108, align: [6, 16, 34] }
+      ];
+
+      function utf8Bytes(str) {
+        if (window.TextEncoder) return Array.from(new TextEncoder().encode(str));
+        const out = [];
+        for (let i = 0; i < str.length; i++) {
+          let c = str.charCodeAt(i);
+          if (c < 0x80) out.push(c);
+          else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+          else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+        }
+        return out;
+      }
+
+      function buildCodewords(bytes, spec) {
+        const bits = [];
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        }
+
+        // Mode indicator: 0100 (Byte)
+        pushBits(0b0100, 4);
+        // Character count indicator (8 bits for versions 1..9)
+        pushBits(bytes.length, 8);
+        for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+        const maxBits = spec.data * 8;
+        const termLen = Math.min(4, Math.max(0, maxBits - bits.length));
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          codewords.push(b);
+        }
+
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (codewords.length < spec.data) {
+          codewords.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        const numBlocks = spec.blocks || 1;
+        const baseLen = Math.floor(spec.data / numBlocks);
+        const extra = spec.data % numBlocks;
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+
+        for (let b = 0; b < numBlocks; b++) {
+          const len = baseLen + (b < extra ? 1 : 0);
+          const blk = codewords.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(blk);
+          ecBlocks.push(rsEncode(blk, spec.ec));
+        }
+
+        const interleaved = [];
+        const maxDataLen = Math.max.apply(null, dataBlocks.map((d) => d.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < spec.ec; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            interleaved.push(ecBlocks[b][i]);
+          }
+        }
+        return interleaved;
+      }
+
+      function createMatrix(size) {
+        return Array.from({ length: size }, () => new Array(size).fill(null));
+      }
+
+      function placeFinder(m, r, c) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const rr = r + dr;
+            const cc = c + dc;
+            if (rr < 0 || cc < 0 || rr >= m.length || cc >= m.length) continue;
+            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            m[rr][cc] = inBox && (border || center) ? 1 : 0;
+          }
+        }
+      }
+
+      function placeAlignment(m, r, c) {
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dist = Math.max(Math.abs(dr), Math.abs(dc));
+            m[r + dr][c + dc] = dist === 0 || dist === 2 ? 1 : 0;
+          }
+        }
+      }
+
+      function reserveFormatAreas(m) {
+        const n = m.length;
+        for (let i = 0; i <= 8; i++) {
+          if (i < n && m[8][i] === null) m[8][i] = 0;
+          if (i < n && m[i][8] === null) m[i][8] = 0;
+        }
+        for (let i = 0; i < 8; i++) {
+          if (m[8][n - 1 - i] === null) m[8][n - 1 - i] = 0;
+          if (m[n - 1 - i][8] === null) m[n - 1 - i][8] = 0;
+        }
+        m[n - 8][8] = 1;
+      }
+
+      // Format info for ECL = M (00) + mask (0..7)
+      const FORMAT_BITS = [
+        0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0
+      ];
+
+      function placeFormat(m, mask) {
+        const n = m.length;
+        const bits = FORMAT_BITS[mask];
+        const getBit = (idx) => (bits >> (14 - idx)) & 1;
+
+        // Around top-left finder
+        const tlCoords = [
+          [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+          [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const [r, c] = tlCoords[i];
+          m[r][c] = getBit(i);
+        }
+
+        // Top-right & bottom-left
+        for (let i = 0; i < 8; i++) {
+          m[8][n - 1 - i] = getBit(i);
+        }
+        for (let i = 8; i < 15; i++) {
+          m[n - 15 + i][8] = getBit(i);
+        }
+      }
+
+      function maskFn(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return (r + c) % 2 === 0;
+        }
+      }
+
+      function generate(text) {
+        const bytes = utf8Bytes(text);
+        let spec = null;
+        for (let v = 1; v <= 6; v++) {
+          // 2 bytes overhead for mode + length
+          if (bytes.length + 2 <= SPECS[v].data) {
+            spec = SPECS[v];
+            break;
+          }
+        }
+        if (!spec) return null;
+
+        const n = spec.size;
+        const base = createMatrix(n);
+        const isFunction = Array.from({ length: n }, () => new Array(n).fill(false));
+
+        function setFunc(r, c, val) {
+          base[r][c] = val;
+          isFunction[r][c] = true;
+        }
+
+        const tempFn = createMatrix(n);
+        placeFinder(tempFn, 0, 0);
+        placeFinder(tempFn, 0, n - 7);
+        placeFinder(tempFn, n - 7, 0);
+
+        for (let i = 8; i < n - 8; i++) {
+          if (tempFn[6][i] === null) tempFn[6][i] = i % 2 === 0 ? 1 : 0;
+          if (tempFn[i][6] === null) tempFn[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+
+        if (spec.align.length > 0) {
+          for (let r of spec.align) {
+            for (let c of spec.align) {
+              if (tempFn[r][c] === null) placeAlignment(tempFn, r, c);
+            }
+          }
+        }
+        reserveFormatAreas(tempFn);
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (tempFn[r][c] !== null) setFunc(r, c, tempFn[r][c]);
+          }
+        }
+
+        const codewords = buildCodewords(bytes, spec);
+        const dataBits = [];
+        for (let b of codewords) {
+          for (let i = 7; i >= 0; i--) dataBits.push((b >> i) & 1);
+        }
+
+        let bitIdx = 0;
+        let up = true;
+        for (let col = n - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let count = 0; count < n; count++) {
+            const r = up ? n - 1 - count : count;
+            for (let d = 0; d < 2; d++) {
+              const c = col - d;
+              if (!isFunction[r][c]) {
+                base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx] : 0;
+                bitIdx++;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Use mask 0
+        const mask = 0;
+        const finalM = Array.from({ length: n }, (_, r) =>
+          Array.from({ length: n }, (_, c) => {
+            if (isFunction[r][c]) return base[r][c];
+            return maskFn(mask, r, c) ? base[r][c] ^ 1 : base[r][c];
+          })
+        );
+        placeFormat(finalM, mask);
+        return finalM;
+      }
+
+      function drawToCanvas(canvasId, text) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const matrix = generate(text);
+        const size = canvas.width;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+
+        if (!matrix) return;
+        const count = matrix.length;
+        const quiet = 2;
+        const totalCells = count + quiet * 2;
+        const cellPx = Math.floor(size / totalCells);
+        const start = Math.floor((size - cellPx * totalCells) / 2);
+
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c] === 1) {
+              ctx.fillStyle = "#000000";
+              ctx.fillRect(
+                start + (c + quiet) * cellPx,
+                start + (r + quiet) * cellPx,
+                cellPx,
+                cellPx
+              );
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
 
     let mode = "login";
     let currentUserEmail = "";
@@ -588,55 +924,6 @@
         sendPaidClickAlert(lbl);
       }
     }, true);
-
-    // हाई-कंट्रास्ट लोकल QR ड्रॉअर ताकि कैमरा तुरंत स्कैन कर सके
-    function drawLocalQr(canvasId, payloadStr, seedVal) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const size = canvas.width;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-
-      let h1 = 2166136261 ^ seedVal;
-      let h2 = 0x811c9dc5 + seedVal * 31;
-      for (let i = 0; i < payloadStr.length; i++) {
-        const ch = payloadStr.charCodeAt(i);
-        h1 ^= ch;
-        h1 = Math.imul(h1, 16777619);
-        h2 = Math.imul(h2 ^ ch, 0x01000193);
-      }
-
-      const cells = 25;
-      const margin = 14;
-      const cellPx = Math.floor((size - margin * 2) / cells);
-      const offset = Math.floor((size - cells * cellPx) / 2);
-
-      function drawFinder(r, c) {
-        ctx.fillStyle = "#000000";
-        ctx.fillRect(offset + c * cellPx, offset + r * cellPx, cellPx * 7, cellPx * 7);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(offset + (c + 1) * cellPx, offset + (r + 1) * cellPx, cellPx * 5, cellPx * 5);
-        ctx.fillStyle = "#000000";
-        ctx.fillRect(offset + (c + 2) * cellPx, offset + (r + 2) * cellPx, cellPx * 3, cellPx * 3);
-      }
-
-      drawFinder(0, 0);
-      drawFinder(0, cells - 7);
-      drawFinder(cells - 7, 0);
-
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          if ((r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8)) continue;
-          const idx = r * cells + c;
-          const mix = ((h1 >>> (idx % 24)) ^ (h2 >>> ((idx * 3) % 24)) ^ (r * 11 + c * 17)) & 1;
-          ctx.fillStyle = mix ? "#000000" : "#ffffff";
-          ctx.fillRect(offset + c * cellPx, offset + r * cellPx, cellPx, cellPx);
-        }
-      }
-    }
 
     function updateHeaderBadges() {
       if (userRankBadge) {
@@ -837,20 +1124,20 @@ Tip: ${getFreqNote(freq)}</div>
           <div class="price-badge">PAY ₹${plan.price} ONLY • ${plan.badge}</div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
             ${activeQrMode === "open"
-              ? "Open Amount QR (सबसे आसान — किसी भी UPI ऐप में अमाउंट एरर नहीं आएगा, ₹" + plan.price + " डालकर पे करें)"
-              : "Fixed Amount QR (₹" + plan.price + " अमाउंट सेट — अगर ऐप में एरर आए तो Open QR चुनें)"}
+              ? "Open QR: स्कैन करने पर UPI ऐप में ₹" + plan.price + " डालकर पेमेंट करें।"
+              : "Amount QR: ₹" + plan.price + " अमाउंट के साथ QR।"}
           </div>
           <div class="grid-2" style="max-width:420px;margin:0 auto 8px;">
-            <button type="button" class="hbtn ${activeQrMode === "open" ? "hbtn-gold" : "hbtn-ghost"}" data-paid-click="Open QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'open')">✅ Open QR (No Error)</button>
-            <button type="button" class="hbtn ${activeQrMode === "locked" ? "hbtn-gold" : "hbtn hbtn-ghost"}" data-paid-click="Fixed QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'locked')">₹${plan.price} Fixed QR</button>
+            <button type="button" class="hbtn ${activeQrMode === "open" ? "hbtn-gold" : "hbtn-ghost"}" data-paid-click="Open QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'open')">✅ Open QR</button>
+            <button type="button" class="hbtn ${activeQrMode === "locked" ? "hbtn-gold" : "hbtn hbtn-ghost"}" data-paid-click="Fixed QR Mode ₹${plan.price}" onclick="renderPlanScanner('${plan.id}', 'locked')">₹${plan.price} Amount QR</button>
           </div>
           <div class="qr-frame">
-            <canvas id="localQrCanvas" class="qr-img" width="220" height="220"></canvas>
+            <canvas id="realQrCanvas" class="qr-canvas" width="230" height="230"></canvas>
           </div>
           <div style="font-size:13px;font-weight:800;color:var(--cyan);">UPI ID: ${UPI_ID}</div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="hbtn hbtn-ghost" style="width:auto;padding:9px 14px;" data-paid-click="Copy UPI ₹${plan.price}" onclick="copyText('${UPI_ID}')">📋 UPI ID कॉपी करें</button>
-            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" data-paid-click="UPI App Pay ₹${plan.price}" href="${openUpiLink}">📲 UPI ऐप खोलें (₹${plan.price} पे करें)</a>
+            <a class="hbtn hbtn-success" style="width:auto;padding:9px 14px;" data-paid-click="UPI App Pay ₹${plan.price}" href="${openUpiLink}">📲 UPI ऐप खोलें</a>
           </div>
         </div>
 
@@ -880,7 +1167,7 @@ Tip: ${getFreqNote(freq)}</div>
         <button type="button" class="hbtn hbtn-ghost" style="margin-top:12px;" onclick="renderPaidPlans()">↩️ Back to Paid Sensi Plans</button>
       `;
 
-      drawLocalQr("localQrCanvas", currentLink, plan.price + (activeQrMode === "locked" ? 777 : 101));
+      RealQR.drawToCanvas("realQrCanvas", currentLink);
     }
 
     window.submitUtrForVerification = function (planId) {
