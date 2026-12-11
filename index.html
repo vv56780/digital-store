@@ -430,7 +430,6 @@
     const USERS_STORAGE_KEY = "h4x_royal_users_v1";
     const SESSION_STORAGE_KEY = "h4x_royal_session_v1";
     const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v3";
-    const USED_UTRS_STORAGE_KEY = "h4x_royal_used_utrs_v1";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
 
@@ -464,13 +463,13 @@
     };
 
     const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹25 वाली One-Tap Sensi खुलेगी।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
-      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹50 वाली Pro Drag & Gloo Sensi खुलेगी।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
-      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹99 वाली VIP Pro Sensi खुलेगी।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
-      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹199 वाली Ultra Sensi खुलेगी।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
-      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹249 वाली Supreme Sensi खुलेगी।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
-      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹300 वाली Emperor Sensi खुलेगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
-      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट के बाद UTR नंबर डालें, तभी केवल ₹350 वाली Immortal Legend Sensi खुलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
+      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 प्रीमियम पेमेंट करने के बाद केवल ₹25 वाली One-Tap Sensi मिलेगी।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
+      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 प्रीमियम पेमेंट करने के बाद केवल ₹50 वाली Pro Drag & Gloo Sensi मिलेगी।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
+      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 प्रीमियम पेमेंट करने के बाद केवल ₹99 वाली VIP Pro Sensi मिलेगी।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
+      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 प्रीमियम पेमेंट करने के बाद केवल ₹199 वाली Ultra Sensi मिलेगी।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
+      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 प्रीमियम पेमेंट करने के बाद केवल ₹249 वाली Supreme Sensi मिलेगी।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
+      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 प्रीमियम पेमेंट करने के बाद केवल ₹300 वाली Emperor Sensi मिलेगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
+      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 प्रीमियम पेमेंट करने के बाद केवल ₹350 वाली Immortal Legend Sensi मिलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
 
     const SECRET_PREMIUM_599 = {
@@ -478,7 +477,7 @@
       price: 599,
       badge: "SECRET VAULT • ₹599",
       title: "₹599 — Secret Phantom Headshot Sensi",
-      desc: "गुप्त प्रीमियम कॉन्फ़िग—₹599 पेमेंट के बाद UTR डालने पर ही यह सीक्रेट Sensi खुलेगी।",
+      desc: "गुप्त प्रीमियम कॉन्फ़िग—₹599 प्रीमियम पेमेंट करने के बाद ही यह सीक्रेट Sensi खुलेगी।",
       gen: 200,
       red: 200,
       x2: 199,
@@ -565,14 +564,6 @@
       localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(records));
     }
 
-    function getUsedUtrs() {
-      try { return JSON.parse(localStorage.getItem(USED_UTRS_STORAGE_KEY) || "[]"); } catch (e) { return []; }
-    }
-
-    function saveUsedUtrs(arr) {
-      localStorage.setItem(USED_UTRS_STORAGE_KEY, JSON.stringify(arr));
-    }
-
     function getFrequency() {
       try { return localStorage.getItem(FREQ_STORAGE_KEY) || "120Hz"; } catch (e) { return "120Hz"; }
     }
@@ -593,15 +584,6 @@
 
     function isValidGmail(email) {
       return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
-    }
-
-    function isStrictValidUtr(utr) {
-      if (!/^\d{12}$/.test(utr)) return false;
-      if (/^(\d)\1{11}$/.test(utr)) return false;
-      if (/(\d)\1{4,}/.test(utr)) return false;
-      if ("01234567890123456789".includes(utr) || "98765432109876543210".includes(utr)) return false;
-      if (!["1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(utr[0])) return false;
-      return true;
     }
 
     function validateStrictUrl(rawUrl, allowedHosts) {
@@ -694,13 +676,12 @@
       setMode("login");
     }
 
-    function formatPaidSensi(plan, utrValue) {
+    function formatPaidSensi(plan) {
       const freq = getFrequency();
       return (
         `👑 ${plan.title} (${freq})\n` +
         `━━━━━━━━━━━━━━━━━━━━━━\n` +
         `Plan Amount : ₹${plan.price}\n` +
-        `Saved UTR   : ${utrValue || "Verified"}\n` +
         `General     : ${plan.gen}\n` +
         `Red Dot     : ${plan.red}\n` +
         `2X Scope    : ${plan.x2}\n` +
@@ -723,7 +704,7 @@
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Premium UPI)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Secret Sensi ₹599 (Classified Vault)</button>
-          ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title} • UTR ${unlocked.utr})</button>` : ""}
+          ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
           <button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('capcut')">🎬 CapCut VIP Download / Channel</button>
@@ -745,13 +726,13 @@
             <div class="plan-name">${p.title}</div>
             <div class="plan-desc">${p.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} Premium Pay & UTR</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} Premium Pay</button>
         </div>
       `).join("");
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">जिस अमाउंट पर क्लिक करेंगे, पहले प्रीमियम UPI से पेमेंट करें, फिर उसी पेमेंट का 12-अंकों का UTR नंबर डालेंगे तभी उस प्लान की Sensi खुलेगी।</div>
+        <div class="panel-sub">जिस प्लान पर क्लिक करेंगे, पहले प्रीमियम QR/UPI से ₹${selectedPlan.price} पेमेंट करें और पेमेंट पूरा करने के बाद ही उसी प्लान की Sensi खोलें।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
@@ -762,7 +743,7 @@
           </div>
           <div class="plan-name" style="font-size:16px;margin-top:8px;">${SECRET_PREMIUM_599.title}</div>
           <div class="plan-desc" style="margin-bottom:12px;">${SECRET_PREMIUM_599.desc}</div>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Unlock Secret ₹599 Sensi (Pay & Enter UTR)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p599')">🔒 Unlock Secret ₹599 Sensi (Premium Pay)</button>
         </div>
 
         <div style="margin-top:14px;">
@@ -786,7 +767,7 @@
         <div class="panel-title">${isSecret ? "🔒 SECRET ₹599 PREMIUM PAYMENT" : "👑 PREMIUM UPI & QR SCANNER"}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पे करें, फिर पेमेंट के बाद मिला 12-अंकों का <b>UTR नंबर</b> नीचे डालें।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले प्रीमियम QR स्कैन करें या प्रीमियम UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${selectedPlan.price}</b> पेमेंट करें।</div>
           <div class="qr-frame">
             <img src="${QR_IMAGE_PATH}" alt="Payment QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
           </div>
@@ -802,12 +783,8 @@
         </div>
 
         <div class="card-box">
-          <div class="field" style="margin-bottom:8px;">
-            <label for="utrInput">पेमेंट के बाद आया 12-Digit UTR नंबर डालें (केवल ₹${selectedPlan.price} प्लान के लिए)</label>
-            <input type="text" id="utrInput" maxlength="12" inputmode="numeric" placeholder="पेमेंट के बाद मिला UTR नंबर यहाँ दर्ज करें" />
-          </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="verifyAndUnlockSensi()">👑 UTR वेरिफ़ाई करके ₹${selectedPlan.price} Sensi खोलें</button>
-          <div id="payVerifyMsg" class="auth-msg"></div>
+          <div class="panel-sub" style="margin-bottom:10px;">ऊपर दिए गए QR या UPI से <b>₹${selectedPlan.price}</b> पेमेंट करने के बाद ही नीचे बटन दबाएँ:</div>
+          <button type="button" class="hbtn hbtn-premium" onclick="confirmPaymentAndOpenSensi()">👑 मैंने ₹${selectedPlan.price} पेमेंट कर दिया — Sensi खोलें</button>
         </div>
 
         <div class="grid-2" style="margin-top:12px;">
@@ -817,51 +794,30 @@
       `;
     }
 
-    function verifyAndUnlockSensi() {
-      const utrEl = document.getElementById("utrInput");
-      const msgEl = document.getElementById("payVerifyMsg");
-      const utr = (utrEl ? utrEl.value : "").trim();
-
-      if (!isStrictValidUtr(utr)) {
-        msgEl.textContent = "⚠️ कृपया पेमेंट के बाद मिला मान्य 12-अंकों का UTR नंबर दर्ज करें (रैंडम या दोहराए गए अंक मान्य नहीं हैं)।";
-        msgEl.className = "auth-msg err";
-        return;
-      }
-
-      const used = getUsedUtrs();
-      if (used.includes(utr)) {
-        msgEl.textContent = "⚠️ यह UTR नंबर पहले ही इस्तेमाल और सेव हो चुका है।";
-        msgEl.className = "auth-msg err";
-        return;
-      }
-
-      used.push(utr);
-      saveUsedUtrs(used);
-
+    function confirmPaymentAndOpenSensi() {
       const recs = getPaidRecords();
       recs[currentUserEmail] = {
         planId: selectedPlan.id,
         title: selectedPlan.title,
         price: selectedPlan.price,
-        utr: utr,
         unlockedAt: Date.now()
       };
       savePaidRecords(recs);
       updateHeaderBadges();
-      notifyAdmin("Paid Sensi Unlocked & Saved", `Plan: ${selectedPlan.title} (₹${selectedPlan.price}), UTR: ${utr}`);
+      notifyAdmin("Payment Confirmed by User", `User: ${currentUserEmail}, Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
       renderUnlockedSensiView();
-      showToast(`₹${selectedPlan.price} Plan Sensi खुल गई और UTR सेव हो गया!`);
+      showToast(`₹${selectedPlan.price} Plan Sensi खुल गई!`);
     }
 
     function renderUnlockedSensiView() {
       const recs = getPaidRecords();
       const rec = recs[currentUserEmail];
       const plan = getAllPlans().find(p => p.id === (rec && rec.planId)) || selectedPlan;
-      const textOut = formatPaidSensi(plan, rec && rec.utr);
+      const textOut = formatPaidSensi(plan);
 
       viewContainer.innerHTML = `
         <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
-        <div class="panel-sub">आपका पेमेंट UTR सेव हो चुका है। नीचे केवल इसी प्लान (₹${plan.price}) की Sensi दी गई है।</div>
+        <div class="panel-sub">आपका प्लान खुल चुका है। नीचे केवल इसी प्लान (₹${plan.price}) की Sensi दी गई है।</div>
         <div class="sensi-block" id="paidSensiText">${textOut}</div>
         <div class="grid-2" style="margin-top:12px;">
           <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('paidSensiText').innerText)">👑 Copy Unlocked Sensi</button>
