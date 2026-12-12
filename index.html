@@ -129,6 +129,13 @@
       box-shadow: 0 10px 26px rgba(255, 179, 0, 0.22);
     }
 
+    .hbtn-diamond {
+      background: linear-gradient(135deg, #005b9f, #00e5ff);
+      color: #04101c;
+      border: 1px solid rgba(128, 242, 255, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 229, 255, 0.25);
+    }
+
     .hbtn-primary { background: linear-gradient(90deg, #1565c0, #00b0ff); }
     .hbtn-success { background: linear-gradient(90deg, #00897b, #00e676); color: #04150c; }
     .hbtn-danger { background: linear-gradient(90deg, #c2185b, #ff3b6b); }
@@ -175,7 +182,7 @@
       line-height: 1.7;
     }
 
-    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-top: 10px; }
 
     .plan-card {
       background: linear-gradient(165deg, rgba(19, 32, 64, 0.96), rgba(9, 15, 32, 0.98));
@@ -186,6 +193,26 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .diamond-card {
+      background: linear-gradient(170deg, rgba(14, 34, 62, 0.97), rgba(7, 13, 27, 0.99));
+      border: 1.5px solid rgba(0, 229, 255, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .diamond-hero {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-top: 6px;
+    }
+
+    .diamond-bonus {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8affc1;
+      margin-top: 2px;
     }
 
     .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -483,6 +510,17 @@
       store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" }
     };
 
+    const DIAMOND_PLANS = [
+      { id: "d29", price: 29, badge: "HOT", hero: "100 💎", bonus: "+29 Bonus", title: "100 Diamonds (+29 Bonus)", desc: "Instant Free Fire UID Top-Up पैक।" },
+      { id: "d49", price: 49, badge: "LIMITED", hero: "310 💎", bonus: "+59 Bonus", title: "310 Diamonds (+59 Bonus)", desc: "Limited Offer Free Fire UID Top-Up पैक।" },
+      { id: "d149_520", price: 149, badge: "BEST VALUE", hero: "520 💎", bonus: "+99 Bonus", title: "520 Diamonds (+99 Bonus)", desc: "Best Value Free Fire UID Top-Up पैक।" },
+      { id: "d99", price: 99, badge: "NEW", hero: "1060 💎", bonus: "+106 Bonus", title: "1060 Diamonds (+106 Bonus)", desc: "Special Combo Free Fire UID Top-Up पैक।" },
+      { id: "d112", price: 112, badge: "HOT", hero: "RED 💎", bonus: "+In stock", title: "RED CRIMINAL BUNDLE (+In stock)", desc: "Red Criminal Bundle Special Pack।" },
+      { id: "d149_2180", price: 149, badge: "LIMITED", hero: "2180 💎", bonus: "+218 Bonus", title: "2180 Diamonds (+218 Bonus)", desc: "Mega Diamond Pack + Bonus।" },
+      { id: "d239", price: 239, badge: "HOT", hero: "5600 💎", bonus: "+560 Bonus", title: "5600 Diamonds (+560 Bonus)", desc: "Super Vault Diamond Pack + Bonus।" },
+      { id: "d12", price: 12, badge: "NEW", hero: "SEASON 1 💎", bonus: "+In stock", title: "SEASON 1 BUNDAL MALE (+In stock)", desc: "Season 1 Bundle Male Permanent Pack।" }
+    ];
+
     const RESELLER_PLANS = [
       { id: "r50", price: 50, badge: "STARTER RESELLER", title: "₹50 — Starter Reseller Upgrade", desc: "बेसिक रिसेलर एक्सेस, प्रो Sensi पैक्स और डायरेक्ट सपोर्ट।", bonus: "Starter Reseller Access + Sensi Packs" },
       { id: "r75", price: 75, badge: "PRO RESELLER", title: "₹75 — Pro Reseller Upgrade", desc: "अधिक मार्जिन, VIP पैक्स, पैनल गाइड और प्रायोरिटी सपोर्ट।", bonus: "Pro Reseller Margin + VIP Bundle" },
@@ -625,7 +663,7 @@
     };
 
     function getAllPlans() {
-      return [...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
+      return [...DIAMOND_PLANS, ...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
     }
 
     const MEMBER_KEY = "guest_imperial";
@@ -674,13 +712,14 @@
       try { return JSON.parse(localStorage.getItem(PAID_SENSI_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
     }
 
-    function savePaidRecord(plan, utr) {
+    function savePaidRecord(plan, utr, ffUid = "") {
       const recs = getPaidRecords();
       recs[MEMBER_KEY] = {
         planId: plan.id,
         title: plan.title,
         price: plan.price,
         utr: utr,
+        ffUid: ffUid,
         unlockedAt: new Date().toISOString()
       };
       try { localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(recs)); } catch (e) {}
@@ -755,8 +794,9 @@
       window.open(check.href, "_blank", "noopener,noreferrer");
     }
 
-    function getWhatsAppContactUrl(plan) {
-      const msg = encodeURIComponent(`नमस्ते भाई, मैंने ${plan.title} (₹${plan.price}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है। कृपया Unlock Key दें।`);
+    function getWhatsAppContactUrl(plan, ffUid = "") {
+      const uidPart = ffUid ? ` (FF UID: ${ffUid})` : "";
+      const msg = encodeURIComponent(`नमस्ते भाई, मैंने ${plan.title}${uidPart} (₹${plan.price}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है। कृपया Unlock Key दें।`);
       return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`;
     }
 
@@ -809,11 +849,12 @@
       const unlocked = recs[MEMBER_KEY];
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Reseller Upgrade, Paid Sensi, Ultimate ₹650 Secret Vault, Free Sensi या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
+          <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds Top-Up (₹29 = 100 💎 + Bonus)</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • QR + UTR + Key)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
@@ -821,6 +862,33 @@
           <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
           <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
+        </div>
+      `;
+    }
+
+    function renderDiamondTopUp() {
+      stopPaymentTimer();
+      const cardsHtml = DIAMOND_PLANS.map(d => `
+        <div class="plan-card diamond-card">
+          <div>
+            <div class="plan-top">
+              <span class="plan-price">₹${d.price}</span>
+              <span class="plan-tag">${d.badge}</span>
+            </div>
+            <div class="diamond-hero">${d.hero}</div>
+            <div class="diamond-bonus">${d.bonus}</div>
+            <div class="plan-desc">${d.desc}</div>
+          </div>
+          <button type="button" class="hbtn hbtn-diamond" onclick="openQrPayment('${d.id}')">💎 Buy ₹${d.price} →</button>
+        </div>
+      `).join("");
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">💎 FREE FIRE DIAMONDS — INSTANT TOP-UP</div>
+        <div class="panel-sub">अपना डायमंड या बंडल पैक चुनें—<b>₹29 में 100 Diamonds (+29 Bonus)</b>, <b>₹49 में 310 Diamonds (+59 Bonus)</b> और अन्य पैक्स उपलब्ध हैं। अगले स्टेप में Free Fire UID, QR (4-मिनट टाइमर), वैध UTR और Unlock Key से कन्फ़र्मेशन अनलॉक होगा।</div>
+        <div class="plan-grid">${cardsHtml}</div>
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
       `;
     }
@@ -1006,6 +1074,7 @@
     function openQrPayment(planId) {
       selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
       const isSecret = selectedPlan.id === "p650";
+      const isDiamond = Boolean(selectedPlan.hero);
       const existingRec = getPaidRecords()[MEMBER_KEY];
       const alreadyUnlockedThis = existingRec && existingRec.planId === selectedPlan.id;
 
@@ -1017,13 +1086,13 @@
 
       const upiIntent = buildUpiIntentUrl(selectedPlan.price);
       const qrSrc = buildDynamicQrUrl(selectedPlan.price);
-      const waUrl = getWhatsAppContactUrl(selectedPlan);
+      const waUrl = getWhatsAppContactUrl(selectedPlan, alreadyUnlockedThis ? existingRec.ffUid : "");
 
       viewContainer.innerHTML = `
-        <div class="panel-title">${isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT"}</div>
+        <div class="panel-title">${isDiamond ? "💎 FREE FIRE DIAMOND TOP-UP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ। बिना वैध UTR और Unlock Key के कंटेंट नहीं खुलेगा।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
 
           <div class="qr-frame">
             <img src="${qrSrc}" alt="Auto Generated UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
@@ -1039,6 +1108,7 @@
           <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
             <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
             <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
+            ${selectedPlan.bonus ? `<div><b>Pack Bonus:</b> <span style="color:var(--green);font-weight:900;">${selectedPlan.bonus}</span></div>` : ""}
             <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
             <div class="panel-sub" style="margin:6px 0 8px;color:#dbe4f5;font-size:12px;">पहले <b>₹${selectedPlan.price}</b> पेमेंट पूरा करें और <b>${ADMIN_PHONE_NUMBER}</b> (WhatsApp) पर UTR भेजकर Unlock Key लें।</div>
             <div class="grid-2" style="margin-top:10px;">
@@ -1052,7 +1122,20 @@
           </div>
 
           <div class="card-box" style="text-align:left;margin-top:12px;">
-            <label for="planUtrInput" style="font-weight:800;color:var(--gold);font-size:12.5px;">🔐 पेमेंट का असली 12-अंकों का UTR / UPI Ref नंबर:</label>
+            ${isDiamond ? `
+              <label for="ffUidInput" style="display:block;font-weight:800;color:var(--cyan);font-size:12.5px;">🎮 Free Fire Player UID (6 से 14 अंक):</label>
+              <input
+                id="ffUidInput"
+                type="text"
+                inputmode="numeric"
+                maxlength="14"
+                placeholder="अपनी Free Fire UID डालें (उदा. 1234567890)"
+                class="utr-input"
+                value="${alreadyUnlockedThis && existingRec.ffUid ? existingRec.ffUid : ""}"
+              />
+            ` : ""}
+
+            <label for="planUtrInput" style="display:block;${isDiamond ? "margin-top:10px;" : ""}font-weight:800;color:var(--gold);font-size:12.5px;">🔐 पेमेंट का असली 12-अंकों का UTR / UPI Ref नंबर:</label>
             <input
               id="planUtrInput"
               type="text"
@@ -1072,15 +1155,15 @@
               value="${alreadyUnlockedThis ? PLAN_UNLOCK_KEY : ""}"
             />
 
-            <div id="planUtrStatus" class="auth-msg ${alreadyUnlockedThis ? "ok" : ""}">${alreadyUnlockedThis ? `✅ Verified UTR: ${existingRec.utr} • Plan Unlocked` : ""}</div>
+            <div id="planUtrStatus" class="auth-msg ${alreadyUnlockedThis ? "ok" : ""}">${alreadyUnlockedThis ? `✅ Verified UTR: ${existingRec.utr} • Unlocked` : ""}</div>
             <div style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-success" onclick="verifyPlanUtrAndUnlock()">🔓 Verify UTR & Key → कंटेंट अनलॉक करें</button>
+              <button type="button" class="hbtn hbtn-success" onclick="verifyPlanUtrAndUnlock()">🔓 Verify UTR & Key → अनलॉक करें</button>
             </div>
           </div>
         </div>
 
         <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderPaidPlans()">↩️ प्लान बदलें</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="${isDiamond ? "renderDiamondTopUp()" : "renderPaidPlans()"}">↩️ प्लान बदलें</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
         </div>
       `;
@@ -1089,11 +1172,22 @@
     }
 
     function verifyPlanUtrAndUnlock() {
+      const uidEl = document.getElementById("ffUidInput");
       const utrEl = document.getElementById("planUtrInput");
       const keyEl = document.getElementById("planUnlockKeyInput");
       const statusEl = document.getElementById("planUtrStatus");
+      const uidVal = uidEl ? uidEl.value.trim() : "";
       const utrVal = utrEl ? utrEl.value.trim() : "";
       const keyVal = keyEl ? keyEl.value.trim() : "";
+
+      if (uidEl && !/^\d{6,14}$/.test(uidVal)) {
+        if (statusEl) {
+          statusEl.className = "auth-msg err";
+          statusEl.textContent = "⛔ कृपया सही Free Fire UID (6 से 14 अंकों की संख्या) डालें।";
+        }
+        showToast("⛔ सही Free Fire UID डालें!");
+        return;
+      }
 
       if (isFakeOrPatternUtr(utrVal)) {
         if (statusEl) {
@@ -1113,13 +1207,13 @@
         return;
       }
 
-      savePaidRecord(selectedPlan, utrVal);
+      savePaidRecord(selectedPlan, utrVal, uidVal);
       if (statusEl) {
         statusEl.className = "auth-msg ok";
-        statusEl.textContent = `✅ UTR (${utrVal}) और Unlock Key मान्य! कंटेंट खुल रहा है...`;
+        statusEl.textContent = `✅ UTR (${utrVal}) और Unlock Key मान्य! खुल रहा है...`;
       }
-      notifyAdmin("Plan UTR + Key Verified", `Plan: ${selectedPlan.title} (₹${selectedPlan.price}), UTR: ${utrVal}`);
-      showToast("✅ Verified! कंटेंट खुल रहा है...");
+      notifyAdmin("Plan UTR + Key Verified", `Plan: ${selectedPlan.title} (₹${selectedPlan.price}), UID: ${uidVal || "N/A"}, UTR: ${utrVal}`);
+      showToast("✅ Verified! खुल रहा है...");
       renderUnlockedSensiView();
     }
 
@@ -1189,6 +1283,25 @@
           <div class="panel-title">👑 UNLOCKED ₹650 ULTIMATE SECRET VAULT</div>
           <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका ₹650 का पूरा प्रो बंडल खुल चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में सेटअप करें:</div>
           ${sectionsHtml}
+          <div style="margin-top:14px;">
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (plan.hero) {
+        viewContainer.innerHTML = `
+          <div class="panel-title">💎 TOP-UP ORDER VERIFIED (${plan.hero})</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका Diamond Top-Up अनुरोध वेरिफ़ाई हो चुका है।</div>
+          <div class="card-box">
+            <div><b>Pack:</b> ${plan.title}</div>
+            <div><b>Diamonds / Item:</b> ${plan.hero} (${plan.bonus})</div>
+            <div><b>Amount Paid:</b> ₹${plan.price}</div>
+            <div><b>Free Fire UID:</b> <span style="color:var(--cyan);font-weight:900;">${rec.ffUid || "Not Provided"}</span></div>
+            <div><b>UTR Reference:</b> ${rec.utr}</div>
+            <div><b>Status:</b> <span style="color:var(--green);font-weight:900;">Verified & Queued for UID Delivery</span></div>
+          </div>
           <div style="margin-top:14px;">
             <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
           </div>
