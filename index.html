@@ -249,7 +249,7 @@
     }
 
     .diamond-hero {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--cyan);
       margin-top: 6px;
@@ -613,12 +613,6 @@
       return [
         { id: "d100_39", price: 39, badge: "HOT", hero: "100 💎", bonus: "100 Diamonds Pack", title: "100 Diamonds (₹39)", desc: "Instant Free Fire UID Top-Up पैक।" },
         { id: "d350_60", price: 60, badge: "POPULAR", hero: "350 💎", bonus: "350 Diamonds Pack", title: "350 Diamonds (₹60)", desc: "Pro Free Fire UID Top-Up पैक।" },
-        { id: "d29", price: 29, badge: "BONUS", hero: "100 💎", bonus: "+29 Bonus", title: "100 Diamonds +29 Bonus (₹29)", desc: "Bonus Free Fire UID Top-Up पैक।" },
-        { id: "d49", price: 49, badge: "LIMITED", hero: "310 💎", bonus: "+59 Bonus", title: "310 Diamonds +59 Bonus (₹49)", desc: "Limited Offer Free Fire UID Top-Up पैक।" },
-        { id: "d149_520", price: 149, badge: "BEST VALUE", hero: "520 💎", bonus: "+99 Bonus", title: "520 Diamonds +99 Bonus (₹149)", desc: "Best Value Free Fire UID Top-Up पैक।" },
-        { id: "d99", price: 99, badge: "NEW", hero: "1060 💎", bonus: "+106 Bonus", title: "1060 Diamonds +106 Bonus (₹99)", desc: "Special Combo Free Fire UID Top-Up पैक।" },
-        { id: "d149_2180", price: 149, badge: "MEGA", hero: "2180 💎", bonus: "+218 Bonus", title: "2180 Diamonds +218 Bonus (₹149)", desc: "Mega Diamond Pack + Bonus।" },
-        { id: "d239", price: 239, badge: "VAULT", hero: "5600 💎", bonus: "+560 Bonus", title: "5600 Diamonds +560 Bonus (₹239)", desc: "Super Vault Diamond Pack + Bonus।" },
         { id: "d_weekly_40", price: 40, badge: "WEEKLY", hero: "WEEKLY 💎", bonus: "7 Days Membership", title: "Weekly Membership (₹40)", desc: "Free Fire Weekly Membership पैक।" },
         {
           id: "d_monthly_499",
@@ -632,7 +626,11 @@
           title: `Monthly Membership (₹${monthlyPrice})`,
           desc: "Free Fire Monthly Membership पैक।"
         },
-        { id: "d_elite_150", price: 150, badge: "ELITE PASS", hero: "ELITE PASS 🎟️", bonus: "1 Elite Pass Pack", title: "Elite Pass (₹150)", desc: "Free Fire Elite Pass Top-Up पैक।" }
+        { id: "d_elite_150", price: 150, badge: "ELITE PASS", hero: "ELITE PASS 🎟️", bonus: "1 Elite Pass Pack", title: "Elite Pass (₹150)", desc: "Free Fire Elite Pass Top-Up पैक।" },
+        { id: "d_vs_pass_199", price: 199, badge: "VS PASS", hero: "VS PASS 🔥", bonus: "Booyah / VS Pass Pack", title: "VS Pass / Booyah Pass (₹199)", desc: "Free Fire VS Pass / Booyah Pass Top-Up पैक।" },
+        { id: "d_evo_gun_129", price: 129, badge: "EVO GUN", hero: "EVO GUN 🔫", bonus: "Evo Gun Tokens Pack", title: "Evo Gun Pack (₹129)", desc: "Free Fire Evo Gun Tokens & Upgrade पैक।" },
+        { id: "d29", price: 29, badge: "BONUS", hero: "100 💎", bonus: "+29 Bonus", title: "100 Diamonds +29 Bonus (₹29)", desc: "Bonus Free Fire UID Top-Up पैक।" },
+        { id: "d49", price: 49, badge: "LIMITED", hero: "310 💎", bonus: "+59 Bonus", title: "310 Diamonds +59 Bonus (₹49)", desc: "Limited Offer Free Fire UID Top-Up पैक।" }
       ];
     }
 
@@ -966,9 +964,9 @@
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds & Memberships, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds (100 💎 ₹39 • 350 💎 ₹60 • Weekly ₹40 • ${monthlyLabel} • Elite Pass ₹150)</button>
+          <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • QR + UTR + Key)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
@@ -1033,8 +1031,8 @@
 
       if (!profile) {
         viewContainer.innerHTML = `
-          <div class="panel-title">💎 FREE FIRE DIAMONDS</div>
-          <div class="panel-sub">आगे के डायमंड, मेंबरशिप और Elite Pass पैक्स देखने के लिए पहले अपनी Free Fire UID डालें।</div>
+          <div class="panel-title">💎 FREE FIRE DIAMONDS & PASSES</div>
+          <div class="panel-sub">आगे के Diamonds, Elite Pass, Evo Gun, Membership और VS Pass पैक्स देखने के लिए पहले अपनी Free Fire UID डालें।</div>
           <div class="uid-gate-box">
             <label for="singleFfUidInput" style="display:block;font-weight:900;color:var(--cyan);font-size:13px;">🎮 Free Fire UID डालें:</label>
             <input
@@ -1107,8 +1105,8 @@
           </div>
         </div>
 
-        <div class="panel-title">💎 FREE FIRE DIAMONDS, MEMBERSHIPS & ELITE PASS</div>
-        <div class="panel-sub">UID <b>${profile.uid}</b> के लिए सभी डायमंड पैक्स, <b>Weekly Membership (₹40)</b>, <b>Monthly Membership (₹499 / Discount ₹399)</b> और <b>Elite Pass (₹150)</b> उपलब्ध हैं।</div>
+        <div class="panel-title">💎 DIAMONDS • ELITE PASS • EVO GUN • MEMBERSHIP • VS PASS</div>
+        <div class="panel-sub">UID <b>${profile.uid}</b> के लिए सभी पैक्स उपलब्ध हैं—<b>100 Diamonds (₹39)</b>, <b>350 Diamonds (₹60)</b>, <b>Elite Pass (₹150)</b>, <b>Evo Gun (₹129)</b>, <b>Weekly (₹40)</b>, <b>Monthly (₹499 / Discount ₹399)</b> और <b>VS Pass (₹199)</b>।</div>
         <div class="plan-grid">${cardsHtml}</div>
         <div style="margin-top:14px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
@@ -1325,7 +1323,7 @@
           </div>
         ` : ""}
 
-        <div class="panel-title">${isDiamond ? "💎 FREE FIRE DIAMOND / MEMBERSHIP / ELITE PASS PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
+        <div class="panel-title">${isDiamond ? "💎 FREE FIRE TOP-UP / PASS / MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
           <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
