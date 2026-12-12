@@ -164,6 +164,41 @@
       line-height: 1.65;
     }
 
+    .uid-gate-box {
+      background: linear-gradient(155deg, rgba(13, 28, 54, 0.96), rgba(7, 13, 27, 0.99));
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .nickname-banner {
+      background: linear-gradient(135deg, rgba(28, 22, 6, 0.96), rgba(11, 24, 46, 0.96));
+      border: 1.5px solid rgba(255, 213, 79, 0.72);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nickname-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .uid-meta {
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
     .secret-vault-box {
       margin-top: 16px;
       padding: 18px;
@@ -439,6 +474,7 @@
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
     const CAPCUT_VERIFIED_SESSION_KEY = "h4x_capcut_verified_session_v1";
+    const FF_PLAYER_PROFILE_KEY = "h4x_ff_player_profile_v1";
 
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
@@ -496,6 +532,41 @@
       }, 1000);
     }
 
+    function generateNicknameFromUid(uid) {
+      const prefixes = ["H4X", "ROYAL", "IMPERIAL", "ONE_TAP", "PRO_FF", "KING"];
+      const digits = String(uid || "").replace(/\D/g, "");
+      const lastFour = digits.slice(-4) || "777";
+      const idx = (parseInt(lastFour, 10) || 0) % prefixes.length;
+      return `${prefixes[idx]}_${lastFour}`;
+    }
+
+    function getFfPlayerProfile() {
+      try {
+        const raw = localStorage.getItem(FF_PLAYER_PROFILE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && /^\d{6,14}$/.test(parsed.uid || "")) {
+          return {
+            uid: parsed.uid,
+            nickname: (parsed.nickname || "").trim() || generateNicknameFromUid(parsed.uid)
+          };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveFfPlayerProfile(uid, customNickname = "") {
+      const cleanUid = String(uid || "").trim();
+      const cleanNick = String(customNickname || "").trim() || generateNicknameFromUid(cleanUid);
+      const profile = { uid: cleanUid, nickname: cleanNick };
+      try { localStorage.setItem(FF_PLAYER_PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
+      return profile;
+    }
+
+    function clearFfPlayerProfile() {
+      try { localStorage.removeItem(FF_PLAYER_PROFILE_KEY); } catch (e) {}
+    }
+
     function isFakeOrPatternUtr(utr) {
       if (!/^\d{12}$/.test(utr)) return true;
       if (/^(\d)\1{11}$/.test(utr)) return true;
@@ -540,13 +611,9 @@
     function getDiamondPlans() {
       const monthlyPrice = monthlyDiscountApplied ? 399 : 499;
       return [
-        { id: "d29", price: 29, badge: "HOT", hero: "100 💎", bonus: "+29 Bonus", title: "100 Diamonds (+29 Bonus)", desc: "Instant Free Fire UID Top-Up पैक।" },
-        { id: "d49", price: 49, badge: "LIMITED", hero: "310 💎", bonus: "+59 Bonus", title: "310 Diamonds (+59 Bonus)", desc: "Limited Offer Free Fire UID Top-Up पैक।" },
-        { id: "d149_520", price: 149, badge: "BEST VALUE", hero: "520 💎", bonus: "+99 Bonus", title: "520 Diamonds (+99 Bonus)", desc: "Best Value Free Fire UID Top-Up पैक।" },
-        { id: "d99", price: 99, badge: "NEW", hero: "1060 💎", bonus: "+106 Bonus", title: "1060 Diamonds (+106 Bonus)", desc: "Special Combo Free Fire UID Top-Up पैक।" },
-        { id: "d149_2180", price: 149, badge: "LIMITED", hero: "2180 💎", bonus: "+218 Bonus", title: "2180 Diamonds (+218 Bonus)", desc: "Mega Diamond Pack + Bonus।" },
-        { id: "d239", price: 239, badge: "HOT", hero: "5600 💎", bonus: "+560 Bonus", title: "5600 Diamonds (+560 Bonus)", desc: "Super Vault Diamond Pack + Bonus।" },
-        { id: "d_weekly_40", price: 40, badge: "WEEKLY", hero: "WEEKLY 💎", bonus: "7 Days Membership", title: "Weekly Membership (₹40)", desc: "Free Fire Weekly Membership Top-Up पैक।" },
+        { id: "d100_39", price: 39, badge: "HOT", hero: "100 💎", bonus: "100 Diamonds Pack", title: "100 Diamonds (₹39)", desc: "Instant Free Fire UID Top-Up पैक।" },
+        { id: "d350_60", price: 60, badge: "POPULAR", hero: "350 💎", bonus: "350 Diamonds Pack", title: "350 Diamonds (₹60)", desc: "Pro Free Fire UID Top-Up पैक।" },
+        { id: "d_weekly_40", price: 40, badge: "WEEKLY", hero: "WEEKLY 💎", bonus: "7 Days Membership", title: "Weekly Membership (₹40)", desc: "Free Fire Weekly Membership पैक।" },
         {
           id: "d_monthly_499",
           isMonthlyDiscountable: true,
@@ -557,913 +624,6 @@
           hero: "MONTHLY 💎",
           bonus: "30 Days Membership",
           title: `Monthly Membership (₹${monthlyPrice})`,
-          desc: "Free Fire Monthly Membership Top-Up पैक।"
-        }
-      ];
-    }
-
-    const RESELLER_PLANS = [
-      { id: "r50", price: 50, badge: "STARTER RESELLER", title: "₹50 — Starter Reseller Upgrade", desc: "बेसिक रिसेलर एक्सेस, प्रो Sensi पैक्स और डायरेक्ट सपोर्ट।", bonus: "Starter Reseller Access + Sensi Packs" },
-      { id: "r75", price: 75, badge: "PRO RESELLER", title: "₹75 — Pro Reseller Upgrade", desc: "अधिक मार्जिन, VIP पैक्स, पैनल गाइड और प्रायोरिटी सपोर्ट।", bonus: "Pro Reseller Margin + VIP Bundle" },
-      { id: "r100", price: 100, badge: "MASTER RESELLER", title: "₹100 — Master Reseller Upgrade", desc: "फुल रिसेलर एक्सेस, सभी पैनल व पैक अपडेट्स और डायरेक्ट संपर्क।", bonus: "Master Reseller Full Access + All Updates" }
-    ];
-
-    const FREE_SENSI_PRESETS = {
-      "2gb": { label: "2GB RAM", gen: 193, red: 189, x2: 182, x4: 176, snip: 158, free: 184, dpi: "375", fire: "40%" },
-      "3gb": { label: "3GB RAM", gen: 195, red: 191, x2: 184, x4: 179, snip: 162, free: 187, dpi: "398", fire: "42%" },
-      "4gb": { label: "4GB RAM", gen: 197, red: 193, x2: 187, x4: 182, snip: 166, free: 190, dpi: "428", fire: "44%" },
-      "6gb": { label: "6GB RAM", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 193, dpi: "478", fire: "46%" },
-      "8gb": { label: "8GB RAM", gen: 199, red: 197, x2: 193, x4: 188, snip: 176, free: 196, dpi: "538", fire: "48%" },
-      "12gb": { label: "12GB RAM", gen: 200, red: 199, x2: 196, x4: 191, snip: 182, free: 199, dpi: "602", fire: "50%" },
-      "iphone": { label: "iPhone", gen: 198, red: 196, x2: 191, x4: 186, snip: 174, free: 195, dpi: "Default (No DPI)", fire: "46%" }
-    };
-
-    const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की One-Tap Sensi मिलेगी।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpi: "440 / Default", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
-      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की Pro Drag & Gloo Sensi मिलेगी।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpi: "485 / Default", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
-      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की VIP Pro Sensi मिलेगी।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpi: "538 / Default", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
-      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की Ultra Sensi मिलेगी।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpi: "575 / Default", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
-      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की Supreme Sensi मिलेगी।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpi: "595 / Default", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
-      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की Emperor Sensi मिलेगी।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpi: "615 / Default", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
-      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट और UTR + Key वेरिफ़िकेशन के बाद इस प्लान की Immortal Legend Sensi मिलेगी।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpi: "640 / Default", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
-    ];
-
-    function driveFile(id, title, kind, note) {
-      return {
-        id,
-        title,
-        kind,
-        note,
-        viewUrl: `https://drive.google.com/file/d/${id}/view?usp=drivesdk`,
-        thumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`,
-        previewUrl: `https://drive.google.com/file/d/${id}/preview`
-      };
-    }
-
-    const SECRET_PREMIUM_650 = {
-      id: "p650",
-      price: 650,
-      isCustomMediaVault: true,
-      badge: "👑 ULTIMATE SECRET VAULT • ₹650",
-      title: "₹650 — Grand Imperial All-in-One Secret Pack (43 VIP Files)",
-      desc: "प्रो प्लेयर्स का सबसे पावरफुल सीक्रेट बंडल! इसमें 2GB से 16GB RAM और iPhone 12/13 तक की अलग-अलग सेंसिटिविटी फ़ोटो, सभी ड्रैग तकनीक (Rotation, Straight, Down Touch, Left Drag, Head-to-Head), फायर बटन साइज़ व पोज़िशन, ग्राफ़िक्स सेटिंग, 3 VIP वीडियो और 4 मास्टर PDF गाइड्स शामिल हैं।",
-      highlights: [
-        "🔥 हर डिवाइस के लिए अलग-अलग Pro Sensi (2GB, 3GB, 4GB, 6GB, 8GB, 12GB, 16GB व iPhone 12/13)",
-        "🎯 वन-टैप ड्रैग मास्टरी (Straight Drag, Rotation Drag, Down Touch, White Left Drag, Head-to-Head)",
-        "🎬 3 एक्सक्लूसिव VIP सेटअप वीडियो (Android Internal Setting, Vorzilo Sensi Pack & Aimbot Guide)",
-        "⚙️ परफ़ेक्ट Fire Button Size & Placement + 3-Finger HUD + Smooth High-FPS Graphics सेटिंग",
-        "📘 4 मास्टर PDF फ़ाइलें और Step-by-Step हिंदी गाइड—ताकि हर गोली सीधे हेड पर लगे!"
-      ],
-      sections: [
-        {
-          step: "STEP 1",
-          heading: "🎬 VIP Internal & Headshot Setup Videos (पहले ये 3 वीडियो देखें)",
-          guide: "सबसे पहले अपने फ़ोन की टच रिस्पॉन्स और इन-गेम सेटिंग को परफ़ेक्ट करने के लिए नीचे दिए गए तीनों वीडियो ध्यान से देखें।",
-          items: [
-            driveFile("1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv", "Android Internal Setting Video", "video", "फ़ोन की हिडन टच और पॉइंटर सेटिंग वीडियो।"),
-            driveFile("18sefkl8vVvY3TYC2goZVxHl0QYvg472C", "Vorzilo Sensi Pack Full Video", "video", "कम्प्लीट Vorzilo VIP पैक वीडियो गाइड।"),
-            driveFile("1Gl3gGf__bfNI2mx1w8nIgmNr9IYCi56L", "Aimbot & Headshot Lock Video", "video", "एक्यूरेट हेडशॉट और ड्रैग स्पीड वीडियो।")
-          ]
+          desc: "Free Fire Monthly Membership पैक।"
         },
-        {
-          step: "STEP 2",
-          heading: "📱 Device-Wise Sensitivity (2GB से 16GB RAM & iPhone 12/13)",
-          guide: "अपने फ़ोन की RAM या iPhone मॉडल के अनुसार सही सेंसिटिविटी फ़ोटो और PDF चुनकर गेम में लगाएँ।",
-          items: [
-            driveFile("1NOznWKeAUM3l1LcHpOhz1hzWF4o7nRLQ", "2GB RAM Pro Sensitivity", "photo", "2GB RAM डिवाइस के लिए हाई-रेस्पॉन्स सेटिंग।"),
-            driveFile("1XmwOSKSiZBdUyaBHgm2IhBVQtve4nq6X", "2GB RAM Alternative Sensi", "photo", "2GB RAM के लिए दूसरी स्मूथ सेटिंग।"),
-            driveFile("1pRUk4c2BLRxN-2ZpSTBmG-vtQfAet864", "2 & 3 GB RAM Phone Sensi (DPI 400)", "photo", "2GB और 3GB RAM फ़ोन के लिए खास सेटिंग।"),
-            driveFile("1-muExzqs9A9fGkDwqBnuI1EED1zRkUb6", "3GB RAM Pro Sensitivity", "photo", "3GB RAM फ़ोन के लिए संतुलित वन-टैप सेटिंग।"),
-            driveFile("1XiWo00Rrd4xrnpx36J1NrDtKJ0mWjV3m", "3GB / 4GB RAM Combo Sensi", "photo", "3GB और 4GB RAM दोनों के लिए कॉम्बो सेटिंग।"),
-            driveFile("1CRym3nrqEubgXZ4OYsLSxXcHkP4mEMmg", "Vorzilo 2GB–4GB RAM Pro Sensi", "photo", "Vorzilo स्पेशल 2GB–4GB RAM कॉन्फ़िग।"),
-            driveFile("1fgJ-SQlI__Uw0cjyn0fbzHu9kBgD1hYP", "4GB RAM Phone VIP Sensi", "photo", "4GB RAM फ़ोन के लिए बेस्ट हेडशॉट सेटिंग।"),
-            driveFile("19KRiQHUXqHyA09rc5TuqSGvojpOWy7GE", "4GB RAM High Sensitivity", "photo", "4GB RAM में तेज़ मूवमेंट के लिए सेटिंग।"),
-            driveFile("1Na9zW6pdrXwK7-zDUCtxNawenQJieYWp", "4GB RAM Balanced Sensi", "photo", "4GB RAM में स्थिर एम के लिए सेटिंग।"),
-            driveFile("1ZyielUmqjcb98u8m8eRW1Y6ZMWjhZSb9", "4GB RAM Average Processor (PDF)", "pdf", "सामान्य प्रोसेसर वाले 4GB फ़ोन की DPI व Sensi PDF।"),
-            driveFile("1BS2SazRvGgIwkB-XQGT51uYEuL7-7XcE", "6GB RAM Phone VIP Sensi", "photo", "6GB RAM फ़ोन के लिए प्रो सेंसिटिविटी।"),
-            driveFile("1XeBEMcZi769QqHpT-Oemp-mlFSHsmS3u", "6GB RAM Pro Config", "photo", "6GB RAM के लिए अपग्रेडेड सेटिंग।"),
-            driveFile("1NhxJZ2VNC-REnxpA4Hv_LXscFkyzXMG4", "6GB RAM Ultra Drag Sensi", "photo", "6GB RAM में वन-टैप ड्रैग सेटिंग।"),
-            driveFile("130_XjY9wY-J_svi1TWNP0C3sTlze8cYH", "6GB RAM RedSpicy Preset", "photo", "6GB RAM के लिए खास क्लोज़-रेंज सेटिंग।"),
-            driveFile("1feXKD63sbZNQWbOmcbOtEJ6ZgatL4h51", "Vorzilo 6GB–8GB RAM Sensi", "photo", "Vorzilo 6GB और 8GB RAM प्रो सेटिंग।"),
-            driveFile("1_0xgoKCIcJ25ZnaOktKmmGuq54lhT6Cv", "6GB & 8GB RAM DPI 450 Guide (PDF)", "pdf", "6GB/8GB RAM के लिए DPI 450 और बटन साइज़ PDF।"),
-            driveFile("1XfoslpdciE5djcWUhVKoj0TCXLGC0bO1", "8GB RAM Pro Sensitivity", "photo", "8GB RAM डिवाइस के लिए स्मूथ सेटिंग।"),
-            driveFile("130oNNkZxeOLwhwey22lAg8ljIurNW6D0", "8GB RAM Headshot Preset", "photo", "8GB RAM के लिए हाई-एक्यूरेसी सेटिंग।"),
-            driveFile("1my7h8hBU4NmPjBXAxhKySd2JpsSnF-4F", "8 & 12 GB RAM Phone VIP Sensi", "photo", "8GB और 12GB RAM फ़ोन की खास सेंसिटिविटी।"),
-            driveFile("1XZtHn_NjR1aXKeyHUvdCi5J5TCeJ89OZ", "12GB RAM Pro Sensitivity", "photo", "12GB RAM फ़्लैगशिप डिवाइस सेटिंग।"),
-            driveFile("1iYdZhF7nBGkhxWdMfWgSpZYIglyxy2BX", "Vorzilo 12GB–16GB RAM Sensi", "photo", "12GB से 16GB RAM के लिए प्रो सेटिंग।"),
-            driveFile("1139UpcVps0-ZYTSmEdWmt4QDBulvyQeR", "iPhone 12 VIP Sensitivity", "photo", "iPhone 12 के लिए परफ़ेक्ट हेडशॉट सेटिंग।"),
-            driveFile("11LOFhRt2gLJO0S9kGVM7KTvO-0G-zCiB", "iPhone 13 VIP Sensitivity", "photo", "iPhone 13 के लिए प्रो सेंसिटिविटी सेटिंग।")
-          ]
-        },
-        {
-          step: "STEP 3",
-          heading: "🎯 Fire Button Size, Placement & Custom HUD Setup",
-          guide: "सही फायर बटन साइज़ और HUD पोज़िशन सेट करें ताकि ड्रैग करते समय अँगूठा फ़िसले नहीं।",
-          items: [
-            driveFile("1X67RnDHgAhdGg5UV6Bejs0-2Y6jbJkiV", "Fire Button Placement Guide", "photo", "फायर बटन को स्क्रीन पर कहाँ रखना है, इसका सही स्थान।"),
-            driveFile("1XEzB5E8Nn5NtH0UD-nFjcd6sJ9aXX7w3", "Perfect Fire Button Size (48%)", "photo", "वन-टैप के लिए सही फायर बटन साइज़।"),
-            driveFile("1dsjM7tTldxlHBIF4X67QxZBoLpo5ut9U", "Fire Button & HUD (2GB–4GB RAM)", "photo", "2GB–4GB RAM के लिए 45% फायर बटन HUD।"),
-            driveFile("1tz66d7pjkT7RIKYYJIq92cQMgzc1jOxp", "Fire Button & HUD (8GB–12GB RAM)", "photo", "8GB–12GB RAM के लिए 45% फायर बटन HUD।"),
-            driveFile("11n0TIqAvUAWDp1cptKlxqHbaW8RlE3vp", "4-Flag Gamer Pro Custom HUD", "photo", "तेज़ मूवमेंट और ग्लू वॉल के लिए प्रो HUD।"),
-            driveFile("1-VH3Xcy624VCOinFJX8-uB4jE0lOYCSN", "In-Match Display & Special Settings", "photo", "Smooth + High FPS + Notch Display सेटिंग।")
-          ]
-        },
-        {
-          step: "STEP 4",
-          heading: "🔥 One-Tap Drag Techniques (हर रेंज में हेडशॉट मारने का तरीका)",
-          guide: "दुश्मन की दूरी के हिसाब से Straight Drag, Rotation Drag या Down Touch का इस्तेमाल करें।",
-          items: [
-            driveFile("1X4fBX6qmoqsgPHkY88QVUXnzsKBgUZd8", "Straight Drag Technique", "photo", "सीधे ऊपर की तरफ़ तेज़ ड्रैग करने का सही तरीका।"),
-            driveFile("1X4BWeE4cFI8CJR3hunhI9_o3SH5Vm5MW", "Rotation Drag Technique", "photo", "क्लोज़ रेंज में रोटेशन ड्रैग से वन-टैप मारने का तरीका।"),
-            driveFile("1WzJXar863KPulAHCEEmO6awSPXyIJUBo", "Down Touch Drag Method", "photo", "नीचे से ऊपर खींचकर एम लॉक करने की तकनीक।"),
-            driveFile("1Wp7KE3osocnJJIW-c--PJhuPep5RFS-P", "White Left Drag Technique", "photo", "लेफ़्ट साइड ड्रैग से एक्यूरेट हेडशॉट।"),
-            driveFile("1Wm0V3INILAdO0MkJeeT6PYA2Le2JY6EQ", "Head-to-Head Aim Placement", "photo", "क्रॉसहेयर को दुश्मन के सिर की सीध में रखने का तरीका।"),
-            driveFile("1Z9lx-HHT7Qz1_k5uOCKzqPwvriyhfqpd", "Rotation Drag Master Guide (PDF)", "pdf", "रोटेशन ड्रैग की पूरी जानकारी वाली PDF।")
-          ]
-        },
-        {
-          step: "STEP 5",
-          heading: "⚡ Device Graphics Optimization (No-Lag Smooth Gameplay)",
-          guide: "गेम लैग न हो और FPS स्थिर रहे, इसके लिए अपनी RAM के अनुसार ग्राफ़िक्स सेटिंग लगाएँ।",
-          items: [
-            driveFile("1zswcMTU9DS3GcV55yaLyjuI01vEmpw3z", "Vorzilo Graphics (2GB–4GB RAM)", "photo", "Smooth + High FPS ग्राफ़िक्स सेटिंग।"),
-            driveFile("10YCSON41x4tkmySXQKhfObbBhfTWokgF", "Vorzilo Graphics (6GB–8GB RAM)", "photo", "6GB–8GB RAM के लिए नो-लैग डिस्प्ले सेटिंग।"),
-            driveFile("1GVfAiauLxvEVV4o2zZZ6CPuDVndVnaZj", "Vorzilo Graphics (12GB–16GB RAM)", "photo", "12GB–16GB RAM के लिए हाई-परफ़ॉर्मेंस सेटिंग।")
-          ]
-        },
-        {
-          step: "STEP 6",
-          heading: "📘 Master Sensi PDF & Pro Rules (अंतिम ज़रूरी नियम)",
-          guide: "सभी सेटिंग्स लगाने के बाद इन नियमों को फ़ॉलो करें और ट्रेनिंग ग्राउंड में प्रैक्टिस करें।",
-          items: [
-            driveFile("1qKOFW-W06Z0szbQcKspqrL-UBajkK9dT", "Complete All-RAM Sensi & HUD (PDF)", "pdf", "2GB से 12GB RAM, 3-Finger HUD कोड और ऐप्स की मास्टर PDF।"),
-            driveFile("1m_Qd71TKFGFp4l49AsFJGdXHv0LgoBLK", "Important Pro Rules & Instructions", "photo", "स्टोरेज, स्क्रीन रोटेशन और प्रैक्टिस के 7 ज़रूरी नियम।")
-          ]
-        }
-      ]
-    };
-
-    function getAllPlans() {
-      return [...getDiamondPlans(), ...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
-    }
-
-    const MEMBER_KEY = "guest_imperial";
-    let selectedPlan = PAID_PLANS[0];
-
-    const userRankBadge = document.getElementById("userRankBadge");
-    const userFreqBadge = document.getElementById("userFreqBadge");
-    const viewContainer = document.getElementById("viewContainer");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2400);
-    }
-
-    function copyText(txt) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast("कॉपी हो गया: " + txt)).catch(() => showToast(txt));
-      } else {
-        showToast(txt);
-      }
-    }
-
-    function getVerifiedCapCutSession() {
-      try {
-        const raw = sessionStorage.getItem(CAPCUT_VERIFIED_SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.utr && parsed.keyMatched) return parsed;
-      } catch (e) {}
-      return null;
-    }
-
-    function saveVerifiedCapCutSession(utr) {
-      try {
-        sessionStorage.setItem(
-          CAPCUT_VERIFIED_SESSION_KEY,
-          JSON.stringify({ utr, keyMatched: true, at: Date.now() })
-        );
-      } catch (e) {}
-    }
-
-    function getPaidRecords() {
-      try { return JSON.parse(localStorage.getItem(PAID_SENSI_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
-    }
-
-    function savePaidRecord(plan, utr, ffUid = "") {
-      const recs = getPaidRecords();
-      recs[MEMBER_KEY] = {
-        planId: plan.id,
-        title: plan.title,
-        price: plan.price,
-        utr: utr,
-        ffUid: ffUid,
-        unlockedAt: new Date().toISOString()
-      };
-      try { localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(recs)); } catch (e) {}
-      updateHeaderBadges();
-    }
-
-    function getFrequency() {
-      try { return localStorage.getItem(FREQ_STORAGE_KEY) || "120Hz"; } catch (e) { return "120Hz"; }
-    }
-
-    function setFrequency(val) {
-      const clean = (val || "120Hz").trim();
-      try { localStorage.setItem(FREQ_STORAGE_KEY, clean); } catch (e) {}
-      updateHeaderBadges();
-    }
-
-    function getFreqNote(freq) {
-      const num = parseInt(freq, 10) || 120;
-      if (num <= 60) return "60Hz Standard: हल्का और स्थिर upward drag रखें।";
-      if (num <= 90) return "90Hz Smooth: medium-fast drag और quick gloo wall timing रखें।";
-      if (num <= 120) return "120Hz High: तेज़ one-tap flick और instant gloo wall cancel रखें।";
-      return `${num}Hz Ultra: ultra-fast touch response—over-drag से बचें।`;
-    }
-
-    function validateStrictUrl(rawUrl, allowedHosts) {
-      if (!rawUrl || typeof rawUrl !== "string") return { ok: false, reason: "URL खाली है।" };
-      const trimmed = rawUrl.trim();
-      if (!trimmed || /\s/.test(trimmed)) return { ok: false, reason: "URL में खाली जगह या अमान्य अक्षर हैं।" };
-      try {
-        const parsed = new URL(trimmed);
-        if (parsed.protocol !== "https:") {
-          return { ok: false, reason: "सिर्फ़ https:// वाला सुरक्षित URL ही मान्य है।" };
-        }
-        const host = parsed.hostname.toLowerCase();
-        if (Array.isArray(allowedHosts) && allowedHosts.length > 0) {
-          const matched = allowedHosts.some(h => host === h.toLowerCase());
-          if (!matched) {
-            return { ok: false, reason: `यह URL मान्य डोमेन (${allowedHosts.join(", ")}) का नहीं है।` };
-          }
-        }
-        return { ok: true, href: parsed.toString() };
-      } catch (e) {
-        return { ok: false, reason: "URL का फ़ॉर्मेट ग़लत है।" };
-      }
-    }
-
-    function openVerifiedLink(key) {
-      if (key === "capcut" && !getVerifiedCapCutSession()) {
-        showToast("🔒 पहले वैध UTR और Unlock Key डालें!");
-        openCapCutQrGate();
-        return;
-      }
-      const rule = LINK_RULES[key];
-      if (!rule) {
-        showToast("⚠️ लिंक कॉन्फ़िगर नहीं है।");
-        return;
-      }
-      const check = validateStrictUrl(rule.url, rule.hosts);
-      if (!check.ok) {
-        showToast("⛔ ब्लॉक: " + check.reason);
-        return;
-      }
-      window.open(check.href, "_blank", "noopener,noreferrer");
-    }
-
-    function openDriveSafeUrl(rawUrl) {
-      const check = validateStrictUrl(rawUrl, ["drive.google.com", "docs.google.com"]);
-      if (!check.ok) {
-        showToast("⛔ ब्लॉक: " + check.reason);
-        return;
-      }
-      window.open(check.href, "_blank", "noopener,noreferrer");
-    }
-
-    function getWhatsAppContactUrl(plan, ffUid = "") {
-      const uidPart = ffUid ? ` (FF UID: ${ffUid})` : "";
-      const msg = encodeURIComponent(`नमस्ते भाई, मैंने ${plan.title}${uidPart} (₹${plan.price}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है। कृपया Unlock Key दें।`);
-      return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`;
-    }
-
-    function notifyAdmin(subject, details) {
-      if (!NOTIFY_WEBHOOK_URL) return;
-      try {
-        fetch(NOTIFY_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: subject,
-            admin_email: ADMIN_ALERT_EMAIL,
-            user_email: MEMBER_KEY,
-            details: details,
-            time: new Date().toISOString()
-          })
-        }).catch(() => {});
-      } catch (e) {}
-    }
-
-    function updateHeaderBadges() {
-      const recs = getPaidRecords();
-      const userRec = recs[MEMBER_KEY];
-      userRankBadge.textContent = userRec ? `VIP UNLOCKED (₹${userRec.price})` : "IMPERIAL VIP";
-      userFreqBadge.textContent = getFrequency();
-    }
-
-    function formatPaidSensi(plan) {
-      const freq = getFrequency();
-      return (
-        `👑 ${plan.title} (${freq})\n` +
-        `━━━━━━━━━━━━━━━━━━━━━━\n` +
-        `Plan Amount : ₹${plan.price}\n` +
-        `General     : ${plan.gen}\n` +
-        `Red Dot     : ${plan.red}\n` +
-        `2X Scope    : ${plan.x2}\n` +
-        `4X Scope    : ${plan.x4}\n` +
-        `Sniper Scope: ${plan.snip}\n` +
-        `Free Look   : ${plan.free}\n` +
-        `DPI         : ${plan.dpi}\n` +
-        `Fire Button : ${plan.fire}\n` +
-        `Bonus       : ${plan.bonus}\n` +
-        `Tip         : ${getFreqNote(freq)}`
-      );
-    }
-
-    function renderHome() {
-      stopPaymentTimer();
-      const recs = getPaidRecords();
-      const unlocked = recs[MEMBER_KEY];
-      const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
-      viewContainer.innerHTML = `
-        <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds & Memberships, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
-        <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds & Memberships (Weekly ₹40 / ${monthlyLabel})</button>
-          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • QR + UTR + Key)</button>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
-          <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
-          ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
-          <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
-          <button type="button" class="hbtn hbtn-success" onclick="openCapCutQrGate()">🎬 CapCut VIP (₹40 QR + UTR + Key)</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
-          <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
-        </div>
-      `;
-    }
-
-    function applyMonthlyDiscount() {
-      monthlyDiscountApplied = true;
-      showToast("🎉 डिस्काउंट लागू! Monthly Membership अब ₹399 की हो गई।");
-      renderDiamondTopUp();
-    }
-
-    function renderDiamondTopUp() {
-      stopPaymentTimer();
-      const plans = getDiamondPlans();
-      const cardsHtml = plans.map(d => {
-        const priceHtml = d.isMonthlyDiscountable && monthlyDiscountApplied
-          ? `<span class="plan-price">₹${d.price}</span><span class="strike-price">₹${d.originalPrice}</span>`
-          : `<span class="plan-price">₹${d.price}</span>`;
-
-        const discountBtnHtml = d.isMonthlyDiscountable
-          ? (monthlyDiscountApplied
-              ? `<button type="button" class="hbtn hbtn-discount hbtn-sm" disabled>✅ ₹100 Discount Applied (₹399)</button>`
-              : `<button type="button" class="hbtn hbtn-discount hbtn-sm" onclick="applyMonthlyDiscount()">🔥 Apply Discount → ₹399</button>`)
-          : "";
-
-        return `
-          <div class="plan-card diamond-card">
-            <div>
-              <div class="plan-top">
-                <div>${priceHtml}</div>
-                <span class="plan-tag">${d.badge}</span>
-              </div>
-              <div class="diamond-hero">${d.hero}</div>
-              <div class="diamond-bonus">${d.bonus}</div>
-              <div class="plan-desc">${d.desc}</div>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="hbtn hbtn-diamond" onclick="openQrPayment('${d.id}')">💎 Buy ₹${d.price} →</button>
-              ${discountBtnHtml}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">💎 FREE FIRE DIAMONDS & MEMBERSHIPS</div>
-        <div class="panel-sub">अपना पैक चुनें—<b>₹29 में 100 Diamonds (+29 Bonus)</b>, <b>Weekly Membership ₹40</b> और <b>Monthly Membership ₹499</b> (नीचे डिस्काउंट क्लिक करने पर <b>₹399</b>) उपलब्ध हैं।</div>
-        <div class="plan-grid">${cardsHtml}</div>
-        <div style="margin-top:14px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-    }
-
-    function openCapCutQrGate() {
-      const session = getVerifiedCapCutSession();
-      const qrSrc = buildDynamicQrUrl(CAPCUT_PRICE);
-      const upiIntent = buildUpiIntentUrl(CAPCUT_PRICE);
-      const waMsg = encodeURIComponent(`नमस्ते भाई, मैंने CapCut VIP (₹${CAPCUT_PRICE}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है। कृपया Unlock Key दें।`);
-      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${waMsg}`;
-
-      notifyAdmin("CapCut ₹40 QR Opened", `CapCut VIP ₹${CAPCUT_PRICE} QR & 4-min timer opened.`);
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">🎬 CAPCUT VIP — ₹${CAPCUT_PRICE} QR PAYMENT</div>
-        <div class="qr-wrap">
-          <div class="price-badge">CapCut VIP Link — ₹${CAPCUT_PRICE}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले <b>₹${CAPCUT_PRICE}</b> का QR स्कैन करें या UPI ID <b>${PREMIUM_UPI_ID}</b> से पेमेंट करें। बिना वैध UTR और Admin Unlock Key के लिंक नहीं खुलेगा।</div>
-
-          <div class="qr-frame">
-            <img src="${qrSrc}" alt="CapCut ₹40 UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('capcutQrErr').classList.remove('hidden');" />
-          </div>
-
-          <div class="premium-timer-box">
-            <div class="premium-timer-label">⏳ Premium Payment Timer</div>
-            <div id="capcutTimerClock" class="premium-timer-clock">${formatClock(paymentRemainingSeconds)}</div>
-          </div>
-
-          <div id="capcutQrErr" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${CAPCUT_PRICE}</b> पेमेंट करें।</div>
-
-          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
-            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
-            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${CAPCUT_PRICE}</span></div>
-            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
-            <div class="grid-2" style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy UPI (${PREMIUM_UPI_ID})</button>
-              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Pay ₹${CAPCUT_PRICE} in UPI App</a>
-            </div>
-            <div class="grid-2" style="margin-top:8px;">
-              <a class="hbtn hbtn-ghost" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
-              <a class="hbtn hbtn-ghost" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
-            </div>
-          </div>
-
-          <div class="card-box" style="text-align:left;margin-top:12px;">
-            <label for="capcutUtrInput" style="font-weight:800;color:var(--gold);font-size:12.5px;">🔐 पेमेंट का असली 12-अंकों का UTR / UPI Ref नंबर:</label>
-            <input
-              id="capcutUtrInput"
-              type="text"
-              inputmode="numeric"
-              maxlength="12"
-              placeholder="12-अंकों का UTR नंबर (नकली नंबर न डालें)"
-              class="utr-input"
-              value="${session ? session.utr : ""}"
-            />
-
-            <label for="capcutUnlockKeyInput" style="display:block;margin-top:10px;font-weight:800;color:var(--cyan);font-size:12.5px;">🔑 Admin Unlock Key (पेमेंट के बाद WhatsApp से लें):</label>
-            <input
-              id="capcutUnlockKeyInput"
-              type="text"
-              placeholder="Unlock Key डालें"
-              class="utr-input"
-              value="${session ? CAPCUT_UNLOCK_KEY : ""}"
-            />
-
-            <div id="capcutUtrStatus" class="auth-msg ${session ? "ok" : ""}">${session ? `✅ Verified UTR: ${session.utr} • Link Unlocked` : ""}</div>
-            <div style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-success" onclick="verifyCapCutUtrAndOpen()">🔓 Verify UTR & Key → CapCut Link खोलें</button>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-
-      startPaymentTimer("capcutTimerClock");
-    }
-
-    function verifyCapCutUtrAndOpen() {
-      const utrEl = document.getElementById("capcutUtrInput");
-      const keyEl = document.getElementById("capcutUnlockKeyInput");
-      const statusEl = document.getElementById("capcutUtrStatus");
-      const utrVal = utrEl ? utrEl.value.trim() : "";
-      const keyVal = keyEl ? keyEl.value.trim() : "";
-
-      if (isFakeOrPatternUtr(utrVal)) {
-        if (statusEl) {
-          statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ यह UTR नंबर अमान्य या नकली पैटर्न (जैसे 123456... या दोहराए गए अंक) में है। असली 12-अंकों का UTR डालें।";
-        }
-        showToast("⛔ नकली/अमान्य UTR स्वीकार नहीं होगा!");
-        return;
-      }
-
-      if (keyVal !== CAPCUT_UNLOCK_KEY) {
-        if (statusEl) {
-          statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ गलत Unlock Key! पहले ₹40 पेमेंट करें और WhatsApp (" + ADMIN_PHONE_NUMBER + ") से सही Unlock Key लें।";
-        }
-        showToast("⛔ सही Unlock Key डालें!");
-        return;
-      }
-
-      saveVerifiedCapCutSession(utrVal);
-      if (statusEl) {
-        statusEl.className = "auth-msg ok";
-        statusEl.textContent = `✅ UTR (${utrVal}) और Unlock Key मान्य! CapCut लिंक खुल रहा है...`;
-      }
-      notifyAdmin("CapCut ₹40 UTR + Key Verified", `UTR: ${utrVal} for CapCut VIP ₹${CAPCUT_PRICE}`);
-      showToast("✅ Verified! CapCut लिंक खुल रहा है...");
-      openVerifiedLink("capcut");
-    }
-
-    function renderResellerUpgrade() {
-      stopPaymentTimer();
-      const cardsHtml = RESELLER_PLANS.map(r => `
-        <div class="plan-card">
-          <div>
-            <div class="plan-top">
-              <span class="plan-price">₹${r.price}</span>
-              <span class="plan-tag">${r.badge}</span>
-            </div>
-            <div class="plan-name">${r.title}</div>
-            <div class="plan-desc">${r.desc}</div>
-          </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${r.id}')">🚀 ₹${r.price} Reseller QR & UPI</button>
-        </div>
-      `).join("");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">🚀 RESELLER UPGRADE</div>
-        <div class="panel-sub">अपना Reseller लेवल चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR, 4 मिनट का टाइमर और UTR + Key वेरिफ़िकेशन उपलब्ध है। संपर्क नंबर: <b>${ADMIN_PHONE_NUMBER}</b>।</div>
-        <div class="plan-grid">${cardsHtml}</div>
-        <div style="margin-top:14px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-    }
-
-    function renderPaidPlans() {
-      stopPaymentTimer();
-      const cardsHtml = PAID_PLANS.map(p => `
-        <div class="plan-card">
-          <div>
-            <div class="plan-top">
-              <span class="plan-price">₹${p.price}</span>
-              <span class="plan-tag">${p.badge}</span>
-            </div>
-            <div class="plan-name">${p.title}</div>
-            <div class="plan-desc">${p.desc}</div>
-          </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} QR & UPI Pay</button>
-        </div>
-      `).join("");
-
-      const highlightsHtml = SECRET_PREMIUM_650.highlights.map(h => `<li>${h}</li>`).join("");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">प्लान चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR, 4 मिनट का टाइमर और वैध UTR + Key वेरिफ़िकेशन के बाद कंटेंट अनलॉक होगा।</div>
-        <div class="plan-grid">${cardsHtml}</div>
-
-        <div class="secret-vault-box">
-          <div class="secret-pill">🔒 MOST DEMANDED • ALL-IN-ONE PRO BUNDLE</div>
-          <div class="plan-top">
-            <span class="plan-price" style="font-size:24px;">₹${SECRET_PREMIUM_650.price}</span>
-            <span class="plan-tag" style="background:rgba(255,213,79,0.2);color:var(--gold);border-color:rgba(255,213,79,0.55);">43 VIP FILES INCLUDED</span>
-          </div>
-          <div class="plan-name" style="font-size:17px;margin-top:8px;color:var(--gold);">${SECRET_PREMIUM_650.title}</div>
-          <div class="plan-desc" style="margin-top:6px;color:#dbe4f5;">${SECRET_PREMIUM_650.desc}</div>
-          <ul class="feature-list">${highlightsHtml}</ul>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('p650')">👑 ₹650 Secret Mega Vault का QR & UPI खोलें</button>
-        </div>
-
-        <div style="margin-top:14px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-    }
-
-    function openQrPayment(planId) {
-      selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
-      const isSecret = selectedPlan.id === "p650";
-      const isDiamond = Boolean(selectedPlan.hero);
-      const existingRec = getPaidRecords()[MEMBER_KEY];
-      const alreadyUnlockedThis = existingRec && existingRec.planId === selectedPlan.id;
-
-      try {
-        const cnt = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
-        localStorage.setItem(PAID_CLICK_COUNT_KEY, String(cnt));
-      } catch (e) {}
-      notifyAdmin("Plan Selected", `Plan: ${selectedPlan.title} (₹${selectedPlan.price})`);
-
-      const upiIntent = buildUpiIntentUrl(selectedPlan.price);
-      const qrSrc = buildDynamicQrUrl(selectedPlan.price);
-      const waUrl = getWhatsAppContactUrl(selectedPlan, alreadyUnlockedThis ? existingRec.ffUid : "");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">${isDiamond ? "💎 FREE FIRE DIAMOND & MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
-        <div class="qr-wrap">
-          <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
-
-          <div class="qr-frame">
-            <img src="${qrSrc}" alt="Auto Generated UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
-          </div>
-
-          <div class="premium-timer-box">
-            <div class="premium-timer-label">⏳ Premium Payment Timer</div>
-            <div id="planTimerClock" class="premium-timer-clock">${formatClock(paymentRemainingSeconds)}</div>
-          </div>
-
-          <div id="qrErrBox" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> कॉपी करके सीधे अपने UPI ऐप से <b>₹${selectedPlan.price}</b> पेमेंट करें।</div>
-
-          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
-            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
-            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
-            ${selectedPlan.bonus ? `<div><b>Pack Bonus:</b> <span style="color:var(--green);font-weight:900;">${selectedPlan.bonus}</span></div>` : ""}
-            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
-            <div class="panel-sub" style="margin:6px 0 8px;color:#dbe4f5;font-size:12px;">पहले <b>₹${selectedPlan.price}</b> पेमेंट पूरा करें और <b>${ADMIN_PHONE_NUMBER}</b> (WhatsApp) पर UTR भेजकर Unlock Key लें।</div>
-            <div class="grid-2" style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy Premium UPI</button>
-              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Open Premium UPI App</a>
-            </div>
-            <div class="grid-2" style="margin-top:8px;">
-              <a class="hbtn hbtn-success" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
-              <a class="hbtn hbtn-primary" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
-            </div>
-          </div>
-
-          <div class="card-box" style="text-align:left;margin-top:12px;">
-            ${isDiamond ? `
-              <label for="ffUidInput" style="display:block;font-weight:800;color:var(--cyan);font-size:12.5px;">🎮 Free Fire Player UID (6 से 14 अंक):</label>
-              <input
-                id="ffUidInput"
-                type="text"
-                inputmode="numeric"
-                maxlength="14"
-                placeholder="अपनी Free Fire UID डालें (उदा. 1234567890)"
-                class="utr-input"
-                value="${alreadyUnlockedThis && existingRec.ffUid ? existingRec.ffUid : ""}"
-              />
-            ` : ""}
-
-            <label for="planUtrInput" style="display:block;${isDiamond ? "margin-top:10px;" : ""}font-weight:800;color:var(--gold);font-size:12.5px;">🔐 पेमेंट का असली 12-अंकों का UTR / UPI Ref नंबर:</label>
-            <input
-              id="planUtrInput"
-              type="text"
-              inputmode="numeric"
-              maxlength="12"
-              placeholder="12-अंकों का UTR नंबर (नकली नंबर न डालें)"
-              class="utr-input"
-              value="${alreadyUnlockedThis ? existingRec.utr : ""}"
-            />
-
-            <label for="planUnlockKeyInput" style="display:block;margin-top:10px;font-weight:800;color:var(--cyan);font-size:12.5px;">🔑 Admin Unlock Key (पेमेंट के बाद WhatsApp से लें):</label>
-            <input
-              id="planUnlockKeyInput"
-              type="text"
-              placeholder="Unlock Key डालें"
-              class="utr-input"
-              value="${alreadyUnlockedThis ? PLAN_UNLOCK_KEY : ""}"
-            />
-
-            <div id="planUtrStatus" class="auth-msg ${alreadyUnlockedThis ? "ok" : ""}">${alreadyUnlockedThis ? `✅ Verified UTR: ${existingRec.utr} • Unlocked` : ""}</div>
-            <div style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-success" onclick="verifyPlanUtrAndUnlock()">🔓 Verify UTR & Key → अनलॉक करें</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="${isDiamond ? "renderDiamondTopUp()" : "renderPaidPlans()"}">↩️ प्लान बदलें</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
-        </div>
-      `;
-
-      startPaymentTimer("planTimerClock");
-    }
-
-    function verifyPlanUtrAndUnlock() {
-      const uidEl = document.getElementById("ffUidInput");
-      const utrEl = document.getElementById("planUtrInput");
-      const keyEl = document.getElementById("planUnlockKeyInput");
-      const statusEl = document.getElementById("planUtrStatus");
-      const uidVal = uidEl ? uidEl.value.trim() : "";
-      const utrVal = utrEl ? utrEl.value.trim() : "";
-      const keyVal = keyEl ? keyEl.value.trim() : "";
-
-      if (uidEl && !/^\d{6,14}$/.test(uidVal)) {
-        if (statusEl) {
-          statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ कृपया सही Free Fire UID (6 से 14 अंकों की संख्या) डालें।";
-        }
-        showToast("⛔ सही Free Fire UID डालें!");
-        return;
-      }
-
-      if (isFakeOrPatternUtr(utrVal)) {
-        if (statusEl) {
-          statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ यह UTR नंबर अमान्य या नकली पैटर्न (जैसे 123456... या दोहराए गए अंक) में है। असली 12-अंकों का UTR डालें।";
-        }
-        showToast("⛔ नकली/अमान्य UTR स्वीकार नहीं होगा!");
-        return;
-      }
-
-      if (keyVal !== PLAN_UNLOCK_KEY) {
-        if (statusEl) {
-          statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ गलत Unlock Key! पहले ₹" + selectedPlan.price + " पेमेंट करें और WhatsApp (" + ADMIN_PHONE_NUMBER + ") से सही Unlock Key लें।";
-        }
-        showToast("⛔ सही Unlock Key डालें!");
-        return;
-      }
-
-      savePaidRecord(selectedPlan, utrVal, uidVal);
-      if (statusEl) {
-        statusEl.className = "auth-msg ok";
-        statusEl.textContent = `✅ UTR (${utrVal}) और Unlock Key मान्य! खुल रहा है...`;
-      }
-      notifyAdmin("Plan UTR + Key Verified", `Plan: ${selectedPlan.title} (₹${selectedPlan.price}), UID: ${uidVal || "N/A"}, UTR: ${utrVal}`);
-      showToast("✅ Verified! खुल रहा है...");
-      renderUnlockedSensiView();
-    }
-
-    function renderVaultItemCard(item) {
-      if (item.kind === "video") {
-        return `
-          <div class="vault-item-card">
-            <div>
-              <div style="font-weight:900;color:var(--cyan);font-size:13px;">🎬 ${item.title}</div>
-              <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
-              <iframe src="${item.previewUrl}" class="media-iframe" allow="autoplay"></iframe>
-            </div>
-            <button type="button" class="hbtn hbtn-primary" onclick="openDriveSafeUrl('${item.viewUrl}')">🎬 Video Full Screen खोलें</button>
-          </div>
-        `;
-      }
-
-      if (item.kind === "pdf") {
-        return `
-          <div class="vault-item-card">
-            <div>
-              <div style="font-weight:900;color:var(--gold);font-size:13px;">📘 ${item.title}</div>
-              <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
-            </div>
-            <button type="button" class="hbtn hbtn-gold" onclick="openDriveSafeUrl('${item.viewUrl}')">📘 PDF खोलें / डाउनलोड करें</button>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="vault-item-card">
-          <div>
-            <div style="font-weight:900;color:var(--gold);font-size:13px;">🖼️ ${item.title}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
-            <img src="${item.thumbUrl}" alt="${item.title}" class="media-preview-img" loading="lazy" onerror="this.style.display='none';" />
-          </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openDriveSafeUrl('${item.viewUrl}')">🖼️ Full HD Photo खोलें</button>
-        </div>
-      `;
-    }
-
-    function renderUnlockedSensiView() {
-      stopPaymentTimer();
-      const recs = getPaidRecords();
-      const rec = recs[MEMBER_KEY];
-      if (!rec) {
-        showToast("🔒 पहले वैध UTR और Unlock Key से प्लान अनलॉक करें!");
-        openQrPayment(selectedPlan.id);
-        return;
-      }
-
-      const plan = getAllPlans().find(p => p.id === rec.planId) || selectedPlan;
-
-      if (plan.isCustomMediaVault) {
-        const sectionsHtml = plan.sections.map(sec => `
-          <div class="card-box" style="margin-top:14px;">
-            <div class="step-badge">${sec.step}</div>
-            <div style="font-size:15px;font-weight:900;color:var(--gold);">${sec.heading}</div>
-            <div style="font-size:12.5px;color:#d6e2f7;margin-top:4px;">${sec.guide}</div>
-            <div class="vault-grid">
-              ${sec.items.map(renderVaultItemCard).join("")}
-            </div>
-          </div>
-        `).join("");
-
-        viewContainer.innerHTML = `
-          <div class="panel-title">👑 UNLOCKED ₹650 ULTIMATE SECRET VAULT</div>
-          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका ₹650 का पूरा प्रो बंडल खुल चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में सेटअप करें:</div>
-          ${sectionsHtml}
-          <div style="margin-top:14px;">
-            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
-          </div>
-        `;
-        return;
-      }
-
-      if (plan.hero) {
-        viewContainer.innerHTML = `
-          <div class="panel-title">💎 TOP-UP ORDER VERIFIED (${plan.hero})</div>
-          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका Diamond / Membership Top-Up अनुरोध वेरिफ़ाई हो चुका है।</div>
-          <div class="card-box">
-            <div><b>Pack:</b> ${plan.title}</div>
-            <div><b>Diamonds / Membership:</b> ${plan.hero} (${plan.bonus})</div>
-            <div><b>Amount Paid:</b> ₹${plan.price}</div>
-            <div><b>Free Fire UID:</b> <span style="color:var(--cyan);font-weight:900;">${rec.ffUid || "Not Provided"}</span></div>
-            <div><b>UTR Reference:</b> ${rec.utr}</div>
-            <div><b>Status:</b> <span style="color:var(--green);font-weight:900;">Verified & Queued for UID Delivery</span></div>
-          </div>
-          <div style="margin-top:14px;">
-            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
-          </div>
-        `;
-        return;
-      }
-
-      if (typeof plan.gen === "undefined") {
-        viewContainer.innerHTML = `
-          <div class="panel-title">🚀 ${plan.title}</div>
-          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • ${plan.desc}</div>
-          <div class="card-box">
-            <div><b>Plan:</b> ${plan.title}</div>
-            <div><b>Amount:</b> ₹${plan.price}</div>
-            <div><b>UTR:</b> ${rec.utr}</div>
-            ${plan.bonus ? `<div><b>Included:</b> ${plan.bonus}</div>` : ""}
-          </div>
-          <div style="margin-top:14px;">
-            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
-          </div>
-        `;
-        return;
-      }
-
-      const textOut = formatPaidSensi(plan);
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
-        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका प्लान खुल चुका है। नीचे केवल इसी प्लान (₹${plan.price}) की Sensi दी गई है।</div>
-        <div class="sensi-block" id="paidSensiText">${textOut}</div>
-        <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('paidSensiText').innerText)">👑 Copy Unlocked Sensi</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
-        </div>
-      `;
-    }
-
-    function renderFreeSensi() {
-      stopPaymentTimer();
-      const buttons = Object.entries(FREE_SENSI_PRESETS).map(([key, item]) =>
-        `<button type="button" class="hbtn hbtn-ghost" onclick="showFreePreset('${key}')">${item.label}</button>`
-      ).join("");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">⚡ FREE SENSITIVITY PRESETS</div>
-        <div class="panel-sub">अपनी RAM या iPhone चुनें:</div>
-        <div class="grid-2">${buttons}</div>
-        <div id="freePresetBox"></div>
-        <div style="margin-top:14px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-      showFreePreset("8gb");
-    }
-
-    function showFreePreset(key) {
-      const item = FREE_SENSI_PRESETS[key];
-      if (!item) return;
-      const freq = getFrequency();
-      const txt =
-        `⚡ FREE SENSI — ${item.label} (${freq})\n` +
-        `General: ${item.gen} | Red Dot: ${item.red}\n` +
-        `2X: ${item.x2} | 4X: ${item.x4} | Sniper: ${item.snip} | Free Look: ${item.free}\n` +
-        `DPI: ${item.dpi} | Fire Btn: ${item.fire}\n` +
-        `Tip: ${getFreqNote(freq)}`;
-
-      document.getElementById("freePresetBox").innerHTML = `
-        <div class="sensi-block" id="freeOutBlock">${txt}</div>
-        <div style="margin-top:10px;">
-          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('freeOutBlock').innerText)">👑 Copy ${item.label} Sensi</button>
-        </div>
-      `;
-    }
-
-    function renderFrequencyView() {
-      stopPaymentTimer();
-      const cur = getFrequency();
-      const rates = ["60Hz", "90Hz", "120Hz", "144Hz"];
-      viewContainer.innerHTML = `
-        <div class="panel-title">🖥️ DISPLAY FREQUENCY (Hz)</div>
-        <div class="panel-sub">अपनी डिस्प्ले रिफ्रेश रेट चुनें:</div>
-        <div class="grid-2">
-          ${rates.map(r => `<button type="button" class="hbtn ${cur === r ? "hbtn-premium" : "hbtn-ghost"}" onclick="setFrequency('${r}'); renderFrequencyView();">${r}</button>`).join("")}
-        </div>
-        <div class="card-box">
-          <div><b>Selected Frequency:</b> <span style="color:var(--cyan);">${cur}</span></div>
-          <div style="margin-top:6px;">${getFreqNote(cur)}</div>
-        </div>
-        <div style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-    }
-
-    (function init() {
-      updateHeaderBadges();
-      renderHome();
-    })();
-  </script>
-</body>
-</html>
+ 
