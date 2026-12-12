@@ -149,6 +149,13 @@
       box-shadow: 0 10px 24px rgba(0, 230, 118, 0.24);
     }
 
+    .hbtn-yaak {
+      background: linear-gradient(135deg, #6a1b9a, #e040fb);
+      color: #ffffff;
+      border: 1px solid rgba(243, 159, 255, 0.75);
+      box-shadow: 0 10px 24px rgba(224, 64, 251, 0.25);
+    }
+
     .hbtn-discount {
       background: rgba(0, 230, 118, 0.14);
       border: 1px solid rgba(0, 230, 118, 0.55);
@@ -436,7 +443,7 @@
 
     .media-iframe {
       width: 100%;
-      height: 220px;
+      height: 240px;
       border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 10px;
       background: #050912;
@@ -504,6 +511,8 @@
     const INSTAGRAM_HANDLE = "@pritam_here_10";
     const INSTAGRAM_URL = "https://www.instagram.com/pritam_here_10";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
+    const YAAK_VIDEO_VIEW_URL = "https://drive.google.com/file/d/15O6bTSIFoyzSS7alAYRHz0jqfpF6NPj3/view?usp=drivesdk";
+    const YAAK_VIDEO_PREVIEW_URL = "https://drive.google.com/file/d/15O6bTSIFoyzSS7alAYRHz0jqfpF6NPj3/preview";
     const CAPCUT_PRICE = 40;
     const PAYMENT_TIMER_SECONDS = 240;
     const CAPCUT_UNLOCK_KEY = "H4X40";
@@ -626,7 +635,8 @@
       tracker: { url: EXTRA_APK_URL, hosts: ["t.me", "telegram.me"], label: "Tracker Elite Link" },
       telegram: { url: TELEGRAM_URL, hosts: ["t.me", "telegram.me"], label: "Telegram Link" },
       insta: { url: INSTAGRAM_URL, hosts: ["www.instagram.com", "instagram.com"], label: "Instagram Link" },
-      store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" }
+      store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" },
+      yaakVideo: { url: YAAK_VIDEO_VIEW_URL, hosts: ["drive.google.com", "docs.google.com"], label: "YAAK Video Link" }
     };
 
     const REDEEM_CODE_PLANS = [
@@ -1023,8 +1033,9 @@
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Redeem Code (2X Double Value), Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—YAAK CARD, Redeem Code (2X Double Value), Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
+          <button type="button" class="hbtn hbtn-yaak" onclick="renderYaakCard()">🃏 YAAK CARD (YAAK Video Included)</button>
           <button type="button" class="hbtn hbtn-redeem" onclick="renderRedeemCodes()">🎟️ Redeem Code 2X Value (₹100→₹200 • ₹200→₹400 • ₹300→₹600 • ₹400→₹800)</button>
           <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • QR + UTR + Key)</button>
@@ -1038,6 +1049,25 @@
           <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
+        </div>
+      `;
+    }
+
+    function renderYaakCard() {
+      stopPaymentTimer();
+      viewContainer.innerHTML = `
+        <div class="panel-title">🃏 YAAK CARD</div>
+        <div class="panel-sub">YAAK CARD सेक्शन के अंदर दिया गया YAAK वीडियो नीचे उपलब्ध है:</div>
+        <div class="card-box">
+          <div style="font-size:15px;font-weight:900;color:var(--gold);margin-bottom:6px;">🎬 YAAK Card Video</div>
+          <iframe src="${YAAK_VIDEO_PREVIEW_URL}" class="media-iframe" allow="autoplay"></iframe>
+          <div class="grid-2" style="margin-top:12px;">
+            <button type="button" class="hbtn hbtn-yaak" onclick="openVerifiedLink('yaakVideo')">🎬 YAAK Video Full Screen खोलें</button>
+            <button type="button" class="hbtn hbtn-ghost" onclick="copyText('${YAAK_VIDEO_VIEW_URL}')">📋 Video Link कॉपी करें</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
       `;
     }
