@@ -38,7 +38,6 @@
 
     .auth-msg { margin-top: 12px; font-size: 12px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; display: none; }
     .auth-msg.err { display: block; background: rgba(255, 59, 107, 0.14); border: 1px solid rgba(255, 59, 107, 0.4); color: #ff9ab2; }
-    .auth-msg.ok { display: block; background: rgba(0, 230, 118, 0.14); border: 1px solid rgba(0, 230, 118, 0.4); color: #8affc1; }
 
     .banner-box {
       background: linear-gradient(145deg, rgba(16, 24, 46, 0.96), rgba(7, 11, 20, 0.98));
@@ -145,32 +144,6 @@
       line-height: 1.65;
     }
 
-    .admin-row-card {
-      background: rgba(6, 11, 22, 0.92);
-      border: 1px solid rgba(255, 213, 79, 0.35);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    .admin-label {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: 8px 0 4px;
-      font-weight: 700;
-    }
-
-    .admin-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 213, 79, 0.35);
-      background: #050912;
-      color: var(--text);
-      font-size: 13px;
-    }
-
     .secret-vault-box {
       margin-top: 16px;
       padding: 18px;
@@ -212,15 +185,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-    }
-
-    .card-top-video {
-      width: 100%;
-      height: 175px;
-      border: 1.5px solid rgba(255, 213, 79, 0.45);
-      border-radius: 12px;
-      background: #050912;
-      margin-bottom: 8px;
     }
 
     .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -360,12 +324,12 @@
         <div>
           <div class="brand-title">GRAND IMPERIAL HUB</div>
           <div class="brand-sub">
-            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">ADMIN</span> •
+            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span> •
             Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
           </div>
         </div>
         <div class="user-chip">
-          <span class="user-vip-badge">👑 ADMIN ACCESS</span>
+          <span class="user-vip-badge">👑 ROYAL MEMBER</span>
         </div>
       </div>
 
@@ -378,10 +342,10 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v15";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v16";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
-    const PANEL_CONFIG_STORAGE_KEY = "h4x_panel_tiers_config_v1";
+    const CAPCUT_PAID_KEY = "h4x_capcut_40_paid_v1";
 
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
@@ -391,76 +355,9 @@
     const INSTAGRAM_HANDLE = "@h4x_team555";
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
+    const CAPCUT_PRICE = 40;
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
-
-    const DEFAULT_PANEL_TIERS = [
-      {
-        id: "panel1",
-        price: 1550,
-        videoPreview: "https://drive.google.com/file/d/1qigG4jIS7gdWkbGqbJ_bHG2hP2Uk4scv/preview"
-      },
-      {
-        id: "panel2",
-        price: 200,
-        videoPreview: "https://drive.google.com/file/d/18sefkl8vVvY3TYC2goZVxHl0QYvg472C/preview"
-      },
-      {
-        id: "panel3",
-        price: 30,
-        videoPreview: "https://drive.google.com/file/d/1Gl3gGf__bfNI2mx1w8nIgmNr9IYCi56L/preview"
-      }
-    ];
-
-    function normalizeVideoPreviewUrl(input) {
-      if (!input || typeof input !== "string") return DEFAULT_PANEL_TIERS[0].videoPreview;
-      const trimmed = input.trim();
-      const matchFile = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (matchFile && matchFile[1]) {
-        return `https://drive.google.com/file/d/${matchFile[1]}/preview`;
-      }
-      const matchIdParam = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (matchIdParam && matchIdParam[1]) {
-        return `https://drive.google.com/file/d/${matchIdParam[1]}/preview`;
-      }
-      if (/^[a-zA-Z0-9_-]{15,}$/.test(trimmed)) {
-        return `https://drive.google.com/file/d/${trimmed}/preview`;
-      }
-      return trimmed;
-    }
-
-    function buildPanelTierObject(raw, idx) {
-      const priceNum = Math.max(1, parseInt(raw.price, 10) || DEFAULT_PANEL_TIERS[idx].price);
-      const previewUrl = normalizeVideoPreviewUrl(raw.videoPreview);
-      return {
-        id: raw.id || DEFAULT_PANEL_TIERS[idx].id,
-        price: priceNum,
-        badge: `₹${priceNum} PANEL`,
-        title: `₹${priceNum} — यह पैनल मिलेगा`,
-        desc: `₹${priceNum} वाला पैनल पैक। नीचे QR कोड और UPI से ₹${priceNum} पेमेंट करें।`,
-        videoPreview: previewUrl
-      };
-    }
-
-    function getPanelTiers() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(PANEL_CONFIG_STORAGE_KEY) || "null");
-        if (Array.isArray(saved) && saved.length === 3) {
-          return saved.map((item, idx) => buildPanelTierObject(item, idx));
-        }
-      } catch (e) {}
-      return DEFAULT_PANEL_TIERS.map((item, idx) => buildPanelTierObject(item, idx));
-    }
-
-    function savePanelTiers(rawList) {
-      const cleaned = rawList.slice(0, 3).map((item, idx) => ({
-        id: item.id || DEFAULT_PANEL_TIERS[idx].id,
-        price: Math.max(1, parseInt(item.price, 10) || DEFAULT_PANEL_TIERS[idx].price),
-        videoPreview: normalizeVideoPreviewUrl(item.videoPreview)
-      }));
-      localStorage.setItem(PANEL_CONFIG_STORAGE_KEY, JSON.stringify(cleaned));
-      return cleaned.map((item, idx) => buildPanelTierObject(item, idx));
-    }
 
     function buildUpiIntentUrl(amount) {
       return `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
@@ -620,7 +517,7 @@
     };
 
     function getAllPlans() {
-      return [...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS, ...getPanelTiers()];
+      return [...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
     }
 
     const MEMBER_KEY = "guest_imperial";
@@ -644,6 +541,14 @@
       } else {
         showToast(txt);
       }
+    }
+
+    function isCapCutPaid() {
+      try { return localStorage.getItem(CAPCUT_PAID_KEY) === "1"; } catch (e) { return false; }
+    }
+
+    function markCapCutPaid() {
+      try { localStorage.setItem(CAPCUT_PAID_KEY, "1"); } catch (e) {}
     }
 
     function getPaidRecords() {
@@ -738,7 +643,7 @@
     function updateHeaderBadges() {
       const recs = getPaidRecords();
       const userRec = recs[MEMBER_KEY];
-      userRankBadge.textContent = userRec ? `ADMIN • VIP (₹${userRec.price})` : "ADMIN • IMPERIAL VIP";
+      userRankBadge.textContent = userRec ? `VIP UNLOCKED (₹${userRec.price})` : "IMPERIAL VIP";
       userFreqBadge.textContent = getFrequency();
     }
 
@@ -764,22 +669,17 @@
     function renderHome() {
       const recs = getPaidRecords();
       const unlocked = recs[MEMBER_KEY];
-      const tiers = getPanelTiers();
-      const priceSummary = tiers.map(t => `₹${t.price}`).join(" / ");
-
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Panel, Admin Editor, Reseller Upgrade, Paid Sensi, Ultimate ₹650 Secret Vault या Free Sensi।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Reseller Upgrade, Paid Sensi, Ultimate ₹650 Secret Vault, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-primary" onclick="renderPanelSection()">🎛️ Panel (VIP Panel Store • ${priceSummary})</button>
-          <button type="button" class="hbtn hbtn-gold" onclick="renderAdminPanelEditor()">🛠️ Admin Editor (तीनों पैनल का Video और Price बदलें)</button>
           <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Auto QR & UPI)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
-          <button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('capcut')">🎬 CapCut VIP Download / Channel</button>
+          <button type="button" class="hbtn hbtn-success" onclick="openCapCutQrGate()">🎬 CapCut VIP (₹40 QR Pay → Link)</button>
           <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
           <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
@@ -787,58 +687,59 @@
       `;
     }
 
-    function renderAdminPanelEditor() {
-      const tiers = getPanelTiers();
-      const rowsHtml = tiers.map((t, idx) => `
-        <div class="admin-row-card">
-          <div style="font-weight:900;color:var(--gold);font-size:14px;">पैनल #${idx + 1} (वर्तमान: ₹${t.price})</div>
-          <label class="admin-label" for="adminPrice_${idx}">नया Price (₹ में):</label>
-          <input id="adminPrice_${idx}" type="number" min="1" class="admin-input" value="${t.price}" />
-          <label class="admin-label" for="adminVideo_${idx}">ऊपर वाला Video (Google Drive Link या File ID):</label>
-          <input id="adminVideo_${idx}" type="text" class="admin-input" value="${t.videoPreview}" />
-        </div>
-      `).join("");
+    function openCapCutQrGate() {
+      const paid = isCapCutPaid();
+      const qrSrc = buildDynamicQrUrl(CAPCUT_PRICE);
+      const upiIntent = buildUpiIntentUrl(CAPCUT_PRICE);
+      const waMsg = encodeURIComponent(`नमस्ते भाई, मैंने CapCut VIP (₹${CAPCUT_PRICE}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है।`);
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${waMsg}`;
+
+      notifyAdmin("CapCut ₹40 QR Opened", `CapCut VIP ₹${CAPCUT_PRICE} QR screen opened.`);
 
       viewContainer.innerHTML = `
-        <div class="panel-title">🛠️ ADMIN PANEL — VIDEO & PRICE EDITOR</div>
-        <div class="panel-sub">यहाँ से तीनों पैनलों के ऊपर चलने वाले वीडियो और उनकी कीमत (Price) बदलें। सेव करते ही पैनल स्टोर और QR कोड नए दाम के साथ अपडेट हो जाएगा।</div>
-        ${rowsHtml}
-        <div id="adminSaveMsg" class="auth-msg"></div>
-        <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-success" onclick="saveAdminPanelChanges()">💾 Save Changes</button>
-          <button type="button" class="hbtn hbtn-danger" onclick="resetAdminPanelChanges()">♻️ Default Price & Video</button>
+        <div class="panel-title">🎬 CAPCUT VIP — ₹${CAPCUT_PRICE} QR PAYMENT</div>
+        <div class="qr-wrap">
+          <div class="price-badge">CapCut VIP Link — ₹${CAPCUT_PRICE}</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले <b>₹${CAPCUT_PRICE}</b> का QR स्कैन करें या UPI ID <b>${PREMIUM_UPI_ID}</b> से पेमेंट करें। पेमेंट पूरा होने के बाद ही CapCut का लिंक मिलेगा।</div>
+          <div class="qr-frame">
+            <img src="${qrSrc}" alt="CapCut ₹40 UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('capcutQrErr').classList.remove('hidden');" />
+          </div>
+          <div id="capcutQrErr" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${CAPCUT_PRICE}</b> पेमेंट करें।</div>
+          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
+            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
+            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${CAPCUT_PRICE}</span></div>
+            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
+            <div class="grid-2" style="margin-top:10px;">
+              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy UPI (${PREMIUM_UPI_ID})</button>
+              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Pay ₹${CAPCUT_PRICE} in UPI App</a>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <a class="hbtn hbtn-ghost" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
+              <a class="hbtn hbtn-ghost" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
+            </div>
+          </div>
+
+          <div id="capcutLinkArea" style="margin-top:14px;">
+            ${
+              paid
+                ? `<button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('capcut')">🔓 CapCut Link खोलें (Payment Confirmed)</button>`
+                : `<button type="button" class="hbtn hbtn-success" onclick="confirmCapCutPaymentAndOpen()">✅ मैंने ₹${CAPCUT_PRICE} पेमेंट कर दिया — CapCut Link दें</button>`
+            }
+          </div>
         </div>
-        <div class="grid-2" style="margin-top:10px;">
-          <button type="button" class="hbtn hbtn-primary" onclick="renderPanelSection()">🎛️ Panel Store देखें</button>
+
+        <div style="margin-top:12px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
       `;
     }
 
-    function saveAdminPanelChanges() {
-      const current = getPanelTiers();
-      const updatedRaw = current.map((t, idx) => {
-        const priceEl = document.getElementById(`adminPrice_${idx}`);
-        const videoEl = document.getElementById(`adminVideo_${idx}`);
-        return {
-          id: t.id,
-          price: priceEl ? priceEl.value : t.price,
-          videoPreview: videoEl ? videoEl.value : t.videoPreview
-        };
-      });
-      const savedTiers = savePanelTiers(updatedRaw);
-      const msgEl = document.getElementById("adminSaveMsg");
-      if (msgEl) {
-        msgEl.className = "auth-msg ok";
-        msgEl.textContent = `✅ सेव हो गया! नए दाम: ${savedTiers.map(x => "₹" + x.price).join(", ")} और वीडियो लिंक अपडेट कर दिए गए हैं।`;
-      }
-      showToast("✅ Video और Price अपडेट हो गए!");
-    }
-
-    function resetAdminPanelChanges() {
-      try { localStorage.removeItem(PANEL_CONFIG_STORAGE_KEY); } catch (e) {}
-      showToast("♻️ डिफ़ॉल्ट सेटिंग बहाल हो गई");
-      renderAdminPanelEditor();
+    function confirmCapCutPaymentAndOpen() {
+      markCapCutPaid();
+      notifyAdmin("CapCut ₹40 Payment Confirmed", `User confirmed ₹${CAPCUT_PRICE} payment for CapCut VIP link.`);
+      showToast("✅ पेमेंट कन्फ़र्म! CapCut लिंक खुल रहा है...");
+      openCapCutQrGate();
+      openVerifiedLink("capcut");
     }
 
     function renderResellerUpgrade() {
@@ -862,72 +763,6 @@
         <div class="plan-grid">${cardsHtml}</div>
         <div style="margin-top:14px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-    }
-
-    function renderPanelSection() {
-      const tiers = getPanelTiers();
-      const cardsHtml = tiers.map(p => `
-        <div class="plan-card">
-          <div>
-            <iframe src="${p.videoPreview}" class="card-top-video" allow="autoplay"></iframe>
-            <div class="plan-top">
-              <span class="plan-price">₹${p.price}</span>
-              <span class="plan-tag">${p.badge}</span>
-            </div>
-            <div class="plan-name">${p.title}</div>
-            <div class="plan-desc">${p.desc}</div>
-          </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="showPanelInlineQr('${p.id}')">👑 ₹${p.price} QR कोड देखें</button>
-        </div>
-      `).join("");
-
-      viewContainer.innerHTML = `
-        <div class="panel-title">🎛️ PANEL STORE</div>
-        <div class="panel-sub">हर पैनल कार्ड के ऊपर वीडियो देखें और नीचे से पैनल चुनें—क्लिक करते ही नीचे QR कोड और पैसा आ जाएगा[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)।</div>
-
-        <div class="plan-grid">${cardsHtml}</div>
-
-        <div id="panelInlineQrBox"></div>
-
-        <div class="grid-2" style="margin-top:14px;">
-          <button type="button" class="hbtn hbtn-gold" onclick="renderAdminPanelEditor()">🛠️ Admin: Video & Price बदलें</button>
-          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
-        </div>
-      `;
-      showPanelInlineQr(tiers[0].id);
-    }
-
-    function showPanelInlineQr(planId) {
-      const tiers = getPanelTiers();
-      const tier = tiers.find(x => x.id === planId) || tiers[0];
-      selectedPlan = tier;
-      const qrSrc = buildDynamicQrUrl(tier.price);
-      const upiIntent = buildUpiIntentUrl(tier.price);
-      const waUrl = getWhatsAppContactUrl(tier);
-
-      document.getElementById("panelInlineQrBox").innerHTML = `
-        <div class="qr-wrap">
-          <div class="price-badge">${tier.title} — ₹${tier.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;"><b>₹${tier.price}</b> पेमेंट के लिए QR कोड और UPI ID <b>${PREMIUM_UPI_ID}</b> नीचे दिया गया है[span_5](start_span)[span_5](end_span):</div>
-          <div class="qr-frame">
-            <img src="${qrSrc}" alt="Panel QR Code ₹${tier.price}" class="qr-img" onerror="this.style.display='none'; document.getElementById('panelQrErr').classList.remove('hidden');" />
-          </div>
-          <div id="panelQrErr" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${tier.price}</b> पेमेंट करें।</div>
-          <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
-            <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
-            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${tier.price}</span></div>
-            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
-            <div class="grid-2" style="margin-top:10px;">
-              <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy UPI (${PREMIUM_UPI_ID})</button>
-              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Pay ₹${tier.price} in UPI App</a>
-            </div>
-            <div class="grid-2" style="margin-top:8px;">
-              <a class="hbtn hbtn-success" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
-              <a class="hbtn hbtn-primary" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
-            </div>
-          </div>
         </div>
       `;
     }
