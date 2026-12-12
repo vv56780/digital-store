@@ -243,7 +243,7 @@
       line-height: 1.7;
     }
 
-    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-top: 10px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
 
     .plan-card {
       background: linear-gradient(165deg, rgba(19, 32, 64, 0.96), rgba(9, 15, 32, 0.98));
@@ -456,9 +456,9 @@
 
     .media-iframe {
       width: 100%;
-      height: 240px;
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 10px;
+      height: 250px;
+      border: 1px solid rgba(224, 64, 251, 0.45);
+      border-radius: 12px;
       background: #050912;
     }
 
@@ -649,7 +649,7 @@
       telegram: { url: TELEGRAM_URL, hosts: ["t.me", "telegram.me"], label: "Telegram Link" },
       insta: { url: INSTAGRAM_URL, hosts: ["www.instagram.com", "instagram.com"], label: "Instagram Link" },
       store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" },
-      yaakVideo: { url: YAAK_VIDEO_VIEW_URL, hosts: ["drive.google.com", "docs.google.com"], label: "YAAK Video Link" }
+      yaakVideo: { url: YAAK_VIDEO_VIEW_URL, hosts: ["drive.google.com", "docs.google.com"], label: "CARDING Video Link" }
     };
 
     const CARDING_PLANS = [
@@ -658,30 +658,30 @@
         price: 300,
         redeemValue: 2500,
         isRedeemCode: true,
-        badge: "CARDING • ₹300",
+        badge: "PACK 01 • STARTER",
         title: "₹300 → ₹2500 Value",
-        desc: "₹300 पेमेंट पर ₹2500 वैल्यू पैक।",
-        bonus: "Carding Value: ₹2500"
+        desc: "₹300 पेमेंट पर आपको ₹2500 वैल्यू का कार्डिंग पैक मिलेगा।",
+        bonus: "Pay ₹300 • Get ₹2500 Value"
       },
       {
         id: "cd500",
         price: 500,
         redeemValue: 5000,
         isRedeemCode: true,
-        badge: "CARDING • ₹500",
+        badge: "PACK 02 • PRO",
         title: "₹500 → ₹5000 Value",
-        desc: "₹500 पेमेंट पर ₹5000 वैल्यू पैक।",
-        bonus: "Carding Value: ₹5000"
+        desc: "₹500 पेमेंट पर आपको ₹5000 वैल्यू का कार्डिंग पैक मिलेगा।",
+        bonus: "Pay ₹500 • Get ₹5000 Value"
       },
       {
         id: "cd600",
         price: 600,
         redeemValue: 7500,
         isRedeemCode: true,
-        badge: "CARDING • ₹600",
+        badge: "PACK 03 • VIP MAX",
         title: "₹600 → ₹7500 Value",
-        desc: "₹600 पेमेंट पर ₹7500 वैल्यू पैक।",
-        bonus: "Carding Value: ₹7500"
+        desc: "₹600 पेमेंट पर आपको ₹7500 वैल्यू का कार्डिंग पैक मिलेगा।",
+        bonus: "Pay ₹600 • Get ₹7500 Value"
       }
     ];
 
@@ -1065,7 +1065,7 @@
               <span class="plan-tag" style="background:rgba(224,64,251,0.18);color:#f39fff;border-color:rgba(224,64,251,0.45);">${item.badge}</span>
             </div>
             <div class="yaak-hero">Value ₹${item.redeemValue}</div>
-            <div class="diamond-bonus">₹${item.price} → ₹${item.redeemValue} Value</div>
+            <div class="diamond-bonus">Pay ₹${item.price} → Get ₹${item.redeemValue} Value</div>
             <div class="plan-desc">${item.desc}</div>
           </div>
           <button type="button" class="hbtn hbtn-yaak" onclick="openQrPayment('${item.id}')">🃏 ₹${item.price} → ₹${item.redeemValue} Value</button>
@@ -1073,13 +1073,25 @@
       `).join("");
 
       viewContainer.innerHTML = `
-        <div class="panel-title">🃏 CARDING</div>
-        <div class="panel-sub">यहाँ केवल तीन वैल्यू पैक हैं—<b>₹300 में ₹2500 वैल्यू</b>, <b>₹500 में ₹5000 वैल्यू</b> और <b>₹600 में ₹7500 वैल्यू</b>। नीचे वीडियो भी दिया गया है:</div>
+        <div class="panel-title">🃏 CARDING — VALUE PACKS & GUIDE</div>
+        <div class="panel-sub">यहाँ केवल ये <b>तीन CARDING वैल्यू पैक</b> उपलब्ध हैं—<b>₹300 में ₹2500 वैल्यू</b>, <b>₹500 में ₹5000 वैल्यू</b> और <b>₹600 में ₹7500 वैल्यू</b>। अपना पैक चुनें या नीचे दिया गया वीडियो देखें:</div>
 
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="card-box" style="margin-top:14px;">
-          <div style="font-size:15px;font-weight:900;color:var(--gold);margin-bottom:6px;">🎬 CARDING Video</div>
+          <div class="step-badge">HOW IT WORKS</div>
+          <div style="font-size:15px;font-weight:900;color:var(--gold);margin-bottom:6px;">📌 CARDING प्रोसेस कैसे काम करता है?</div>
+          <ul class="feature-list" style="margin-bottom:0;">
+            <li><b>1. पैक चुनें:</b> ₹300 (₹2500 वैल्यू), ₹500 (₹5000 वैल्यू) या ₹600 (₹7500 वैल्यू) में से अपना पैक चुनें।</li>
+            <li><b>2. QR / UPI पेमेंट:</b> UPI ID <b>${PREMIUM_UPI_ID}</b> पर पेमेंट करें और 12-अंकों का UTR नोट रखें।</li>
+            <li><b>3. अनलॉक करें:</b> UTR और Admin Unlock Key डालकर अपना ₹2500 / ₹5000 / ₹7500 वैल्यू पैक अनलॉक करें (सहायता के लिए <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b>)।</li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="margin-top:14px;">
+          <div class="step-badge">VIDEO PREVIEW</div>
+          <div style="font-size:15px;font-weight:900;color:var(--gold);margin-bottom:6px;">🎬 CARDING वीडियो</div>
+          <div class="panel-sub" style="margin-bottom:10px;">पूरी जानकारी के लिए नीचे वीडियो चलाएँ या Full Screen में खोलें:</div>
           <iframe src="${YAAK_VIDEO_PREVIEW_URL}" class="media-iframe" allow="autoplay"></iframe>
           <div class="grid-2" style="margin-top:12px;">
             <button type="button" class="hbtn hbtn-yaak" onclick="openVerifiedLink('yaakVideo')">🎬 Video Full Screen खोलें</button>
@@ -1603,4 +1615,199 @@
               <div style="font-weight:900;color:var(--gold);font-size:13px;">📘 ${item.title}</div>
               <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
             </div>
-            <button type="button
+            <button type="button" class="hbtn hbtn-gold" onclick="openDriveSafeUrl('${item.viewUrl}')">📘 PDF खोलें / डाउनलोड करें</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="vault-item-card">
+          <div>
+            <div style="font-weight:900;color:var(--gold);font-size:13px;">🖼️ ${item.title}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">${item.note}</div>
+            <img src="${item.thumbUrl}" alt="${item.title}" class="media-preview-img" loading="lazy" onerror="this.style.display='none';" />
+          </div>
+          <button type="button" class="hbtn hbtn-premium" onclick="openDriveSafeUrl('${item.viewUrl}')">🖼️ Full HD Photo खोलें</button>
+        </div>
+      `;
+    }
+
+    function renderUnlockedSensiView() {
+      stopPaymentTimer();
+      const recs = getPaidRecords();
+      const rec = recs[MEMBER_KEY];
+      if (!rec) {
+        showToast("🔒 पहले वैध UTR और Unlock Key से प्लान अनलॉक करें!");
+        openQrPayment(selectedPlan.id);
+        return;
+      }
+
+      const plan = getAllPlans().find(p => p.id === rec.planId) || selectedPlan;
+
+      if (plan.isRedeemCode) {
+        const val = plan.redeemValue || 0;
+        const redeemSummary =
+          `🃏 CARDING PACK UNLOCKED\n` +
+          `━━━━━━━━━━━━━━━━━━━━━━\n` +
+          `Amount Paid  : ₹${plan.price}\n` +
+          `Pack Value   : ₹${val}\n` +
+          `Verified UTR : ${rec.utr}\n` +
+          `Status       : Verified & Active`;
+
+        viewContainer.innerHTML = `
+          <div class="panel-title">🃏 CARDING PACK UNLOCKED — VALUE ₹${val}</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपने <b>₹${plan.price}</b> पेमेंट किया है और आपको <b>₹${val}</b> वैल्यू मिल गई है।</div>
+          <div class="sensi-block" id="redeemValueBlock">${redeemSummary}</div>
+          <div class="grid-2" style="margin-top:12px;">
+            <button type="button" class="hbtn hbtn-yaak" onclick="copyText(document.getElementById('redeemValueBlock').innerText)">🃏 Copy Pack Details</button>
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (plan.isCustomMediaVault) {
+        const sectionsHtml = plan.sections.map(sec => `
+          <div class="card-box" style="margin-top:14px;">
+            <div class="step-badge">${sec.step}</div>
+            <div style="font-size:15px;font-weight:900;color:var(--gold);">${sec.heading}</div>
+            <div style="font-size:12.5px;color:#d6e2f7;margin-top:4px;">${sec.guide}</div>
+            <div class="vault-grid">
+              ${sec.items.map(renderVaultItemCard).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        viewContainer.innerHTML = `
+          <div class="panel-title">👑 UNLOCKED ₹650 ULTIMATE SECRET VAULT</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका ₹650 का पूरा प्रो बंडल खुल चुका है। नीचे <b>Step 1 से Step 6</b> तक दिए गए क्रम में सेटअप करें:</div>
+          ${sectionsHtml}
+          <div style="margin-top:14px;">
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (plan.hero) {
+        const nickDisplay = rec.ffNickname || (rec.ffUid ? generateNicknameFromUid(rec.ffUid) : "Player");
+        viewContainer.innerHTML = `
+          <div class="nickname-banner">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">🎮 Player Nickname</div>
+              <div class="nickname-val">${nickDisplay}</div>
+              <div class="uid-meta">UID: ${rec.ffUid || "Not Provided"}</div>
+            </div>
+          </div>
+          <div class="panel-title">💎 TOP-UP ORDER VERIFIED (${plan.hero})</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका Top-Up अनुरोध वेरिफ़ाई हो चुका है।</div>
+          <div class="card-box">
+            <div><b>Player Nickname:</b> <span style="color:var(--gold);font-weight:900;">${nickDisplay}</span></div>
+            <div><b>Pack:</b> ${plan.title}</div>
+            <div><b>Item / Bonus:</b> ${plan.hero} (${plan.bonus})</div>
+            <div><b>Amount Paid:</b> ₹${plan.price}</div>
+            <div><b>Free Fire UID:</b> <span style="color:var(--cyan);font-weight:900;">${rec.ffUid || "Not Provided"}</span></div>
+            <div><b>UTR Reference:</b> ${rec.utr}</div>
+            <div><b>Status:</b> <span style="color:var(--green);font-weight:900;">Verified & Queued for UID Delivery</span></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (typeof plan.gen === "undefined") {
+        viewContainer.innerHTML = `
+          <div class="panel-title">🚀 ${plan.title}</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • ${plan.desc}</div>
+          <div class="card-box">
+            <div><b>Plan:</b> ${plan.title}</div>
+            <div><b>Amount:</b> ₹${plan.price}</div>
+            <div><b>UTR:</b> ${rec.utr}</div>
+            ${plan.bonus ? `<div><b>Included:</b> ${plan.bonus}</div>` : ""}
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
+
+      const textOut = formatPaidSensi(plan);
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
+        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका प्लान खुल चुका है। नीचे केवल इसी प्लान (₹${plan.price}) की Sensi दी गई है।</div>
+        <div class="sensi-block" id="paidSensiText">${textOut}</div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('paidSensiText').innerText)">👑 Copy Unlocked Sensi</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    function renderFreeSensi() {
+      stopPaymentTimer();
+      const buttons = Object.entries(FREE_SENSI_PRESETS).map(([key, item]) =>
+        `<button type="button" class="hbtn hbtn-ghost" onclick="showFreePreset('${key}')">${item.label}</button>`
+      ).join("");
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">⚡ FREE SENSITIVITY PRESETS</div>
+        <div class="panel-sub">अपनी RAM या iPhone चुनें:</div>
+        <div class="grid-2">${buttons}</div>
+        <div id="freePresetBox"></div>
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+      showFreePreset("8gb");
+    }
+
+    function showFreePreset(key) {
+      const item = FREE_SENSI_PRESETS[key];
+      if (!item) return;
+      const freq = getFrequency();
+      const txt =
+        `⚡ FREE SENSI — ${item.label} (${freq})\n` +
+        `General: ${item.gen} | Red Dot: ${item.red}\n` +
+        `2X: ${item.x2} | 4X: ${item.x4} | Sniper: ${item.snip} | Free Look: ${item.free}\n` +
+        `DPI: ${item.dpi} | Fire Btn: ${item.fire}\n` +
+        `Tip: ${getFreqNote(freq)}`;
+
+      document.getElementById("freePresetBox").innerHTML = `
+        <div class="sensi-block" id="freeOutBlock">${txt}</div>
+        <div style="margin-top:10px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('freeOutBlock').innerText)">👑 Copy ${item.label} Sensi</button>
+        </div>
+      `;
+    }
+
+    function renderFrequencyView() {
+      stopPaymentTimer();
+      const cur = getFrequency();
+      const rates = ["60Hz", "90Hz", "120Hz", "144Hz"];
+      viewContainer.innerHTML = `
+        <div class="panel-title">🖥️ DISPLAY FREQUENCY (Hz)</div>
+        <div class="panel-sub">अपनी डिस्प्ले रिफ्रेश रेट चुनें:</div>
+        <div class="grid-2">
+          ${rates.map(r => `<button type="button" class="hbtn ${cur === r ? "hbtn-premium" : "hbtn-ghost"}" onclick="setFrequency('${r}'); renderFrequencyView();">${r}</button>`).join("")}
+        </div>
+        <div class="card-box">
+          <div><b>Selected Frequency:</b> <span style="color:var(--cyan);">${cur}</span></div>
+          <div style="margin-top:6px;">${getFreqNote(cur)}</div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    (function init() {
+      updateHeaderBadges();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
