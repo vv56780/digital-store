@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ULTRA VIP HUB — IMPERIAL ROYALTY</title>
+  <title>ABHI SARKAR — PRITAM SINGH</title>
   <style>
     :root {
       --bg: #04060c;
@@ -483,21 +483,21 @@
     <div id="appSection">
       <div class="banner-box">
         <div class="banner-pre">╔═════════════════════════╗
-  👑 𝐔𝐋𝐓𝐑𝐀 𝐕𝐈𝐏 𝐇𝐔𝐁 👑
-  ❖ 𝐈𝐌𝐏𝐄𝐑𝐈𝐀𝐋 𝐑𝐎𝐘𝐀𝐋𝐓𝐘 ❖
+  👑 𝐀𝐁𝐇𝐈 𝐒𝐀𝐑𝐊𝐀𝐑 👑
+  ❖ 𝐏𝐑𝐈𝐓𝐀𝐌 𝐒𝐈𝐍𝐆𝐇 ❖
 ╚═════════════════════════╝</div>
       </div>
 
       <div class="topbar">
         <div>
-          <div class="brand-title">GRAND IMPERIAL HUB</div>
+          <div class="brand-title">ABHI SARKAR — PRITAM SINGH</div>
           <div class="brand-sub">
-            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">IMPERIAL VIP</span> •
+            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">ABHI SARKAR VIP</span> •
             Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
           </div>
         </div>
         <div class="user-chip">
-          <span class="user-vip-badge">👑 ROYAL MEMBER</span>
+          <span class="user-vip-badge">👑 PRITAM SINGH</span>
         </div>
       </div>
 
@@ -516,11 +516,13 @@
     const CAPCUT_VERIFIED_SESSION_KEY = "h4x_capcut_verified_session_v1";
     const FF_PLAYER_PROFILE_KEY = "h4x_ff_player_profile_v1";
 
+    const OWNER_NAME = "Pritam Singh";
+    const WEBSITE_NAME = "ABHI SARKAR";
     const PREMIUM_UPI_ID = "9135382402@ibl";
-    const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
-    const UPI_PAYEE_NAME = "H4X IMPERIAL VIP";
-    const TELEGRAM_HANDLE = "@h4x_team555";
-    const TELEGRAM_URL = "https://t.me/h4x_team555";
+    const PREMIUM_UPI_LABEL = "ABHI SARKAR PREMIUM UPI";
+    const UPI_PAYEE_NAME = "Pritam Singh (ABHI SARKAR)";
+    const TELEGRAM_HANDLE = "@ABHI_SARKAR";
+    const TELEGRAM_URL = "https://t.me/ABHI_SARKAR";
     const INSTAGRAM_HANDLE = "@pritam_here_10";
     const INSTAGRAM_URL = "https://www.instagram.com/pritam_here_10";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
@@ -575,7 +577,7 @@
     }
 
     function generateNicknameFromUid(uid) {
-      const prefixes = ["H4X", "ROYAL", "IMPERIAL", "ONE_TAP", "PRO_FF", "KING"];
+      const prefixes = ["PRITAM", "ABHI", "ROYAL", "ONE_TAP", "PRO_FF", "KING"];
       const digits = String(uid || "").replace(/\D/g, "");
       const lastFour = digits.slice(-4) || "777";
       const idx = (parseInt(lastFour, 10) || 0) % prefixes.length;
@@ -754,7 +756,7 @@
       price: 650,
       isCustomMediaVault: true,
       badge: "👑 ULTIMATE SECRET VAULT • ₹650",
-      title: "₹650 — Grand Imperial All-in-One Secret Pack (43 VIP Files)",
+      title: "₹650 — ABHI SARKAR All-in-One Secret Pack (43 VIP Files)",
       desc: "प्रो प्लेयर्स का सबसे पावरफुल सीक्रेट बंडल! इसमें 2GB से 16GB RAM और iPhone 12/13 तक की अलग-अलग सेंसिटिविटी फ़ोटो, सभी ड्रैग तकनीक (Rotation, Straight, Down Touch, Left Drag, Head-to-Head), फायर बटन साइज़ व पोज़िशन, ग्राफ़िक्स सेटिंग, 3 VIP वीडियो और 4 मास्टर PDF गाइड्स शामिल हैं।",
       highlights: [
         "🔥 हर डिवाइस के लिए अलग-अलग Pro Sensi (2GB, 3GB, 4GB, 6GB, 8GB, 12GB, 16GB व iPhone 12/13)",
@@ -856,7 +858,7 @@
       return [...CARDING_PLANS, ...getDiamondPlans(), ...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
     }
 
-    const MEMBER_KEY = "guest_imperial";
+    const MEMBER_KEY = "guest_abhi_sarkar";
     let selectedPlan = PAID_PLANS[0];
 
     const userRankBadge = document.getElementById("userRankBadge");
@@ -995,6 +997,8 @@
           body: JSON.stringify({
             _subject: subject,
             admin_email: ADMIN_ALERT_EMAIL,
+            owner_name: OWNER_NAME,
+            website_name: WEBSITE_NAME,
             user_email: MEMBER_KEY,
             details: details,
             time: new Date().toISOString()
@@ -1006,7 +1010,7 @@
     function updateHeaderBadges() {
       const recs = getPaidRecords();
       const userRec = recs[MEMBER_KEY];
-      userRankBadge.textContent = userRec ? `VIP UNLOCKED (₹${userRec.price})` : "IMPERIAL VIP";
+      userRankBadge.textContent = userRec ? `VIP UNLOCKED (₹${userRec.price})` : `${WEBSITE_NAME} VIP`;
       userFreqBadge.textContent = getFrequency();
     }
 
@@ -1015,6 +1019,8 @@
       return (
         `👑 ${plan.title} (${freq})\n` +
         `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `Website     : ${WEBSITE_NAME}\n` +
+        `Owner       : ${OWNER_NAME}\n` +
         `Plan Amount : ₹${plan.price}\n` +
         `General     : ${plan.gen}\n` +
         `Red Dot     : ${plan.red}\n` +
@@ -1035,7 +1041,7 @@
       const unlocked = recs[MEMBER_KEY];
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
       viewContainer.innerHTML = `
-        <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
+        <div class="panel-title">👑 ${WEBSITE_NAME} MENU — ${OWNER_NAME}</div>
         <div class="panel-sub">अपना सेक्शन चुनें—CARDING, Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-yaak" onclick="renderCardingSection()">🃏 CARDING (₹300→₹2500 • ₹500→₹5000 • ₹600→₹7500 + Video)</button>
@@ -1450,7 +1456,7 @@
         <div class="panel-title">${isRedeem ? `🃏 CARDING PACK (₹${selectedPlan.price} → ₹${selectedPlan.redeemValue} VALUE)` : (isDiamond ? "💎 FREE FIRE TOP-UP / PASS / MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT"))}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — Pay ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> पर <b>₹${selectedPlan.price}</b> पेमेंट करें${isRedeem ? `—आपको <b>₹${selectedPlan.redeemValue}</b> वैल्यू मिलेगा` : ""}। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (${UPI_PAYEE_NAME}) पर <b>₹${selectedPlan.price}</b> पेमेंट करें${isRedeem ? `—आपको <b>₹${selectedPlan.redeemValue}</b> वैल्यू मिलेगा` : ""}। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
 
           <div class="qr-frame">
             <img src="${qrSrc}" alt="Auto Generated UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
@@ -1465,6 +1471,7 @@
 
           <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
             <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
+            <div><b>Payee Name:</b> <span style="color:var(--gold);font-weight:900;">${OWNER_NAME}</span></div>
             <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
             ${selectedPlan.redeemValue ? `<div><b>Pack Value:</b> <span style="color:var(--green);font-weight:900;">₹${selectedPlan.redeemValue}</span></div>` : ""}
             ${selectedPlan.bonus ? `<div><b>Pack Bonus:</b> <span style="color:var(--green);font-weight:900;">${selectedPlan.bonus}</span></div>` : ""}
@@ -1649,6 +1656,8 @@
         const redeemSummary =
           `🃏 CARDING PACK UNLOCKED\n` +
           `━━━━━━━━━━━━━━━━━━━━━━\n` +
+          `Website      : ${WEBSITE_NAME}\n` +
+          `Owner        : ${OWNER_NAME}\n` +
           `Amount Paid  : ₹${plan.price}\n` +
           `Pack Value   : ₹${val}\n` +
           `Verified UTR : ${rec.utr}\n` +
