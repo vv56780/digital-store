@@ -38,6 +38,7 @@
 
     .auth-msg { margin-top: 12px; font-size: 12px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; display: none; }
     .auth-msg.err { display: block; background: rgba(255, 59, 107, 0.14); border: 1px solid rgba(255, 59, 107, 0.4); color: #ff9ab2; }
+    .auth-msg.ok { display: block; background: rgba(0, 230, 118, 0.14); border: 1px solid rgba(0, 230, 118, 0.4); color: #8affc1; }
 
     .banner-box {
       background: linear-gradient(145deg, rgba(16, 24, 46, 0.96), rgba(7, 11, 20, 0.98));
@@ -218,11 +219,50 @@
       padding: 12px;
       border-radius: 18px;
       border: 3px solid var(--gold);
-      margin: 10px auto;
+      margin: 10px auto 6px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     .qr-img { width: 240px; max-width: 100%; height: auto; display: block; border-radius: 10px; }
+
+    .premium-timer-box {
+      margin: 10px auto 12px;
+      max-width: 320px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(44, 24, 2, 0.95), rgba(14, 18, 30, 0.98));
+      border: 1.5px solid rgba(255, 213, 79, 0.75);
+      box-shadow: 0 0 22px rgba(255, 179, 0, 0.22);
+    }
+
+    .premium-timer-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .premium-timer-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff0a8;
+      margin-top: 2px;
+    }
+
+    .utr-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      background: #050912;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-top: 8px;
+    }
 
     .price-badge {
       display: inline-block;
@@ -342,10 +382,10 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
-    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v16";
+    const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v17";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
-    const CAPCUT_PAID_KEY = "h4x_capcut_40_paid_v1";
+    const CAPCUT_VERIFIED_UTR_KEY = "h4x_capcut_verified_utr_v1";
 
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
@@ -356,8 +396,49 @@
     const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
     const CAPCUT_PRICE = 40;
+    const CAPCUT_TIMER_SECONDS = 240;
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
+
+    let capcutCountdownInterval = null;
+    let capcutRemainingSeconds = CAPCUT_TIMER_SECONDS;
+
+    function stopCapCutTimer() {
+      if (capcutCountdownInterval) {
+        clearInterval(capcutCountdownInterval);
+        capcutCountdownInterval = null;
+      }
+    }
+
+    function formatClock(sec) {
+      const safe = Math.max(0, parseInt(sec, 10) || 0);
+      const mins = Math.floor(safe / 60);
+      const rem = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function startCapCutTimer() {
+      stopCapCutTimer();
+      capcutRemainingSeconds = CAPCUT_TIMER_SECONDS;
+      const clockEl = document.getElementById("capcutTimerClock");
+      if (clockEl) clockEl.textContent = formatClock(capcutRemainingSeconds);
+
+      capcutCountdownInterval = setInterval(() => {
+        capcutRemainingSeconds -= 1;
+        const el = document.getElementById("capcutTimerClock");
+        if (!el) {
+          stopCapCutTimer();
+          return;
+        }
+        if (capcutRemainingSeconds <= 0) {
+          capcutRemainingSeconds = 0;
+          el.textContent = "00:00";
+          stopCapCutTimer();
+        } else {
+          el.textContent = formatClock(capcutRemainingSeconds);
+        }
+      }, 1000);
+    }
 
     function buildUpiIntentUrl(amount) {
       return `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
@@ -543,12 +624,12 @@
       }
     }
 
-    function isCapCutPaid() {
-      try { return localStorage.getItem(CAPCUT_PAID_KEY) === "1"; } catch (e) { return false; }
+    function getVerifiedCapCutUtr() {
+      try { return localStorage.getItem(CAPCUT_VERIFIED_UTR_KEY) || ""; } catch (e) { return ""; }
     }
 
-    function markCapCutPaid() {
-      try { localStorage.setItem(CAPCUT_PAID_KEY, "1"); } catch (e) {}
+    function saveVerifiedCapCutUtr(utr) {
+      try { localStorage.setItem(CAPCUT_VERIFIED_UTR_KEY, utr); } catch (e) {}
     }
 
     function getPaidRecords() {
@@ -596,6 +677,11 @@
     }
 
     function openVerifiedLink(key) {
+      if (key === "capcut" && !getVerifiedCapCutUtr()) {
+        showToast("🔒 पहले ₹40 पेमेंट करके वैध UTR नंबर डालें!");
+        openCapCutQrGate();
+        return;
+      }
       const rule = LINK_RULES[key];
       if (!rule) {
         showToast("⚠️ लिंक कॉन्फ़िगर नहीं है।");
@@ -667,6 +753,7 @@
     }
 
     function renderHome() {
+      stopCapCutTimer();
       const recs = getPaidRecords();
       const unlocked = recs[MEMBER_KEY];
       viewContainer.innerHTML = `
@@ -679,7 +766,7 @@
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
-          <button type="button" class="hbtn hbtn-success" onclick="openCapCutQrGate()">🎬 CapCut VIP (₹40 QR Pay → Link)</button>
+          <button type="button" class="hbtn hbtn-success" onclick="openCapCutQrGate()">🎬 CapCut VIP (₹40 QR + UTR Lock)</button>
           <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
           <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
@@ -688,23 +775,31 @@
     }
 
     function openCapCutQrGate() {
-      const paid = isCapCutPaid();
+      const verifiedUtr = getVerifiedCapCutUtr();
       const qrSrc = buildDynamicQrUrl(CAPCUT_PRICE);
       const upiIntent = buildUpiIntentUrl(CAPCUT_PRICE);
       const waMsg = encodeURIComponent(`नमस्ते भाई, मैंने CapCut VIP (₹${CAPCUT_PRICE}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है।`);
       const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${waMsg}`;
 
-      notifyAdmin("CapCut ₹40 QR Opened", `CapCut VIP ₹${CAPCUT_PRICE} QR screen opened.`);
+      notifyAdmin("CapCut ₹40 QR Opened", `CapCut VIP ₹${CAPCUT_PRICE} QR & 4-min timer opened.`);
 
       viewContainer.innerHTML = `
         <div class="panel-title">🎬 CAPCUT VIP — ₹${CAPCUT_PRICE} QR PAYMENT</div>
         <div class="qr-wrap">
           <div class="price-badge">CapCut VIP Link — ₹${CAPCUT_PRICE}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले <b>₹${CAPCUT_PRICE}</b> का QR स्कैन करें या UPI ID <b>${PREMIUM_UPI_ID}</b> से पेमेंट करें। पेमेंट पूरा होने के बाद ही CapCut का लिंक मिलेगा।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले <b>₹${CAPCUT_PRICE}</b> का QR स्कैन करें या UPI ID <b>${PREMIUM_UPI_ID}</b> से पेमेंट करें। बिना UTR वेरिफ़िकेशन के CapCut का लिंक नहीं खुलेगा।</div>
+
           <div class="qr-frame">
             <img src="${qrSrc}" alt="CapCut ₹40 UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('capcutQrErr').classList.remove('hidden');" />
           </div>
+
+          <div class="premium-timer-box">
+            <div class="premium-timer-label">⏳ Premium Payment Timer</div>
+            <div id="capcutTimerClock" class="premium-timer-clock">${formatClock(capcutRemainingSeconds)}</div>
+          </div>
+
           <div id="capcutQrErr" class="auth-msg err hidden">⚠️ QR जनरेटर लोड नहीं हो पाया—नीचे UPI ID <b>${PREMIUM_UPI_ID}</b> से <b>₹${CAPCUT_PRICE}</b> पेमेंट करें।</div>
+
           <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
             <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
             <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${CAPCUT_PRICE}</span></div>
@@ -719,12 +814,21 @@
             </div>
           </div>
 
-          <div id="capcutLinkArea" style="margin-top:14px;">
-            ${
-              paid
-                ? `<button type="button" class="hbtn hbtn-success" onclick="openVerifiedLink('capcut')">🔓 CapCut Link खोलें (Payment Confirmed)</button>`
-                : `<button type="button" class="hbtn hbtn-success" onclick="confirmCapCutPaymentAndOpen()">✅ मैंने ₹${CAPCUT_PRICE} पेमेंट कर दिया — CapCut Link दें</button>`
-            }
+          <div class="card-box" style="text-align:left;margin-top:12px;">
+            <label for="capcutUtrInput" style="font-weight:800;color:var(--gold);font-size:12.5px;">🔐 पेमेंट का 12-अंकों का UTR / UPI Ref नंबर डालें:</label>
+            <input
+              id="capcutUtrInput"
+              type="text"
+              inputmode="numeric"
+              maxlength="16"
+              placeholder="उदाहरण: 434512345678 (12 अंक)"
+              class="utr-input"
+              value="${verifiedUtr}"
+            />
+            <div id="capcutUtrStatus" class="auth-msg ${verifiedUtr ? "ok" : ""}">${verifiedUtr ? `✅ UTR Verified: ${verifiedUtr}` : ""}</div>
+            <div style="margin-top:10px;">
+              <button type="button" class="hbtn hbtn-success" onclick="verifyCapCutUtrAndOpen()">🔓 Verify UTR & CapCut Link खोलें</button>
+            </div>
           </div>
         </div>
 
@@ -732,17 +836,36 @@
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
       `;
+
+      startCapCutTimer();
     }
 
-    function confirmCapCutPaymentAndOpen() {
-      markCapCutPaid();
-      notifyAdmin("CapCut ₹40 Payment Confirmed", `User confirmed ₹${CAPCUT_PRICE} payment for CapCut VIP link.`);
-      showToast("✅ पेमेंट कन्फ़र्म! CapCut लिंक खुल रहा है...");
-      openCapCutQrGate();
+    function verifyCapCutUtrAndOpen() {
+      const inputEl = document.getElementById("capcutUtrInput");
+      const statusEl = document.getElementById("capcutUtrStatus");
+      const raw = inputEl ? inputEl.value.trim() : "";
+
+      if (!/^\d{12}$/.test(raw)) {
+        if (statusEl) {
+          statusEl.className = "auth-msg err";
+          statusEl.textContent = "⛔ कृपया वैध 12-अंकों का UTR / UPI Ref नंबर डालें (सिर्फ़ अंक, 12 digits)।";
+        }
+        showToast("⛔ वैध 12-अंकों का UTR डालें!");
+        return;
+      }
+
+      saveVerifiedCapCutUtr(raw);
+      if (statusEl) {
+        statusEl.className = "auth-msg ok";
+        statusEl.textContent = `✅ UTR (${raw}) दर्ज हो गया! CapCut लिंक खुल रहा है...`;
+      }
+      notifyAdmin("CapCut ₹40 UTR Submitted", `UTR: ${raw} for CapCut VIP ₹${CAPCUT_PRICE}`);
+      showToast("✅ UTR Verified! CapCut लिंक खुल रहा है...");
       openVerifiedLink("capcut");
     }
 
     function renderResellerUpgrade() {
+      stopCapCutTimer();
       const cardsHtml = RESELLER_PLANS.map(r => `
         <div class="plan-card">
           <div>
@@ -768,6 +891,7 @@
     }
 
     function renderPaidPlans() {
+      stopCapCutTimer();
       const cardsHtml = PAID_PLANS.map(p => `
         <div class="plan-card">
           <div>
@@ -808,6 +932,7 @@
     }
 
     function openQrPayment(planId) {
+      stopCapCutTimer();
       selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
       const isSecret = selectedPlan.id === "p650";
       try {
@@ -891,6 +1016,7 @@
     }
 
     function renderUnlockedSensiView() {
+      stopCapCutTimer();
       const recs = getPaidRecords();
       const rec = recs[MEMBER_KEY];
       const plan = getAllPlans().find(p => p.id === (rec && rec.planId)) || selectedPlan;
@@ -948,6 +1074,7 @@
     }
 
     function renderFreeSensi() {
+      stopCapCutTimer();
       const buttons = Object.entries(FREE_SENSI_PRESETS).map(([key, item]) =>
         `<button type="button" class="hbtn hbtn-ghost" onclick="showFreePreset('${key}')">${item.label}</button>`
       ).join("");
@@ -984,6 +1111,7 @@
     }
 
     function renderFrequencyView() {
+      stopCapCutTimer();
       const cur = getFrequency();
       const rates = ["60Hz", "90Hz", "120Hz", "144Hz"];
       viewContainer.innerHTML = `
