@@ -142,6 +142,13 @@
       box-shadow: 0 10px 24px rgba(0, 229, 255, 0.25);
     }
 
+    .hbtn-redeem {
+      background: linear-gradient(135deg, #00796b, #00e676);
+      color: #04150c;
+      border: 1px solid rgba(138, 255, 193, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 230, 118, 0.24);
+    }
+
     .hbtn-discount {
       background: rgba(0, 230, 118, 0.14);
       border: 1px solid rgba(0, 230, 118, 0.55);
@@ -248,10 +255,23 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
+    .redeem-card {
+      background: linear-gradient(170deg, rgba(11, 38, 36, 0.97), rgba(7, 15, 24, 0.99));
+      border: 1.5px solid rgba(0, 230, 118, 0.48);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
     .diamond-hero {
       font-size: 21px;
       font-weight: 900;
       color: var(--cyan);
+      margin-top: 6px;
+    }
+
+    .redeem-hero {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green);
       margin-top: 6px;
     }
 
@@ -479,10 +499,10 @@
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "IMPERIAL ROYAL PREMIUM UPI";
     const UPI_PAYEE_NAME = "H4X IMPERIAL VIP";
-    const ADMIN_PHONE_NUMBER = "9135382402";
-    const ADMIN_WHATSAPP_NUMBER = "919135382402";
-    const INSTAGRAM_HANDLE = "@h4x_team555";
-    const INSTAGRAM_URL = "https://www.instagram.com/h4x_team555?cnvx=ejdzbnRuY3hlazF2";
+    const TELEGRAM_HANDLE = "@h4x_team555";
+    const TELEGRAM_URL = "https://t.me/h4x_team555";
+    const INSTAGRAM_HANDLE = "@pritam_here_10";
+    const INSTAGRAM_URL = "https://www.instagram.com/pritam_here_10";
     const WEBSITE_URL = "https://digital-store-nine-orcin.vercel.app/";
     const CAPCUT_PRICE = 40;
     const PAYMENT_TIMER_SECONDS = 240;
@@ -604,9 +624,53 @@
     const LINK_RULES = {
       capcut: { url: CAPCUT_URL, hosts: ["t.me", "telegram.me"], label: "CapCut VIP Link" },
       tracker: { url: EXTRA_APK_URL, hosts: ["t.me", "telegram.me"], label: "Tracker Elite Link" },
+      telegram: { url: TELEGRAM_URL, hosts: ["t.me", "telegram.me"], label: "Telegram Link" },
       insta: { url: INSTAGRAM_URL, hosts: ["www.instagram.com", "instagram.com"], label: "Instagram Link" },
       store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" }
     };
+
+    const REDEEM_CODE_PLANS = [
+      {
+        id: "rc100",
+        price: 100,
+        redeemValue: 200,
+        isRedeemCode: true,
+        badge: "2X VALUE",
+        title: "₹100 Deposit → ₹200 Redeem Code",
+        desc: "₹100 डिपॉजिट करने पर ₹200 का रिडीम कोड वैल्यू मिलेगा।",
+        bonus: "Redeem Code Value: ₹200 (2X Double)"
+      },
+      {
+        id: "rc200",
+        price: 200,
+        redeemValue: 400,
+        isRedeemCode: true,
+        badge: "2X VALUE",
+        title: "₹200 Deposit → ₹400 Redeem Code",
+        desc: "₹200 डिपॉजिट करने पर ₹400 का रिडीम कोड वैल्यू मिलेगा।",
+        bonus: "Redeem Code Value: ₹400 (2X Double)"
+      },
+      {
+        id: "rc300",
+        price: 300,
+        redeemValue: 600,
+        isRedeemCode: true,
+        badge: "2X VALUE",
+        title: "₹300 Deposit → ₹600 Redeem Code",
+        desc: "₹300 डिपॉजिट करने पर ₹600 का रिडीम कोड वैल्यू मिलेगा।",
+        bonus: "Redeem Code Value: ₹600 (2X Double)"
+      },
+      {
+        id: "rc400",
+        price: 400,
+        redeemValue: 800,
+        isRedeemCode: true,
+        badge: "2X VALUE",
+        title: "₹400 Deposit → ₹800 Redeem Code",
+        desc: "₹400 डिपॉजिट करने पर ₹800 का रिडीम कोड वैल्यू मिलेगा।",
+        bonus: "Redeem Code Value: ₹800 (2X Double)"
+      }
+    ];
 
     function getDiamondPlans() {
       const monthlyPrice = monthlyDiscountApplied ? 399 : 499;
@@ -776,7 +840,7 @@
     };
 
     function getAllPlans() {
-      return [...getDiamondPlans(), ...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
+      return [...REDEEM_CODE_PLANS, ...getDiamondPlans(), ...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
     }
 
     const MEMBER_KEY = "guest_imperial";
@@ -831,6 +895,7 @@
         planId: plan.id,
         title: plan.title,
         price: plan.price,
+        redeemValue: plan.redeemValue || 0,
         utr: utr,
         ffUid: ffUid,
         ffNickname: ffNickname,
@@ -908,12 +973,6 @@
       window.open(check.href, "_blank", "noopener,noreferrer");
     }
 
-    function getWhatsAppContactUrl(plan, ffUid = "", ffNickname = "") {
-      const uidPart = ffUid ? ` (FF UID: ${ffUid}${ffNickname ? `, Nickname: ${ffNickname}` : ""})` : "";
-      const msg = encodeURIComponent(`नमस्ते भाई, मैंने ${plan.title}${uidPart} (₹${plan.price}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है। कृपया Unlock Key दें।`);
-      return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`;
-    }
-
     function notifyAdmin(subject, details) {
       if (!NOTIFY_WEBHOOK_URL) return;
       try {
@@ -964,8 +1023,9 @@
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Redeem Code (2X Double Value), Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
+          <button type="button" class="hbtn hbtn-redeem" onclick="renderRedeemCodes()">🎟️ Redeem Code 2X Value (₹100→₹200 • ₹200→₹400 • ₹300→₹600 • ₹400→₹800)</button>
           <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • QR + UTR + Key)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
@@ -975,8 +1035,36 @@
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
           <button type="button" class="hbtn hbtn-success" onclick="openCapCutQrGate()">🎬 CapCut VIP (₹40 QR + UTR + Key)</button>
           <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
-          <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Follow Instagram (${INSTAGRAM_HANDLE})</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
+          <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
+        </div>
+      `;
+    }
+
+    function renderRedeemCodes() {
+      stopPaymentTimer();
+      const cardsHtml = REDEEM_CODE_PLANS.map(rc => `
+        <div class="plan-card redeem-card">
+          <div>
+            <div class="plan-top">
+              <span class="plan-price">Deposit ₹${rc.price}</span>
+              <span class="plan-tag" style="background:rgba(0,230,118,0.16);color:var(--green);border-color:rgba(0,230,118,0.45);">${rc.badge}</span>
+            </div>
+            <div class="redeem-hero">Value ₹${rc.redeemValue} 🎟️</div>
+            <div class="diamond-bonus">Deposit ₹${rc.price} → Get ₹${rc.redeemValue} Value</div>
+            <div class="plan-desc">${rc.desc}</div>
+          </div>
+          <button type="button" class="hbtn hbtn-redeem" onclick="openQrPayment('${rc.id}')">🎟️ Deposit ₹${rc.price} → Get ₹${rc.redeemValue}</button>
+        </div>
+      `).join("");
+
+      viewContainer.innerHTML = `
+        <div class="panel-title">🎟️ REDEEM CODE — 2X DOUBLE VALUE</div>
+        <div class="panel-sub">जितना डिपॉजिट करेंगे, उसका <b>दोगुना (2X)</b> रिडीम कोड वैल्यू मिलेगा—<b>₹100 → ₹200</b>, <b>₹200 → ₹400</b>, <b>₹300 → ₹600</b> और <b>₹400 → ₹800</b>।</div>
+        <div class="plan-grid">${cardsHtml}</div>
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
       `;
     }
@@ -1118,8 +1206,6 @@
       const session = getVerifiedCapCutSession();
       const qrSrc = buildDynamicQrUrl(CAPCUT_PRICE);
       const upiIntent = buildUpiIntentUrl(CAPCUT_PRICE);
-      const waMsg = encodeURIComponent(`नमस्ते भाई, मैंने CapCut VIP (₹${CAPCUT_PRICE}) के लिए पेमेंट (${PREMIUM_UPI_ID}) कर दिया है। कृपया Unlock Key दें।`);
-      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${waMsg}`;
 
       notifyAdmin("CapCut ₹40 QR Opened", `CapCut VIP ₹${CAPCUT_PRICE} QR & 4-min timer opened.`);
 
@@ -1143,14 +1229,15 @@
           <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
             <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
             <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${CAPCUT_PRICE}</span></div>
-            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
+            <div><b>Telegram:</b> <span style="color:var(--cyan);font-weight:900;">${TELEGRAM_HANDLE}</span></div>
+            <div><b>Instagram:</b> <span style="color:var(--rose);font-weight:900;">${INSTAGRAM_HANDLE}</span></div>
             <div class="grid-2" style="margin-top:10px;">
               <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy UPI (${PREMIUM_UPI_ID})</button>
               <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Pay ₹${CAPCUT_PRICE} in UPI App</a>
             </div>
             <div class="grid-2" style="margin-top:8px;">
-              <a class="hbtn hbtn-ghost" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
-              <a class="hbtn hbtn-ghost" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
+              <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
+              <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
             </div>
           </div>
 
@@ -1166,7 +1253,7 @@
               value="${session ? session.utr : ""}"
             />
 
-            <label for="capcutUnlockKeyInput" style="display:block;margin-top:10px;font-weight:800;color:var(--cyan);font-size:12.5px;">🔑 Admin Unlock Key (पेमेंट के बाद WhatsApp से लें):</label>
+            <label for="capcutUnlockKeyInput" style="display:block;margin-top:10px;font-weight:800;color:var(--cyan);font-size:12.5px;">🔑 Admin Unlock Key (पेमेंट के बाद Telegram/Instagram से लें):</label>
             <input
               id="capcutUnlockKeyInput"
               type="text"
@@ -1209,7 +1296,7 @@
       if (keyVal !== CAPCUT_UNLOCK_KEY) {
         if (statusEl) {
           statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ गलत Unlock Key! पहले ₹40 पेमेंट करें और WhatsApp (" + ADMIN_PHONE_NUMBER + ") से सही Unlock Key लें।";
+          statusEl.textContent = "⛔ गलत Unlock Key! पहले ₹40 पेमेंट करें और Telegram (" + TELEGRAM_HANDLE + ") या Instagram (" + INSTAGRAM_HANDLE + ") से सही Unlock Key लें।";
         }
         showToast("⛔ सही Unlock Key डालें!");
         return;
@@ -1243,7 +1330,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">🚀 RESELLER UPGRADE</div>
-        <div class="panel-sub">अपना Reseller लेवल चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR, 4 मिनट का टाइमर और UTR + Key वेरिफ़िकेशन उपलब्ध है। संपर्क नंबर: <b>${ADMIN_PHONE_NUMBER}</b>।</div>
+        <div class="panel-sub">अपना Reseller लेवल चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR, 4 मिनट का टाइमर और UTR + Key वेरिफ़िकेशन उपलब्ध है। संपर्क: <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b>।</div>
         <div class="plan-grid">${cardsHtml}</div>
         <div style="margin-top:14px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
@@ -1296,6 +1383,7 @@
       selectedPlan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
       const isSecret = selectedPlan.id === "p650";
       const isDiamond = Boolean(selectedPlan.hero);
+      const isRedeem = Boolean(selectedPlan.isRedeemCode);
       const profile = getFfPlayerProfile();
       const existingRec = getPaidRecords()[MEMBER_KEY];
       const alreadyUnlockedThis = existingRec && existingRec.planId === selectedPlan.id;
@@ -1306,11 +1394,11 @@
         const cnt = parseInt(localStorage.getItem(PAID_CLICK_COUNT_KEY) || "0", 10) + 1;
         localStorage.setItem(PAID_CLICK_COUNT_KEY, String(cnt));
       } catch (e) {}
-      notifyAdmin("Plan Selected", `Plan: ${selectedPlan.title} (₹${selectedPlan.price}), UID: ${defaultUid || "N/A"}, Nickname: ${defaultNick || "N/A"}`);
+      notifyAdmin("Plan Selected", `Plan: ${selectedPlan.title} (Deposit ₹${selectedPlan.price}${selectedPlan.redeemValue ? `, Redeem Value ₹${selectedPlan.redeemValue}` : ""}), UID: ${defaultUid || "N/A"}, Nickname: ${defaultNick || "N/A"}`);
 
       const upiIntent = buildUpiIntentUrl(selectedPlan.price);
       const qrSrc = buildDynamicQrUrl(selectedPlan.price);
-      const waUrl = getWhatsAppContactUrl(selectedPlan, defaultUid, defaultNick);
+      const backFn = isRedeem ? "renderRedeemCodes()" : (isDiamond ? "renderDiamondTopUp()" : "renderPaidPlans()");
 
       viewContainer.innerHTML = `
         ${isDiamond && (defaultNick || defaultUid) ? `
@@ -1323,10 +1411,10 @@
           </div>
         ` : ""}
 
-        <div class="panel-title">${isDiamond ? "💎 FREE FIRE TOP-UP / PASS / MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
+        <div class="panel-title">${isRedeem ? `🎟️ REDEEM CODE DEPOSIT (₹${selectedPlan.price} → ₹${selectedPlan.redeemValue} VALUE)` : (isDiamond ? "💎 FREE FIRE TOP-UP / PASS / MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT"))}</div>
         <div class="qr-wrap">
-          <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
+          <div class="price-badge">${selectedPlan.title} — Deposit ₹${selectedPlan.price}</div>
+          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> पर <b>₹${selectedPlan.price}</b> डिपॉजिट करें${isRedeem ? `—आपको <b>₹${selectedPlan.redeemValue}</b> की रिडीम कोड वैल्यू मिलेगी` : ""}। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
 
           <div class="qr-frame">
             <img src="${qrSrc}" alt="Auto Generated UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
@@ -1341,17 +1429,19 @@
 
           <div class="card-box" style="text-align:left;border-color:rgba(255,213,79,0.55);">
             <div><b>${PREMIUM_UPI_LABEL}:</b> <span style="color:var(--gold);font-weight:900;">${PREMIUM_UPI_ID}</span></div>
-            <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
+            <div><b>Deposit Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${selectedPlan.price}</span></div>
+            ${selectedPlan.redeemValue ? `<div><b>Redeem Code Value:</b> <span style="color:var(--green);font-weight:900;">₹${selectedPlan.redeemValue} (2X Double)</span></div>` : ""}
             ${selectedPlan.bonus ? `<div><b>Pack Bonus:</b> <span style="color:var(--green);font-weight:900;">${selectedPlan.bonus}</span></div>` : ""}
-            <div><b>संपर्क नंबर (WhatsApp & Call):</b> <span style="color:var(--green);font-weight:900;">${ADMIN_PHONE_NUMBER}</span></div>
-            <div class="panel-sub" style="margin:6px 0 8px;color:#dbe4f5;font-size:12px;">पहले <b>₹${selectedPlan.price}</b> पेमेंट पूरा करें और <b>${ADMIN_PHONE_NUMBER}</b> (WhatsApp) पर UTR भेजकर Unlock Key लें।</div>
+            <div><b>Telegram ID:</b> <span style="color:var(--cyan);font-weight:900;">${TELEGRAM_HANDLE}</span></div>
+            <div><b>Instagram ID:</b> <span style="color:var(--rose);font-weight:900;">${INSTAGRAM_HANDLE}</span></div>
+            <div class="panel-sub" style="margin:6px 0 8px;color:#dbe4f5;font-size:12px;">पहले <b>₹${selectedPlan.price}</b> पेमेंट पूरा करें और <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b> पर UTR भेजकर Unlock Key लें।</div>
             <div class="grid-2" style="margin-top:10px;">
               <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy Premium UPI</button>
               <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Open Premium UPI App</a>
             </div>
             <div class="grid-2" style="margin-top:8px;">
-              <a class="hbtn hbtn-success" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WhatsApp (${ADMIN_PHONE_NUMBER})</a>
-              <a class="hbtn hbtn-primary" href="tel:${ADMIN_PHONE_NUMBER}">📞 कॉल करें (${ADMIN_PHONE_NUMBER})</a>
+              <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
+              <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
             </div>
           </div>
 
@@ -1390,7 +1480,7 @@
               value="${alreadyUnlockedThis ? existingRec.utr : ""}"
             />
 
-            <label for="planUnlockKeyInput" style="display:block;margin-top:10px;font-weight:800;color:var(--cyan);font-size:12.5px;">🔑 Admin Unlock Key (पेमेंट के बाद WhatsApp से लें):</label>
+            <label for="planUnlockKeyInput" style="display:block;margin-top:10px;font-weight:800;color:var(--cyan);font-size:12.5px;">🔑 Admin Unlock Key (पेमेंट के बाद Telegram/Instagram से लें):</label>
             <input
               id="planUnlockKeyInput"
               type="text"
@@ -1407,7 +1497,7 @@
         </div>
 
         <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="hbtn hbtn-ghost" onclick="${isDiamond ? "renderDiamondTopUp()" : "renderPaidPlans()"}">↩️ प्लान बदलें</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="${backFn}">↩️ प्लान बदलें</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
         </div>
       `;
@@ -1446,7 +1536,7 @@
       if (keyVal !== PLAN_UNLOCK_KEY) {
         if (statusEl) {
           statusEl.className = "auth-msg err";
-          statusEl.textContent = "⛔ गलत Unlock Key! पहले ₹" + selectedPlan.price + " पेमेंट करें और WhatsApp (" + ADMIN_PHONE_NUMBER + ") से सही Unlock Key लें।";
+          statusEl.textContent = "⛔ गलत Unlock Key! पहले ₹" + selectedPlan.price + " पेमेंट करें और Telegram (" + TELEGRAM_HANDLE + ") या Instagram (" + INSTAGRAM_HANDLE + ") से सही Unlock Key लें।";
         }
         showToast("⛔ सही Unlock Key डालें!");
         return;
@@ -1463,7 +1553,7 @@
         statusEl.className = "auth-msg ok";
         statusEl.textContent = `✅ UTR (${utrVal}) और Unlock Key मान्य! खुल रहा है...`;
       }
-      notifyAdmin("Plan UTR + Key Verified", `Plan: ${selectedPlan.title} (₹${selectedPlan.price}), UID: ${uidVal || "N/A"}, Nickname: ${resolvedNick || "N/A"}, UTR: ${utrVal}`);
+      notifyAdmin("Plan UTR + Key Verified", `Plan: ${selectedPlan.title} (Deposit ₹${selectedPlan.price}${selectedPlan.redeemValue ? `, Redeem Value ₹${selectedPlan.redeemValue}` : ""}), UID: ${uidVal || "N/A"}, Nickname: ${resolvedNick || "N/A"}, UTR: ${utrVal}`);
       showToast("✅ Verified! खुल रहा है...");
       renderUnlockedSensiView();
     }
@@ -1517,6 +1607,28 @@
       }
 
       const plan = getAllPlans().find(p => p.id === rec.planId) || selectedPlan;
+
+      if (plan.isRedeemCode) {
+        const val = plan.redeemValue || (plan.price * 2);
+        const redeemSummary =
+          `🎟️ REDEEM CODE UNLOCKED (2X VALUE)\n` +
+          `━━━━━━━━━━━━━━━━━━━━━━\n` +
+          `Deposit Paid : ₹${plan.price}\n` +
+          `Redeem Value : ₹${val} (2X Double)\n` +
+          `Verified UTR : ${rec.utr}\n` +
+          `Status       : Verified & Active`;
+
+        viewContainer.innerHTML = `
+          <div class="panel-title">🎟️ REDEEM CODE UNLOCKED — VALUE ₹${val}</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपने <b>₹${plan.price}</b> डिपॉजिट किया है और आपको <b>₹${val}</b> की रिडीम कोड वैल्यू मिल गई है।</div>
+          <div class="sensi-block" id="redeemValueBlock">${redeemSummary}</div>
+          <div class="grid-2" style="margin-top:12px;">
+            <button type="button" class="hbtn hbtn-redeem" onclick="copyText(document.getElementById('redeemValueBlock').innerText)">🎟️ Copy Redeem Details</button>
+            <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">🏠 मेन मेन्यू</button>
+          </div>
+        `;
+        return;
+      }
 
       if (plan.isCustomMediaVault) {
         const sectionsHtml = plan.sections.map(sec => `
