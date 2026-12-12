@@ -189,13 +189,6 @@
       box-shadow: 0 10px 24px rgba(0, 229, 255, 0.25);
     }
 
-    .hbtn-redeem {
-      background: linear-gradient(135deg, #00796b, #00e676);
-      color: #04150c;
-      border: 1px solid rgba(138, 255, 193, 0.75);
-      box-shadow: 0 10px 24px rgba(0, 230, 118, 0.24);
-    }
-
     .hbtn-yaak {
       background: linear-gradient(135deg, #6a1b9a, #e040fb);
       color: #ffffff;
@@ -542,7 +535,6 @@
 ╚═════════════════════════╝</div>
     </div>
 
-    <!-- शुरू में Gmail + Password लॉगिन / नया अकाउंट सेक्शन -->
     <div id="authSection" class="panel">
       <div class="auth-header-row">
         <div id="authHeading" class="panel-title" style="margin-bottom:0;">🔐 GMAIL & PASSWORD LOGIN</div>
@@ -585,7 +577,6 @@
       </form>
     </div>
 
-    <!-- लॉगिन होने के बाद का मुख्य ऐप -->
     <div id="appSection" class="hidden">
       <div class="topbar">
         <div>
@@ -613,15 +604,13 @@
     const OWNER_NAME = "Pritam Singh";
     const WEBSITE_NAME = "ABHI SARKAR";
 
-    // यदि EmailJS इस्तेमाल करना हो तो नीचे अपनी keys डालें; वरना Formspree इस्तेमाल होगा
     const EMAILJS_PUBLIC_KEY = "";
     const EMAILJS_SERVICE_ID = "";
     const EMAILJS_TEMPLATE_ID = "";
-    const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
+    const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/xvkrknqn";
 
     const ACCOUNTS_STORAGE_KEY = "abhi_sarkar_gmail_accounts_v1";
     const ACTIVE_SESSION_KEY = "abhi_sarkar_active_session_v1";
-    const VISIT_NOTIFIED_KEY = "abhi_sarkar_visit_notified_v1";
     const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v19";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
@@ -681,13 +670,15 @@
       }
     }
 
-    async function sendGmailNotification(subject, details) {
+    async function sendGmailNotification(subject, details, actorEmail = "") {
+      const resolvedUserEmail = actorEmail || activeUserEmail || "guest";
       const payload = {
         to_email: ADMIN_ALERT_EMAIL,
         admin_email: ADMIN_ALERT_EMAIL,
         owner_name: OWNER_NAME,
         website_name: WEBSITE_NAME,
-        user_email: activeUserEmail || "guest",
+        event: subject,
+        user_email: resolvedUserEmail,
         details: details,
         time: new Date().toISOString()
       };
@@ -720,7 +711,7 @@
     }
 
     function notifyAdmin(subject, details) {
-      sendGmailNotification(subject, details);
+      return;
     }
 
     function getAllAccounts() {
@@ -813,7 +804,7 @@
       renderHome();
       showToast("✅ लॉगिन हो गया: " + email);
       if (eventLabel) {
-        sendGmailNotification(eventLabel, detailsText);
+        sendGmailNotification(eventLabel, detailsText, email);
       }
     }
 
@@ -828,7 +819,9 @@
       appSection.classList.add("hidden");
       authSection.classList.remove("hidden");
       showToast("लॉगआउट हो गया।");
-      sendGmailNotification("LOGOUT", `यूज़र ने लॉगआउट किया: ${prevEmail}`);
+      if (prevEmail) {
+        sendGmailNotification("LOGOUT", `यूज़र ने लॉगआउट किया: ${prevEmail}`, prevEmail);
+      }
     }
 
     function getMemberStorageKey() {
@@ -2012,13 +2005,6 @@
     }
 
     (function init() {
-      let alreadyNotifiedVisit = false;
-      try { alreadyNotifiedVisit = sessionStorage.getItem(VISIT_NOTIFIED_KEY) === "1"; } catch (e) {}
-      if (!alreadyNotifiedVisit) {
-        try { sessionStorage.setItem(VISIT_NOTIFIED_KEY, "1"); } catch (e) {}
-        sendGmailNotification("WEBSITE VISIT", `कोई नया विज़िटर ${WEBSITE_NAME} वेबसाइट पर आया है।`);
-      }
-
       let savedSession = "";
       try { savedSession = normalizeEmail(sessionStorage.getItem(ACTIVE_SESSION_KEY) || ""); } catch (e) {}
 
