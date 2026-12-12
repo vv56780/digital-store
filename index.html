@@ -156,6 +156,27 @@
       box-shadow: 0 10px 24px rgba(224, 64, 251, 0.25);
     }
 
+    .hbtn-gpay {
+      background: linear-gradient(135deg, #1a73e8, #34a853);
+      color: #ffffff;
+      border: 1px solid rgba(168, 218, 251, 0.75);
+      box-shadow: 0 8px 20px rgba(26, 115, 232, 0.25);
+    }
+
+    .hbtn-phonepe {
+      background: linear-gradient(135deg, #5f259f, #8e44ad);
+      color: #ffffff;
+      border: 1px solid rgba(210, 166, 255, 0.75);
+      box-shadow: 0 8px 20px rgba(95, 37, 159, 0.28);
+    }
+
+    .hbtn-paytm {
+      background: linear-gradient(135deg, #002970, #00baf2);
+      color: #ffffff;
+      border: 1px solid rgba(128, 232, 255, 0.75);
+      box-shadow: 0 8px 20px rgba(0, 186, 242, 0.25);
+    }
+
     .hbtn-discount {
       background: rgba(0, 230, 118, 0.14);
       border: 1px solid rgba(0, 230, 118, 0.55);
@@ -636,12 +657,40 @@
       return false;
     }
 
-    function buildUpiIntentUrl(amount) {
-      return `upi://pay?pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
+    function buildUpiIntentUrl(amount, appScheme = "") {
+      const params = `pa=${encodeURIComponent(PREMIUM_UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
+      if (appScheme === "gpay") {
+        return `tez://upi/pay?${params}`;
+      }
+      if (appScheme === "phonepe") {
+        return `phonepe://pay?${params}`;
+      }
+      if (appScheme === "paytm") {
+        return `paytmmp://pay?${params}`;
+      }
+      return `upi://pay?${params}`;
+    }
+
+    function renderPaymentAppsGrid(amount) {
+      const gpayUrl = buildUpiIntentUrl(amount, "gpay");
+      const phonepeUrl = buildUpiIntentUrl(amount, "phonepe");
+      const paytmUrl = buildUpiIntentUrl(amount, "paytm");
+      const anyUpiUrl = buildUpiIntentUrl(amount, "");
+
+      return `
+        <div class="grid-2" style="margin-top:10px;">
+          <a class="hbtn hbtn-gpay" href="${gpayUrl}">🟦 Pay with Google Pay</a>
+          <a class="hbtn hbtn-phonepe" href="${phonepeUrl}">🟪 Pay with PhonePe</a>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <a class="hbtn hbtn-paytm" href="${paytmUrl}">🔵 Pay with Paytm</a>
+          <a class="hbtn hbtn-gold" href="${anyUpiUrl}">⚡ Open Any UPI App</a>
+        </div>
+      `;
     }
 
     function buildDynamicQrUrl(amount) {
-      const upiData = buildUpiIntentUrl(amount);
+      const upiData = buildUpiIntentUrl(amount, "");
       return `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upiData)}`;
     }
 
@@ -1089,7 +1138,7 @@
           <div style="font-size:15px;font-weight:900;color:var(--gold);margin-bottom:6px;">📌 CARDING प्रोसेस कैसे काम करता है?</div>
           <ul class="feature-list" style="margin-bottom:0;">
             <li><b>1. पैक चुनें:</b> ₹300 (₹2500 वैल्यू), ₹500 (₹5000 वैल्यू) या ₹600 (₹7500 वैल्यू) में से अपना पैक चुनें।</li>
-            <li><b>2. QR / UPI पेमेंट:</b> UPI ID <b>${PREMIUM_UPI_ID}</b> पर पेमेंट करें और 12-अंकों का UTR नोट रखें।</li>
+            <li><b>2. QR / UPI पेमेंट:</b> Google Pay, PhonePe, Paytm या QR से UPI ID <b>${PREMIUM_UPI_ID}</b> पर पेमेंट करें और 12-अंकों का UTR नोट रखें।</li>
             <li><b>3. अनलॉक करें:</b> UTR और Admin Unlock Key डालकर अपना ₹2500 / ₹5000 / ₹7500 वैल्यू पैक अनलॉक करें (सहायता के लिए <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b>)।</li>
           </ul>
         </div>
@@ -1247,7 +1296,6 @@
     function openCapCutQrGate() {
       const session = getVerifiedCapCutSession();
       const qrSrc = buildDynamicQrUrl(CAPCUT_PRICE);
-      const upiIntent = buildUpiIntentUrl(CAPCUT_PRICE);
 
       notifyAdmin("CapCut ₹40 QR Opened", `CapCut VIP ₹${CAPCUT_PRICE} QR & 4-min timer opened.`);
 
@@ -1255,7 +1303,7 @@
         <div class="panel-title">🎬 CAPCUT VIP — ₹${CAPCUT_PRICE} QR PAYMENT</div>
         <div class="qr-wrap">
           <div class="price-badge">CapCut VIP Link — ₹${CAPCUT_PRICE}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले <b>₹${CAPCUT_PRICE}</b> का QR स्कैन करें या UPI ID <b>${PREMIUM_UPI_ID}</b> से पेमेंट करें। बिना वैध UTR और Admin Unlock Key के लिंक नहीं खुलेगा।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले <b>₹${CAPCUT_PRICE}</b> का QR स्कैन करें या Google Pay, PhonePe, Paytm या UPI ID <b>${PREMIUM_UPI_ID}</b> से पेमेंट करें। बिना वैध UTR और Admin Unlock Key के लिंक नहीं खुलेगा।</div>
 
           <div class="qr-frame">
             <img src="${qrSrc}" alt="CapCut ₹40 UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('capcutQrErr').classList.remove('hidden');" />
@@ -1273,10 +1321,10 @@
             <div><b>Pay Amount:</b> <span style="color:var(--cyan);font-weight:900;">₹${CAPCUT_PRICE}</span></div>
             <div><b>Telegram:</b> <span style="color:var(--cyan);font-weight:900;">${TELEGRAM_HANDLE}</span></div>
             <div><b>Instagram:</b> <span style="color:var(--rose);font-weight:900;">${INSTAGRAM_HANDLE}</span></div>
-            <div class="grid-2" style="margin-top:10px;">
+            <div style="margin-top:10px;">
               <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy UPI (${PREMIUM_UPI_ID})</button>
-              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Pay ₹${CAPCUT_PRICE} in UPI App</a>
             </div>
+            ${renderPaymentAppsGrid(CAPCUT_PRICE)}
             <div class="grid-2" style="margin-top:8px;">
               <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
               <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
@@ -1372,7 +1420,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">🚀 RESELLER UPGRADE</div>
-        <div class="panel-sub">अपना Reseller लेवल चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR, 4 मिनट का टाइमर और UTR + Key वेरिफ़िकेशन उपलब्ध है। संपर्क: <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b>।</div>
+        <div class="panel-sub">अपना Reseller लेवल चुनें—Google Pay, PhonePe, Paytm या QR से UPI ID <b>${PREMIUM_UPI_ID}</b> पर पेमेंट, 4 मिनट का टाइमर और UTR + Key वेरिफ़िकेशन उपलब्ध है। संपर्क: <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b>।</div>
         <div class="plan-grid">${cardsHtml}</div>
         <div style="margin-top:14px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
@@ -1400,7 +1448,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">प्लान चुनें—UPI ID <b>${PREMIUM_UPI_ID}</b> के लिए QR, 4 मिनट का टाइमर और वैध UTR + Key वेरिफ़िकेशन के बाद कंटेंट अनलॉक होगा।</div>
+        <div class="panel-sub">प्लान चुनें—Google Pay, PhonePe, Paytm या QR से UPI ID <b>${PREMIUM_UPI_ID}</b> पर पेमेंट, 4 मिनट का टाइमर और वैध UTR + Key वेरिफ़िकेशन के बाद कंटेंट अनलॉक होगा।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
@@ -1438,7 +1486,6 @@
       } catch (e) {}
       notifyAdmin("Plan Selected", `Plan: ${selectedPlan.title} (Pay ₹${selectedPlan.price}${selectedPlan.redeemValue ? `, Value ₹${selectedPlan.redeemValue}` : ""}), UID: ${defaultUid || "N/A"}, Nickname: ${defaultNick || "N/A"}`);
 
-      const upiIntent = buildUpiIntentUrl(selectedPlan.price);
       const qrSrc = buildDynamicQrUrl(selectedPlan.price);
       const backFn = isRedeem ? "renderCardingSection()" : (isDiamond ? "renderDiamondTopUp()" : "renderPaidPlans()");
 
@@ -1456,7 +1503,7 @@
         <div class="panel-title">${isRedeem ? `🃏 CARDING PACK (₹${selectedPlan.price} → ₹${selectedPlan.redeemValue} VALUE)` : (isDiamond ? "💎 FREE FIRE TOP-UP / PASS / MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT"))}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — Pay ₹${selectedPlan.price}</div>
-          <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (${UPI_PAYEE_NAME}) पर <b>₹${selectedPlan.price}</b> पेमेंट करें${isRedeem ? `—आपको <b>₹${selectedPlan.redeemValue}</b> वैल्यू मिलेगा` : ""}। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
+          <div class="panel-sub" style="margin-bottom:8px;">Google Pay, PhonePe, Paytm या QR से UPI ID <b>${PREMIUM_UPI_ID}</b> (${UPI_PAYEE_NAME}) पर <b>₹${selectedPlan.price}</b> पेमेंट करें${isRedeem ? `—आपको <b>₹${selectedPlan.redeemValue}</b> वैल्यू मिलेगा` : ""}। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
 
           <div class="qr-frame">
             <img src="${qrSrc}" alt="Auto Generated UPI QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrErrBox').classList.remove('hidden');" />
@@ -1478,10 +1525,10 @@
             <div><b>Telegram ID:</b> <span style="color:var(--cyan);font-weight:900;">${TELEGRAM_HANDLE}</span></div>
             <div><b>Instagram ID:</b> <span style="color:var(--rose);font-weight:900;">${INSTAGRAM_HANDLE}</span></div>
             <div class="panel-sub" style="margin:6px 0 8px;color:#dbe4f5;font-size:12px;">पहले <b>₹${selectedPlan.price}</b> पेमेंट पूरा करें और <b>${TELEGRAM_HANDLE}</b> या <b>${INSTAGRAM_HANDLE}</b> पर UTR भेजकर Unlock Key लें।</div>
-            <div class="grid-2" style="margin-top:10px;">
+            <div style="margin-top:10px;">
               <button type="button" class="hbtn hbtn-premium" onclick="copyText('${PREMIUM_UPI_ID}')">👑 Copy Premium UPI</button>
-              <a class="hbtn hbtn-gold" href="${upiIntent}">⚡ Open Premium UPI App</a>
             </div>
+            ${renderPaymentAppsGrid(selectedPlan.price)}
             <div class="grid-2" style="margin-top:8px;">
               <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
               <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
