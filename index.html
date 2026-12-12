@@ -515,10 +515,10 @@
       { id: "d49", price: 49, badge: "LIMITED", hero: "310 💎", bonus: "+59 Bonus", title: "310 Diamonds (+59 Bonus)", desc: "Limited Offer Free Fire UID Top-Up पैक।" },
       { id: "d149_520", price: 149, badge: "BEST VALUE", hero: "520 💎", bonus: "+99 Bonus", title: "520 Diamonds (+99 Bonus)", desc: "Best Value Free Fire UID Top-Up पैक।" },
       { id: "d99", price: 99, badge: "NEW", hero: "1060 💎", bonus: "+106 Bonus", title: "1060 Diamonds (+106 Bonus)", desc: "Special Combo Free Fire UID Top-Up पैक।" },
-      { id: "d112", price: 112, badge: "HOT", hero: "RED 💎", bonus: "+In stock", title: "RED CRIMINAL BUNDLE (+In stock)", desc: "Red Criminal Bundle Special Pack।" },
       { id: "d149_2180", price: 149, badge: "LIMITED", hero: "2180 💎", bonus: "+218 Bonus", title: "2180 Diamonds (+218 Bonus)", desc: "Mega Diamond Pack + Bonus।" },
       { id: "d239", price: 239, badge: "HOT", hero: "5600 💎", bonus: "+560 Bonus", title: "5600 Diamonds (+560 Bonus)", desc: "Super Vault Diamond Pack + Bonus।" },
-      { id: "d12", price: 12, badge: "NEW", hero: "SEASON 1 💎", bonus: "+In stock", title: "SEASON 1 BUNDAL MALE (+In stock)", desc: "Season 1 Bundle Male Permanent Pack।" }
+      { id: "d_weekly_40", price: 40, badge: "WEEKLY", hero: "WEEKLY 💎", bonus: "7 Days Membership", title: "Weekly Membership (₹40)", desc: "Free Fire Weekly Membership Top-Up पैक।" },
+      { id: "d_monthly_299", price: 299, badge: "MONTHLY", hero: "MONTHLY 💎", bonus: "30 Days Membership", title: "Monthly Membership (₹299)", desc: "Free Fire Monthly Membership Top-Up पैक।" }
     ];
 
     const RESELLER_PLANS = [
@@ -849,9 +849,9 @@
       const unlocked = recs[MEMBER_KEY];
       viewContainer.innerHTML = `
         <div class="panel-title">👑 GRAND IMPERIAL MENU</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Diamonds & Memberships, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds Top-Up (₹29 = 100 💎 + Bonus)</button>
+          <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds & Memberships (Weekly ₹40 / Monthly ₹299)</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • QR + UTR + Key)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
@@ -884,8 +884,8 @@
       `).join("");
 
       viewContainer.innerHTML = `
-        <div class="panel-title">💎 FREE FIRE DIAMONDS — INSTANT TOP-UP</div>
-        <div class="panel-sub">अपना डायमंड या बंडल पैक चुनें—<b>₹29 में 100 Diamonds (+29 Bonus)</b>, <b>₹49 में 310 Diamonds (+59 Bonus)</b> और अन्य पैक्स उपलब्ध हैं। अगले स्टेप में Free Fire UID, QR (4-मिनट टाइमर), वैध UTR और Unlock Key से कन्फ़र्मेशन अनलॉक होगा।</div>
+        <div class="panel-title">💎 FREE FIRE DIAMONDS & MEMBERSHIPS</div>
+        <div class="panel-sub">अपना पैक चुनें—<b>₹29 में 100 Diamonds (+29 Bonus)</b>, <b>Weekly Membership ₹40</b> और <b>Monthly Membership ₹299</b> उपलब्ध हैं। अगले स्टेप में Free Fire UID, QR (4-मिनट टाइमर), वैध UTR और Unlock Key से कन्फ़र्मेशन अनलॉक होगा।</div>
         <div class="plan-grid">${cardsHtml}</div>
         <div style="margin-top:14px;">
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
@@ -1089,7 +1089,7 @@
       const waUrl = getWhatsAppContactUrl(selectedPlan, alreadyUnlockedThis ? existingRec.ffUid : "");
 
       viewContainer.innerHTML = `
-        <div class="panel-title">${isDiamond ? "💎 FREE FIRE DIAMOND TOP-UP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
+        <div class="panel-title">${isDiamond ? "💎 FREE FIRE DIAMOND & MEMBERSHIP PAYMENT" : (isSecret ? "🔒 ULTIMATE ₹650 SECRET VAULT PAYMENT" : "👑 AUTO QR & UPI PAYMENT")}</div>
         <div class="qr-wrap">
           <div class="price-badge">${selectedPlan.title} — ₹${selectedPlan.price}</div>
           <div class="panel-sub" style="margin-bottom:8px;">UPI ID <b>${PREMIUM_UPI_ID}</b> (<b>₹${selectedPlan.price}</b>) के लिए QR तैयार है—स्कैन करें या नीचे UPI ऐप बटन दबाएँ। बिना वैध UTR और Unlock Key के अनलॉक नहीं होगा।</div>
@@ -1293,10 +1293,10 @@
       if (plan.hero) {
         viewContainer.innerHTML = `
           <div class="panel-title">💎 TOP-UP ORDER VERIFIED (${plan.hero})</div>
-          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका Diamond Top-Up अनुरोध वेरिफ़ाई हो चुका है।</div>
+          <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका Diamond / Membership Top-Up अनुरोध वेरिफ़ाई हो चुका है।</div>
           <div class="card-box">
             <div><b>Pack:</b> ${plan.title}</div>
-            <div><b>Diamonds / Item:</b> ${plan.hero} (${plan.bonus})</div>
+            <div><b>Diamonds / Membership:</b> ${plan.hero} (${plan.bonus})</div>
             <div><b>Amount Paid:</b> ₹${plan.price}</div>
             <div><b>Free Fire UID:</b> <span style="color:var(--cyan);font-weight:900;">${rec.ffUid || "Not Provided"}</span></div>
             <div><b>UTR Reference:</b> ${rec.utr}</div>
