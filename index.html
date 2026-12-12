@@ -75,6 +75,19 @@
     .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .user-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
 
+    .user-email-pill {
+      background: rgba(255, 213, 79, 0.12);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      color: var(--gold);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .user-vip-badge {
       background: rgba(0, 229, 255, 0.12);
       border: 1px solid rgba(0, 229, 255, 0.3);
@@ -82,6 +95,40 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-weight: 700;
+    }
+
+    .auth-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .side-mode-switch {
+      display: inline-flex;
+      background: #050912;
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-tab-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mode-tab-btn.active {
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      color: #140e00;
     }
 
     .panel {
@@ -140,13 +187,6 @@
       color: #04101c;
       border: 1px solid rgba(128, 242, 255, 0.75);
       box-shadow: 0 10px 24px rgba(0, 229, 255, 0.25);
-    }
-
-    .hbtn-redeem {
-      background: linear-gradient(135deg, #00796b, #00e676);
-      color: #04150c;
-      border: 1px solid rgba(138, 255, 193, 0.75);
-      box-shadow: 0 10px 24px rgba(0, 230, 118, 0.24);
     }
 
     .hbtn-yaak {
@@ -283,12 +323,6 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .redeem-card {
-      background: linear-gradient(170deg, rgba(11, 38, 36, 0.97), rgba(7, 15, 24, 0.99));
-      border: 1.5px solid rgba(0, 230, 118, 0.48);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
     .yaak-card {
       background: linear-gradient(170deg, rgba(42, 14, 64, 0.97), rgba(10, 13, 26, 0.99));
       border: 1.5px solid rgba(224, 64, 251, 0.55);
@@ -299,13 +333,6 @@
       font-size: 21px;
       font-weight: 900;
       color: var(--cyan);
-      margin-top: 6px;
-    }
-
-    .redeem-hero {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--green);
       margin-top: 6px;
     }
 
@@ -501,14 +528,58 @@
 </head>
 <body>
   <div class="wrap">
-    <div id="appSection">
-      <div class="banner-box">
-        <div class="banner-pre">╔═════════════════════════╗
+    <div class="banner-box">
+      <div class="banner-pre">╔═════════════════════════╗
   👑 𝐀𝐁𝐇𝐈 𝐒𝐀𝐑𝐊𝐀𝐑 👑
   ❖ 𝐏𝐑𝐈𝐓𝐀𝐌 𝐒𝐈𝐍𝐆𝐇 ❖
 ╚═════════════════════════╝</div>
+    </div>
+
+    <!-- शुरू में Gmail + Password लॉगिन / नया अकाउंट सेक्शन -->
+    <div id="authSection" class="panel">
+      <div class="auth-header-row">
+        <div id="authHeading" class="panel-title" style="margin-bottom:0;">🔐 GMAIL & PASSWORD LOGIN</div>
+        <div class="side-mode-switch" role="tablist">
+          <button type="button" id="tabLoginBtn" class="mode-tab-btn active" onclick="switchAuthMode('login')">लॉगिन</button>
+          <button type="button" id="tabSignupBtn" class="mode-tab-btn" onclick="switchAuthMode('signup')">नया</button>
+        </div>
       </div>
 
+      <div id="authSubtext" class="panel-sub">
+        अपना <b>Gmail</b> और <b>Password</b> डालें—पहली बार में एक ही क्लिक में लॉगिन हो जाएगा और दोबारा भी उसी Gmail व Password से खुलेगा। नया अकाउंट बनाना हो तो साइड में <b>नया</b> पर क्लिक करें।
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <label for="authGmailInput" style="display:block;font-size:12.5px;font-weight:800;color:var(--gold);">📧 Gmail आईडी:</label>
+        <input
+          id="authGmailInput"
+          type="email"
+          autocomplete="email"
+          placeholder="example@gmail.com"
+          class="utr-input"
+          required
+        />
+
+        <label for="authPasswordInput" style="display:block;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--cyan);">🔑 Password:</label>
+        <input
+          id="authPasswordInput"
+          type="password"
+          autocomplete="current-password"
+          placeholder="अपना पासवर्ड डालें"
+          class="utr-input"
+          required
+        />
+
+        <div id="authMessageBox" class="auth-msg"></div>
+
+        <div style="margin-top:12px;">
+          <button type="submit" id="authSubmitBtn" class="hbtn hbtn-premium">🚀 लॉगिन करें</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- लॉगिन होने के बाद का मुख्य ऐप -->
+    <div id="appSection" class="hidden">
       <div class="topbar">
         <div>
           <div class="brand-title">ABHI SARKAR — PRITAM SINGH</div>
@@ -518,7 +589,9 @@
           </div>
         </div>
         <div class="user-chip">
+          <span id="activeUserEmailChip" class="user-email-pill"></span>
           <span class="user-vip-badge">👑 PRITAM SINGH</span>
+          <button type="button" class="hbtn hbtn-ghost hbtn-sm" style="width:auto;" onclick="logoutCurrentUser()">लॉगआउट</button>
         </div>
       </div>
 
@@ -531,6 +604,8 @@
   <script>
     const NOTIFY_WEBHOOK_URL = "https://formspree.io/f/mvkrkgel";
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
+    const ACCOUNTS_STORAGE_KEY = "abhi_sarkar_gmail_accounts_v1";
+    const ACTIVE_SESSION_KEY = "abhi_sarkar_active_session_v1";
     const PAID_SENSI_STORAGE_KEY = "h4x_royal_paid_sensi_v19";
     const PAID_CLICK_COUNT_KEY = "h4x_paid_click_count_v1";
     const FREQ_STORAGE_KEY = "h4x_royal_frequency_v1";
@@ -554,11 +629,170 @@
     const CAPCUT_UNLOCK_KEY = "H4X40";
     const PLAN_UNLOCK_KEY = "VIPUNLOCK";
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
-    const EXTRA_APK_URL = "https://t.me/join_pannel_shop/72";
 
+    let authMode = "login";
+    let activeUserEmail = "";
     let paymentCountdownInterval = null;
     let paymentRemainingSeconds = PAYMENT_TIMER_SECONDS;
     let monthlyDiscountApplied = false;
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const authHeading = document.getElementById("authHeading");
+    const authSubtext = document.getElementById("authSubtext");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabSignupBtn = document.getElementById("tabSignupBtn");
+    const authGmailInput = document.getElementById("authGmailInput");
+    const authPasswordInput = document.getElementById("authPasswordInput");
+    const authMessageBox = document.getElementById("authMessageBox");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const activeUserEmailChip = document.getElementById("activeUserEmailChip");
+    const userRankBadge = document.getElementById("userRankBadge");
+    const userFreqBadge = document.getElementById("userFreqBadge");
+    const viewContainer = document.getElementById("viewContainer");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2400);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("कॉपी हो गया: " + txt)).catch(() => showToast(txt));
+      } else {
+        showToast(txt);
+      }
+    }
+
+    function getAllAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllAccounts(accounts) {
+      try {
+        localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+      } catch (e) {}
+    }
+
+    function normalizeEmail(email) {
+      return String(email || "").trim().toLowerCase();
+    }
+
+    function setAuthNotice(type, text) {
+      if (!authMessageBox) return;
+      if (!text) {
+        authMessageBox.className = "auth-msg";
+        authMessageBox.textContent = "";
+        return;
+      }
+      authMessageBox.className = `auth-msg ${type}`;
+      authMessageBox.textContent = text;
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode === "signup" ? "signup" : "login";
+      setAuthNotice("", "");
+
+      if (authMode === "signup") {
+        tabLoginBtn.classList.remove("active");
+        tabSignupBtn.classList.add("active");
+        authHeading.textContent = "✨ नया GMAIL & PASSWORD अकाउंट";
+        authSubtext.innerHTML = "यहाँ नया <b>Gmail</b> और <b>Password</b> सेट करें। सेव होने के बाद अगली बार आप इसी Gmail और Password से कभी भी लॉगिन कर सकेंगे।";
+        authSubmitBtn.textContent = "✨ नया अकाउंट बनाएँ और लॉगिन करें";
+      } else {
+        tabSignupBtn.classList.remove("active");
+        tabLoginBtn.classList.add("active");
+        authHeading.textContent = "🔐 GMAIL & PASSWORD LOGIN";
+        authSubtext.innerHTML = "अपना <b>Gmail</b> और <b>Password</b> डालें—पहली बार में एक ही क्लिक में लॉगिन हो जाएगा और दोबारा भी उसी Gmail व Password से खुलेगा। नया अकाउंट बनाना हो तो साइड में <b>नया</b> पर क्लिक करें।";
+        authSubmitBtn.textContent = "🚀 लॉगिन करें";
+      }
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const email = normalizeEmail(authGmailInput ? authGmailInput.value : "");
+      const password = String(authPasswordInput ? authPasswordInput.value : "");
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setAuthNotice("err", "⛔ कृपया एक वैध Gmail आईडी डालें (जैसे naam@gmail.com)।");
+        return;
+      }
+      if (!password || password.length < 1) {
+        setAuthNotice("err", "⛔ कृपया पासवर्ड डालें।");
+        return;
+      }
+
+      const accounts = getAllAccounts();
+      const existing = accounts[email];
+
+      if (authMode === "signup") {
+        accounts[email] = {
+          email: email,
+          password: password,
+          updatedAt: new Date().toISOString()
+        };
+        saveAllAccounts(accounts);
+        completeLogin(email, "✅ नया Gmail व Password सेव हो गया! लॉगिन हो रहा है...");
+        return;
+      }
+
+      // Login mode: पहली बार डालने पर एक ही बार में अकाउंट बनाकर लॉगिन, और दोबारा उसी पासवर्ड से सीधे लॉगिन
+      if (!existing) {
+        accounts[email] = {
+          email: email,
+          password: password,
+          createdAt: new Date().toISOString()
+        };
+        saveAllAccounts(accounts);
+        completeLogin(email, "✅ लॉगिन सफल! आपका Gmail और Password सेव कर लिया गया है।");
+        return;
+      }
+
+      if (existing.password === password) {
+        completeLogin(email, "✅ स्वागत है! उसी Gmail और Password से लॉगिन हो गया।");
+      } else {
+        setAuthNotice("err", "⛔ इस Gmail के लिए पासवर्ड मेल नहीं खा रहा! सही पासवर्ड डालें या नया अकाउंट बनाने के लिए साइड में 'नया' चुनें।");
+      }
+    }
+
+    function completeLogin(email, noticeText) {
+      activeUserEmail = email;
+      try {
+        sessionStorage.setItem(ACTIVE_SESSION_KEY, email);
+      } catch (e) {}
+      setAuthNotice("ok", noticeText || "");
+      authSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
+      if (activeUserEmailChip) activeUserEmailChip.textContent = email;
+      updateHeaderBadges();
+      renderHome();
+      showToast("✅ लॉगिन हो गया: " + email);
+    }
+
+    function logoutCurrentUser() {
+      stopPaymentTimer();
+      activeUserEmail = "";
+      try {
+        sessionStorage.removeItem(ACTIVE_SESSION_KEY);
+      } catch (e) {}
+      if (authPasswordInput) authPasswordInput.value = "";
+      setAuthNotice("", "");
+      switchAuthMode("login");
+      appSection.classList.add("hidden");
+      authSection.classList.remove("hidden");
+      showToast("लॉगआउट हो गया।");
+    }
+
+    function getMemberStorageKey() {
+      return activeUserEmail ? `user_${activeUserEmail}` : "guest_abhi_sarkar";
+    }
 
     function stopPaymentTimer() {
       if (paymentCountdownInterval) {
@@ -696,7 +930,6 @@
 
     const LINK_RULES = {
       capcut: { url: CAPCUT_URL, hosts: ["t.me", "telegram.me"], label: "CapCut VIP Link" },
-      tracker: { url: EXTRA_APK_URL, hosts: ["t.me", "telegram.me"], label: "Tracker Elite Link" },
       telegram: { url: TELEGRAM_URL, hosts: ["t.me", "telegram.me"], label: "Telegram Link" },
       insta: { url: INSTAGRAM_URL, hosts: ["www.instagram.com", "instagram.com"], label: "Instagram Link" },
       store: { url: WEBSITE_URL, hosts: ["digital-store-nine-orcin.vercel.app"], label: "Official Store Link" },
@@ -907,47 +1140,7 @@
       return [...CARDING_PLANS, ...getDiamondPlans(), ...PAID_PLANS, SECRET_PREMIUM_650, ...RESELLER_PLANS];
     }
 
-    const MEMBER_KEY = "guest_abhi_sarkar";
     let selectedPlan = PAID_PLANS[0];
-
-    const userRankBadge = document.getElementById("userRankBadge");
-    const userFreqBadge = document.getElementById("userFreqBadge");
-    const viewContainer = document.getElementById("viewContainer");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2400);
-    }
-
-    function copyText(txt) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast("कॉपी हो गया: " + txt)).catch(() => showToast(txt));
-      } else {
-        showToast(txt);
-      }
-    }
-
-    function getVerifiedCapCutSession() {
-      try {
-        const raw = sessionStorage.getItem(CAPCUT_VERIFIED_SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.utr && parsed.keyMatched) return parsed;
-      } catch (e) {}
-      return null;
-    }
-
-    function saveVerifiedCapCutSession(utr) {
-      try {
-        sessionStorage.setItem(
-          CAPCUT_VERIFIED_SESSION_KEY,
-          JSON.stringify({ utr, keyMatched: true, at: Date.now() })
-        );
-      } catch (e) {}
-    }
 
     function getPaidRecords() {
       try { return JSON.parse(localStorage.getItem(PAID_SENSI_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
@@ -955,7 +1148,7 @@
 
     function savePaidRecord(plan, utr, ffUid = "", ffNickname = "") {
       const recs = getPaidRecords();
-      recs[MEMBER_KEY] = {
+      recs[getMemberStorageKey()] = {
         planId: plan.id,
         title: plan.title,
         price: plan.price,
@@ -1009,6 +1202,25 @@
       }
     }
 
+    function getVerifiedCapCutSession() {
+      try {
+        const raw = sessionStorage.getItem(CAPCUT_VERIFIED_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.utr && parsed.keyMatched) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function saveVerifiedCapCutSession(utr) {
+      try {
+        sessionStorage.setItem(
+          CAPCUT_VERIFIED_SESSION_KEY,
+          JSON.stringify({ utr, keyMatched: true, at: Date.now() })
+        );
+      } catch (e) {}
+    }
+
     function openVerifiedLink(key) {
       if (key === "capcut" && !getVerifiedCapCutSession()) {
         showToast("🔒 पहले वैध UTR और Unlock Key डालें!");
@@ -1048,7 +1260,7 @@
             admin_email: ADMIN_ALERT_EMAIL,
             owner_name: OWNER_NAME,
             website_name: WEBSITE_NAME,
-            user_email: MEMBER_KEY,
+            user_email: activeUserEmail || "guest",
             details: details,
             time: new Date().toISOString()
           })
@@ -1058,7 +1270,7 @@
 
     function updateHeaderBadges() {
       const recs = getPaidRecords();
-      const userRec = recs[MEMBER_KEY];
+      const userRec = recs[getMemberStorageKey()];
       userRankBadge.textContent = userRec ? `VIP UNLOCKED (₹${userRec.price})` : `${WEBSITE_NAME} VIP`;
       userFreqBadge.textContent = getFrequency();
     }
@@ -1087,7 +1299,7 @@
     function renderHome() {
       stopPaymentTimer();
       const recs = getPaidRecords();
-      const unlocked = recs[MEMBER_KEY];
+      const unlocked = recs[getMemberStorageKey()];
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
       viewContainer.innerHTML = `
         <div class="panel-title">👑 ${WEBSITE_NAME} MENU — ${OWNER_NAME}</div>
@@ -1102,7 +1314,6 @@
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderFrequencyView()">🖥️ Frequency Setup (60Hz / 90Hz / 120Hz / 144Hz)</button>
           <button type="button" class="hbtn hbtn-success" onclick="openCapCutQrGate()">🎬 CapCut VIP (₹40 QR + UTR + Key)</button>
-          <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('tracker')">🎯 Tracker Elite Download / Channel</button>
           <button type="button" class="hbtn hbtn-primary" onclick="openVerifiedLink('telegram')">✈️ Telegram (${TELEGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-danger" onclick="openVerifiedLink('insta')">🔥 Instagram (${INSTAGRAM_HANDLE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
@@ -1475,7 +1686,7 @@
       const isDiamond = Boolean(selectedPlan.hero);
       const isRedeem = Boolean(selectedPlan.isRedeemCode);
       const profile = getFfPlayerProfile();
-      const existingRec = getPaidRecords()[MEMBER_KEY];
+      const existingRec = getPaidRecords()[getMemberStorageKey()];
       const alreadyUnlockedThis = existingRec && existingRec.planId === selectedPlan.id;
       const defaultUid = (profile && profile.uid) || (alreadyUnlockedThis && existingRec.ffUid) || "";
       const defaultNick = (profile && profile.nickname) || (alreadyUnlockedThis && existingRec.ffNickname) || (defaultUid ? generateNicknameFromUid(defaultUid) : "");
@@ -1689,7 +1900,7 @@
     function renderUnlockedSensiView() {
       stopPaymentTimer();
       const recs = getPaidRecords();
-      const rec = recs[MEMBER_KEY];
+      const rec = recs[getMemberStorageKey()];
       if (!rec) {
         showToast("🔒 पहले वैध UTR और Unlock Key से प्लान अनलॉक करें!");
         openQrPayment(selectedPlan.id);
@@ -1705,6 +1916,7 @@
           `━━━━━━━━━━━━━━━━━━━━━━\n` +
           `Website      : ${WEBSITE_NAME}\n` +
           `Owner        : ${OWNER_NAME}\n` +
+          `Account      : ${activeUserEmail || "User"}\n` +
           `Amount Paid  : ₹${plan.price}\n` +
           `Pack Value   : ₹${val}\n` +
           `Verified UTR : ${rec.utr}\n` +
@@ -1758,6 +1970,7 @@
           <div class="panel-title">💎 TOP-UP ORDER VERIFIED (${plan.hero})</div>
           <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • आपका Top-Up अनुरोध वेरिफ़ाई हो चुका है।</div>
           <div class="card-box">
+            <div><b>Account Gmail:</b> ${activeUserEmail || "User"}</div>
             <div><b>Player Nickname:</b> <span style="color:var(--gold);font-weight:900;">${nickDisplay}</span></div>
             <div><b>Pack:</b> ${plan.title}</div>
             <div><b>Item / Bonus:</b> ${plan.hero} (${plan.bonus})</div>
@@ -1861,8 +2074,19 @@
     }
 
     (function init() {
-      updateHeaderBadges();
-      renderHome();
+      let savedSession = "";
+      try {
+        savedSession = normalizeEmail(sessionStorage.getItem(ACTIVE_SESSION_KEY) || "");
+      } catch (e) {}
+
+      const accounts = getAllAccounts();
+      if (savedSession && accounts[savedSession]) {
+        completeLogin(savedSession, "");
+      } else {
+        switchAuthMode("login");
+        authSection.classList.remove("hidden");
+        appSection.classList.add("hidden");
+      }
     })();
   </script>
 </body>
