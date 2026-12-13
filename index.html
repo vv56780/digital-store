@@ -117,7 +117,7 @@
       padding: 18px 14px 0;
     }
 
-    /* Center Hero Brand Block */
+    /* Center Hero Brand Block (Compact Box) */
     .hero-brand {
       text-align: center;
       padding: 10px 6px 14px;
@@ -130,8 +130,11 @@
       border-radius: 22px;
       padding: 3px;
       background: linear-gradient(135deg, #38bdf8, #a855f7, #22d3ee);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45), 0 0 34px rgba(139, 92, 246, 0.35);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.4), 0 0 30px rgba(139, 92, 246, 0.3);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-logo-img {
@@ -141,6 +144,8 @@
       object-fit: cover;
       display: block;
       background: #070510;
+      color: transparent;
+      font-size: 0;
     }
 
     .hero-main-title {
@@ -768,8 +773,7 @@
   <!-- Sticky Header -->
   <header class="sticky-nav">
     <div class="nav-left">
-      <img src="IMG_20261213_064831_116.jpg" alt="ABHI SARKAR Logo" class="nav-avatar-img" />
-    
+      <img src="IMG_20261213_064831_116.jpg" alt="" class="nav-avatar-img" />
       <div>
         <div class="nav-title">ABHI SARKAR — PRITAM SINGH</div>
         <div class="nav-status"><span class="status-dot"></span> Online • 24/7 instant delivery</div>
@@ -782,9 +786,8 @@
     <!-- Auth / Pre-Login Section -->
     <div id="authSection">
       <div class="hero-brand">
-        <img src="IMG_20261213_064831_116.jpg" alt="H4X Logo" class="hero-logo-img" />
-        
-          <img src="logo.jpg" alt="H4X Logo" class="hero-logo-img" />
+        <div class="hero-logo-box">
+          <img src="IMG_20261213_064831_116.jpg" alt="" class="hero-logo-img" />
         </div>
         <div class="hero-main-title">ABHI SARKAR</div>
         <div class="hero-sub-title">PRITAM SINGH • Official Portal</div>
@@ -926,7 +929,7 @@
     <div id="appSection" class="hidden">
       <div class="topbar">
         <div class="topbar-brand-row">
-          <img src="logo.jpg" alt="ABHI SARKAR Logo" class="topbar-logo-img" />
+          <img src="IMG_20261213_064831_116.jpg" alt="" class="topbar-logo-img" />
           <div>
             <div class="brand-title">👑 ABHI SARKAR — PRITAM SINGH</div>
             <div class="brand-sub">
