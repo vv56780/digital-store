@@ -46,7 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Luxury Floating Glows */
     .ambient-orb {
       position: fixed;
       border-radius: 50%;
@@ -101,7 +100,6 @@
       50% { transform: scaleY(1.25); }
     }
 
-    /* Sticky Top Navbar */
     .sticky-nav {
       position: sticky;
       top: 0;
@@ -228,7 +226,6 @@
       padding: 18px 14px 0;
     }
 
-    /* Center Hero Brand Block */
     .hero-brand {
       text-align: center;
       padding: 14px 6px 18px;
@@ -325,7 +322,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    /* Premium Like & AI Spotlight Bar */
     .vip-social-strip {
       background: linear-gradient(135deg, rgba(32, 16, 62, 0.94), rgba(14, 24, 52, 0.95));
       border: 1px solid rgba(236, 72, 153, 0.45);
@@ -379,7 +375,6 @@
       margin-bottom: 12px;
     }
 
-    /* Auth Segmented Switch */
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -466,7 +461,6 @@
       color: #6ee7b7;
     }
 
-    /* Buttons */
     .hbtn {
       width: 100%;
       padding: 12px 14px;
@@ -557,7 +551,6 @@
       color: #6ee7b7;
     }
 
-    /* Showcase Banner */
     .showcase-box {
       background: linear-gradient(160deg, rgba(28, 18, 54, 0.94), rgba(11, 9, 22, 0.96));
       border: 1px solid rgba(139, 92, 246, 0.45);
@@ -698,7 +691,6 @@
     .why-title { font-size: 13.5px; font-weight: 800; color: #fff; margin-top: 4px; }
     .why-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
 
-    /* Bottom Question Answer & Girl Voice AI Bar */
     .bottom-qa-bar {
       position: relative;
       z-index: 2;
@@ -716,7 +708,6 @@
       text-align: center;
     }
 
-    /* Floating Girl AI Voice Assistant Button */
     .floating-girl-ai-btn {
       position: fixed;
       right: 16px;
@@ -739,7 +730,6 @@
 
     .floating-girl-ai-btn:active { transform: scale(0.95); }
 
-    /* Girl AI Chat Modal */
     .girl-ai-modal {
       width: 100%;
       max-width: 440px;
@@ -854,11 +844,81 @@
 
     .girl-input-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-top: 6px;
+      align-items: center;
     }
 
-    /* Objective Quiz Styles */
+    .mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: rgba(14, 116, 144, 0.35);
+      color: #cffafe;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mic-btn.listening {
+      background: #e11d48;
+      color: #fff;
+      border-color: #fda4af;
+    }
+
+    /* Spin Wheel & Extras */
+    .spin-wheel-box {
+      width: 148px;
+      height: 148px;
+      margin: 10px auto;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: conic-gradient(#9333ea 0deg 60deg, #06b6d4 60deg 120deg, #ec4899 120deg 180deg, #10b981 180deg 240deg, #f59e0b 240deg 300deg, #6366f1 300deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.4);
+      transition: transform 2.2s cubic-bezier(0.17, 0.67, 0.15, 0.99);
+    }
+    .spin-wheel-center {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #090714;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .coupon-pill {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .star-pick-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(251,191,36,0.4);
+      color: #fde68a;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .star-pick-btn.active {
+      background: var(--gold);
+      color: #160d02;
+    }
+
     .quiz-pack-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -975,7 +1035,6 @@
       color: #ffe4e6;
     }
 
-    /* Logged-in topbar & inner components */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -1021,15 +1080,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    .user-vip-badge {
-      background: rgba(34, 211, 238, 0.16);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      color: var(--cyan);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 700;
     }
 
     .menu-stack { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -1258,7 +1308,6 @@
     .media-preview-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.35); background: #070510; display: block; }
     .media-iframe { width: 100%; height: 240px; border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 12px; background: #070510; }
 
-    /* Welcome Sticker Popup Modal on Price Click & Install Guide Modal */
     .sticker-overlay {
       position: fixed;
       inset: 0;
@@ -1342,7 +1391,6 @@
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
 
-  <!-- Sticky Header -->
   <header class="sticky-nav">
     <div class="nav-left">
       <img src="IMG_20261213_064831_116.jpg" alt="" class="nav-avatar-img" />
@@ -1361,7 +1409,6 @@
   </header>
 
   <div class="wrap">
-    <!-- Auth / Pre-Login Section -->
     <div id="authSection">
       <div class="hero-brand">
         <div class="hero-logo-box">
@@ -1377,11 +1424,10 @@
         </div>
       </div>
 
-      <!-- VIP Like & Girl AI Spotlight Strip -->
       <div class="vip-social-strip">
         <div style="flex:1;min-width:190px;">
           <div style="font-size:13px;font-weight:900;color:#fbcfe8;">❤️ वेबसाइट पसंद आई? Like दबाएँ &amp; Free Fire सवाल पूछें!</div>
-          <div style="font-size:11.5px;color:#e2e8f0;margin-top:2px;">कोई भी Free Fire सवाल पूछो—हमारी <b>Girl AI</b> लड़की की आवाज़ में जवाब देगी!</div>
+          <div style="font-size:11.5px;color:#e2e8f0;margin-top:2px;">बोलकर या लिखकर Free Fire सवाल पूछो—हमारी <b>Girl AI</b> लड़की की आवाज़ में जवाब देगी!</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button type="button" id="heroLikeBtn" class="hbtn hbtn-danger hbtn-sm" style="width:auto;padding:9px 13px;" onclick="toggleSiteLike()">
@@ -1393,7 +1439,6 @@
         </div>
       </div>
 
-      <!-- Install App Banner -->
       <div class="install-banner-box">
         <div style="flex:1;min-width:210px;">
           <div style="font-size:13.5px;font-weight:900;color:var(--gold);">📲 फोन में ऐप की तरह डाउनलोड / इंस्टॉल करें</div>
@@ -1449,7 +1494,6 @@
         </form>
       </div>
 
-      <!-- Showcase Section Below Auth Card -->
       <div class="showcase-box">
         <div class="eyebrow-badge">● OFFICIAL • VERIFIED DIGITAL VAULT</div>
         <div class="showcase-h1">PRECISION KEYS. BUILT TO DOMINATE.</div>
@@ -1524,12 +1568,11 @@
         <div class="why-card">
           <div class="why-top">VOICE AI + QUIZ</div>
           <div class="why-title">Free Fire Girl Assistant</div>
-          <div class="why-desc">कोई भी Free Fire सवाल पूछो—लड़की की आवाज़ में तुरंत सटीक जवाब पाओ।</div>
+          <div class="why-desc">बोलकर या लिखकर सवाल पूछो—लड़की की आवाज़ में तुरंत सटीक जवाब पाओ।</div>
         </div>
       </div>
     </div>
 
-    <!-- Main App Section after Login -->
     <div id="appSection" class="hidden">
       <div class="topbar">
         <div class="topbar-brand-row">
@@ -1557,11 +1600,10 @@
     </div>
   </div>
 
-  <!-- Bottom Question Answer & Girl Voice AI Section -->
   <div class="bottom-qa-bar">
     <div class="bottom-qa-card">
       <div style="font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:0.8px;">👩‍🎤 FREE FIRE GIRL VOICE AI + HINDI QUIZ</div>
-      <div style="font-size:13.5px;font-weight:900;color:#fff;margin:4px 0 10px;">Free Fire से जुड़ा कोई भी सवाल पूछें (लड़की की आवाज़ में जवाब) या क्विज़ खेलें</div>
+      <div style="font-size:13.5px;font-weight:900;color:#fff;margin:4px 0 10px;">बोलकर या लिखकर Free Fire सवाल पूछें (लड़की की आवाज़ में जवाब) या क्विज़ खेलें</div>
       <div class="grid-2">
         <button type="button" class="hbtn hbtn-girl-ai" onclick="openGirlVoiceAssistant()">
           👩‍🎤 कुछ भी पूछें (लड़की बोलेगी) →
@@ -1573,13 +1615,11 @@
     </div>
   </div>
 
-  <!-- Floating Girl Voice AI Button -->
   <button type="button" class="floating-girl-ai-btn" onclick="openGirlVoiceAssistant()">
     <span>👩‍🎤</span>
     <span>Ask FF Girl AI</span>
   </button>
 
-  <!-- Girl Voice Q&A Assistant Modal -->
   <div id="girlAiOverlay" class="sticker-overlay hidden" onclick="closeGirlVoiceAssistant(event)">
     <div class="girl-ai-modal" onclick="event.stopPropagation()">
       <div class="girl-ai-header">
@@ -1590,12 +1630,13 @@
               H4X Priya — Free Fire AI
               <span id="girlSpeakingWave" class="voice-bars hidden"><span></span><span></span><span></span></span>
             </div>
-            <div style="font-size:11px;color:#f9a8d4;font-weight:700;">● Girl Voice Active • कुछ भी Free Fire सवाल पूछो</div>
+            <div style="font-size:11px;color:#f9a8d4;font-weight:700;">● Girl Voice Active • बोलकर या लिखकर सवाल पूछो</div>
           </div>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" id="girlVoiceToggleBtn" class="hbtn hbtn-ghost hbtn-sm" style="width:auto;padding:6px 9px;" onclick="toggleGirlVoiceMute()" title="Voice On/Off">🔊 ON</button>
-          <button type="button" class="hbtn hbtn-danger hbtn-sm" style="width:auto;padding:6px 10px;" onclick="hideGirlVoiceAssistant()">✕</button>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <button type="button" id="girlLangToggleBtn" class="hbtn hbtn-ghost hbtn-sm" style="width:auto;padding:6px 8px;" onclick="toggleGirlLanguage()" title="Switch Hindi/English">HI</button>
+          <button type="button" id="girlVoiceToggleBtn" class="hbtn hbtn-ghost hbtn-sm" style="width:auto;padding:6px 8px;" onclick="toggleGirlVoiceMute()" title="Voice On/Off">🔊 ON</button>
+          <button type="button" class="hbtn hbtn-danger hbtn-sm" style="width:auto;padding:6px 9px;" onclick="hideGirlVoiceAssistant()">✕</button>
         </div>
       </div>
 
@@ -1611,20 +1652,21 @@
       </div>
 
       <form class="girl-input-row" onsubmit="handleGirlQuestionSubmit(event)">
+        <button type="button" id="girlMicBtn" class="mic-btn" onclick="startVoiceInputForGirl()" title="बोलकर सवाल पूछें">🎤</button>
         <input
           id="girlQuestionInput"
           type="text"
           class="utr-input"
-          placeholder="Free Fire का कोई भी सवाल लिखें..."
+          style="margin-top:0;flex:1;"
+          placeholder="बोलें या Free Fire का सवाल लिखें..."
           autocomplete="off"
           required
         />
-        <button type="submit" class="hbtn hbtn-girl-ai" style="width:auto;padding:0 16px;white-space:nowrap;">पूछें ➤</button>
+        <button type="submit" class="hbtn hbtn-girl-ai" style="width:auto;padding:0 14px;white-space:nowrap;">पूछें ➤</button>
       </form>
     </div>
   </div>
 
-  <!-- Welcome Sticker Popup Modal on Price Click -->
   <div id="welcomeStickerOverlay" class="sticker-overlay hidden" onclick="closeWelcomeStickerModal(event)">
     <div class="sticker-modal" onclick="event.stopPropagation()">
       <div class="welcome-sticker-badge">🎉✨ WELCOME VIP STICKER ✨🎉</div>
@@ -1635,7 +1677,6 @@
     </div>
   </div>
 
-  <!-- Install App Guide Popup Modal -->
   <div id="installGuideOverlay" class="sticker-overlay hidden" onclick="closeInstallGuideModal(event)">
     <div class="sticker-modal" onclick="event.stopPropagation()" style="text-align:left;">
       <div style="text-align:center;">
@@ -1677,6 +1718,8 @@
     const CAPCUT_VERIFIED_SESSION_KEY = "h4x_capcut_verified_session_v1";
     const FF_PLAYER_PROFILE_KEY = "h4x_ff_player_profile_v1";
     const SITE_LIKE_STORAGE_KEY = "abhi_sarkar_site_likes_v1";
+    const SPIN_STATE_KEY = "abhi_sarkar_spin_state_v1";
+    const REVIEWS_STORAGE_KEY = "abhi_sarkar_reviews_v1";
 
     const PREMIUM_UPI_ID = "9135382402@ibl";
     const PREMIUM_UPI_LABEL = "ABHI SARKAR PREMIUM UPI";
@@ -1693,6 +1736,7 @@
     const CAPCUT_UNLOCK_KEY = "H4X40";
     const PLAN_UNLOCK_KEY = "VIPUNLOCK";
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
+    const VIP_COUPON_CODE = "H4XVIP10";
 
     const RAM_OPTIONS = ["2GB", "3GB", "4GB", "6GB", "8GB", "12GB"];
 
@@ -1767,9 +1811,297 @@
       refreshLikeUi();
     }
 
-    /* ================= GIRL VOICE FREE FIRE Q&A AI ================= */
+    /* ================= DAILY SPIN + COUPON + SENSI CALCULATOR + REVIEWS ================= */
+    const SPIN_REWARDS = [
+      { label: "50 VIP Points ⭐", deg: 30 },
+      { label: "Coupon H4XVIP10 🎟️", deg: 90 },
+      { label: "100 Sensi Boost ⚡", deg: 150 },
+      { label: "Pro Drag Tip 🔥", deg: 210 },
+      { label: "150 VIP Points 👑", deg: 270 },
+      { label: "Special VIP Badge 💎", deg: 330 }
+    ];
+    let currentWheelAngle = 0;
+
+    function getSpinState() {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const raw = JSON.parse(localStorage.getItem(SPIN_STATE_KEY) || "null");
+        if (raw && raw.date === today) return raw;
+      } catch (e) {}
+      return { date: today, spunToday: false, lastReward: "अभी स्पिन करें!", points: 0 };
+    }
+
+    function saveSpinState(st) {
+      try { localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+
+    function spinDailyWheel() {
+      const st = getSpinState();
+      if (st.spunToday) {
+        showToast("⏳ आज का स्पिन पूरा हो गया! कल फिर स्पिन करें।");
+        return;
+      }
+      const pick = SPIN_REWARDS[Math.floor(Math.random() * SPIN_REWARDS.length)];
+      currentWheelAngle += 720 + pick.deg;
+      const wheelEl = document.getElementById("dailySpinWheel");
+      if (wheelEl) wheelEl.style.transform = `rotate(${currentWheelAngle}deg)`;
+
+      const bonusPts = pick.label.includes("150") ? 150 : (pick.label.includes("100") ? 100 : 50);
+      st.spunToday = true;
+      st.lastReward = pick.label;
+      st.points = (st.points || 0) + bonusPts;
+      saveSpinState(st);
+
+      setTimeout(() => {
+        showToast("🎉 इनाम मिला: " + pick.label);
+        renderSpinAndCouponView();
+      }, 2250);
+    }
+
+    function renderSpinAndCouponView() {
+      stopPaymentTimer();
+      const st = getSpinState();
+      viewContainer.innerHTML = `
+        <div class="eyebrow-badge">● DAILY REWARDS &amp; COUPON VAULT</div>
+        <div class="panel-title">🎟️ DAILY SPIN WHEEL &amp; VIP COUPON</div>
+        <div class="panel-sub">रोज़ 1 फ्री स्पिन करें और प्रोमो कोड <b>${VIP_COUPON_CODE}</b> का इस्तेमाल करें।</div>
+
+        <div class="card-box" style="text-align:center;">
+          <div id="dailySpinWheel" class="spin-wheel-box" style="transform:rotate(${currentWheelAngle}deg);">
+            <div class="spin-wheel-center">SPIN</div>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:var(--gold);margin-top:8px;">आज का इनाम: ${st.lastReward}</div>
+          <div style="font-size:12px;color:var(--cyan);margin-top:4px;">कुल VIP Points: <b>${st.points || 0}</b></div>
+          <div style="margin-top:12px;">
+            <button type="button" class="hbtn hbtn-gold" onclick="spinDailyWheel()">${st.spunToday ? "✅ आज का स्पिन हो गया" : "🎡 अभी स्पिन करें"}</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div style="font-size:14px;font-weight:900;color:#fff;">🏷️ Special Promo Code</div>
+          <div class="panel-sub" style="margin:4px 0 6px;">कोड कॉपी करें या Monthly प्लान पर डिस्काउंट लागू करें:</div>
+          <div class="coupon-pill">${VIP_COUPON_CODE}</div>
+          <div class="grid-2" style="margin-top:10px;">
+            <button type="button" class="hbtn hbtn-premium" onclick="copyText('${VIP_COUPON_CODE}')">📋 Copy ${VIP_COUPON_CODE}</button>
+            <button type="button" class="hbtn hbtn-success" onclick="applyMonthlyDiscount(); renderDiamondTopUp();">🔥 Apply ₹399 Offer</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    function renderSensiCalculatorView() {
+      stopPaymentTimer();
+      viewContainer.innerHTML = `
+        <div class="eyebrow-badge">● SMART AUTO TUNER</div>
+        <div class="panel-title">🧮 SENSI &amp; DPI CALCULATOR</div>
+        <div class="panel-sub">अपनी RAM, Hz और Playstyle चुनें—तुरंत कस्टम सेंसिटिविटी और DPI तैयार हो जाएगी।</div>
+
+        <div class="card-box">
+          <label for="calcRamSel" style="font-size:12px;font-weight:800;color:var(--gold);">1. RAM चुनें:</label>
+          <select id="calcRamSel" class="select-box" style="margin-top:4px;" onchange="recalculateSensiOutput()">
+            ${RAM_OPTIONS.map(r => `<option value="${r}" ${r === "8GB" ? "selected" : ""}>${r}</option>`).join("")}
+          </select>
+
+          <label for="calcHzSel" style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--cyan);">2. Display Hz चुनें:</label>
+          <select id="calcHzSel" class="select-box" style="margin-top:4px;" onchange="recalculateSensiOutput()">
+            <option value="60">60Hz</option>
+            <option value="90">90Hz</option>
+            <option value="120" selected>120Hz</option>
+            <option value="144">144Hz</option>
+          </select>
+
+          <label for="calcStyleSel" style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:#e9d5ff;">3. Playstyle चुनें:</label>
+          <select id="calcStyleSel" class="select-box" style="margin-top:4px;" onchange="recalculateSensiOutput()">
+            <option value="onetap">One-Tap Headshot</option>
+            <option value="rusher">Fast Rusher / Movement</option>
+            <option value="balanced">Balanced All-Rounder</option>
+          </select>
+        </div>
+
+        <div id="calcResultBlock" class="sensi-block"></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="copyText(document.getElementById('calcResultBlock').innerText)">📋 Copy Calculated Sensi</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+      recalculateSensiOutput();
+    }
+
+    function recalculateSensiOutput() {
+      const ram = (document.getElementById("calcRamSel") || {}).value || "8GB";
+      const hz = parseInt((document.getElementById("calcHzSel") || {}).value || "120", 10);
+      const style = (document.getElementById("calcStyleSel") || {}).value || "onetap";
+      const baseDpi = RAM_BASE_DPI_MAP[ram] || 565;
+      const hzBoost = hz >= 120 ? 20 : (hz >= 90 ? 10 : 0);
+      const styleBoost = style === "rusher" ? 20 : (style === "onetap" ? 10 : 0);
+      const dpi = Math.min(800, baseDpi + hzBoost + styleBoost);
+      const gen = style === "rusher" ? 200 : (style === "onetap" ? 199 : 196);
+      const red = Math.max(150, gen - 2);
+      const x2 = Math.max(140, gen - 7);
+      const x4 = Math.max(130, gen - 12);
+      const snip = Math.max(110, gen - 22);
+      const free = Math.max(150, gen - 3);
+      const fire = style === "rusher" ? "48%" : (style === "onetap" ? "46%" : "44%");
+
+      const el = document.getElementById("calcResultBlock");
+      if (el) {
+        el.textContent =
+          `🧮 CALCULATED SENSI — ${ram} | ${hz}Hz | ${style.toUpperCase()}\n` +
+          `━━━━━━━━━━━━━━━━━━━━━━\n` +
+          `General     : ${gen}\n` +
+          `Red Dot     : ${red}\n` +
+          `2X Scope    : ${x2}\n` +
+          `4X Scope    : ${x4}\n` +
+          `Sniper Scope: ${snip}\n` +
+          `Free Look   : ${free}\n` +
+          `DPI         : ${dpi}\n` +
+          `Fire Button : ${fire}`;
+      }
+    }
+
+    function renderReceiptHistoryView() {
+      stopPaymentTimer();
+      const recs = getPaidRecords();
+      const rec = recs[getMemberStorageKey()];
+      const summary = rec
+        ? `🧾 VERIFIED RECEIPT — ${WEBSITE_NAME}\n━━━━━━━━━━━━━━━━━━━━━━\nAccount : ${activeUserEmail || "User"}\nPlan    : ${rec.title}\nAmount  : ₹${rec.price}\nUTR     : ${rec.utr}\nFF UID  : ${rec.ffUid || "N/A"}\nStatus  : Verified`
+        : `🧾 अभी तक कोई वेरिफ़ाईड ऑर्डर/रसीद सेव नहीं है। किसी भी प्लान में वैध UTR + Key डालने पर रसीद यहाँ दिखेगी।`;
+
+      viewContainer.innerHTML = `
+        <div class="eyebrow-badge">● ORDER &amp; VERIFICATION LOG</div>
+        <div class="panel-title">🧾 PAYMENT RECEIPT / ORDER SUMMARY</div>
+        <div class="panel-sub">आपका लेटेस्ट वेरिफ़ाईड प्लान स्टेटस नीचे दिख रहा है:</div>
+        <div id="receiptSummaryBlock" class="sensi-block">${summary}</div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-primary" onclick="copyText(document.getElementById('receiptSummaryBlock').innerText)">📋 Copy Receipt</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    let selectedRatingStars = 5;
+    function getSavedReviews() {
+      try {
+        const list = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
+        if (Array.isArray(list) && list.length) return list;
+      } catch (e) {}
+      return [
+        { user: "Rahul FF", stars: 5, text: "8GB RAM sensi aur Girl AI dono zabardast hain!" },
+        { user: "Aman Pro", stars: 5, text: "Fast setup aur clean UI." }
+      ];
+    }
+
+    function setRatingStar(n) {
+      selectedRatingStars = n;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById("starBtn_" + i);
+        if (btn) btn.classList.toggle("active", i === n);
+      }
+    }
+
+    function submitUserReview(e) {
+      e.preventDefault();
+      const inp = document.getElementById("reviewTextInput");
+      const txt = inp ? inp.value.trim() : "";
+      if (!txt) return;
+      const list = getSavedReviews();
+      list.unshift({
+        user: (activeUserEmail || "Player").split("@")[0],
+        stars: selectedRatingStars,
+        text: txt
+      });
+      try { localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list.slice(0, 20))); } catch (err) {}
+      showToast("⭐ आपका रिव्यू सेव हो गया!");
+      renderReviewsWallView();
+    }
+
+    function renderReviewsWallView() {
+      stopPaymentTimer();
+      const list = getSavedReviews();
+      const itemsHtml = list.map(r => `
+        <div class="card-box" style="margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;font-weight:800;">
+            <span style="color:var(--cyan);">${r.user}</span>
+            <span style="color:var(--gold);">${"⭐".repeat(r.stars || 5)}</span>
+          </div>
+          <div style="margin-top:4px;color:#f1f5f9;">${r.text}</div>
+        </div>
+      `).join("");
+
+      const starBtns = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" id="starBtn_${n}" class="star-pick-btn ${selectedRatingStars === n ? "active" : ""}" onclick="setRatingStar(${n})">${n} ⭐</button>`
+      ).join("");
+
+      viewContainer.innerHTML = `
+        <div class="eyebrow-badge">● COMMUNITY FEEDBACK</div>
+        <div class="panel-title">💬 USER RATING &amp; REVIEW WALL</div>
+        <div class="panel-sub">अपनी रेटिंग और छोटा रिव्यू लिखें:</div>
+
+        <form class="card-box" onsubmit="submitUserReview(event)">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">${starBtns}</div>
+          <input id="reviewTextInput" type="text" class="utr-input" placeholder="अपना रिव्यू लिखें (जैसे: Best sensi & voice AI)..." required />
+          <div style="margin-top:10px;">
+            <button type="submit" class="hbtn hbtn-gold">⭐ रिव्यू पोस्ट करें</button>
+          </div>
+        </form>
+
+        <div style="margin-top:12px;">${itemsHtml}</div>
+
+        <div style="margin-top:14px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
+        </div>
+      `;
+    }
+
+    /* ================= GIRL VOICE FREE FIRE Q&A AI + MIC + HI/EN ================= */
     let girlVoiceEnabled = true;
+    let girlLangMode = "hi";
     let girlChatInitialized = false;
+
+    function toggleGirlLanguage() {
+      girlLangMode = girlLangMode === "hi" ? "en" : "hi";
+      const btn = document.getElementById("girlLangToggleBtn");
+      if (btn) btn.textContent = girlLangMode === "hi" ? "HI" : "EN";
+      showToast(girlLangMode === "hi" ? "🌐 भाषा: हिंदी" : "🌐 Language: English");
+    }
+
+    function startVoiceInputForGirl() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("⚠️ इस ब्राउज़र में Mic Speech सपोर्ट नहीं है, कृपया लिखकर पूछें।");
+        return;
+      }
+      const micBtn = document.getElementById("girlMicBtn");
+      const inp = document.getElementById("girlQuestionInput");
+      try {
+        const rec = new SR();
+        rec.lang = girlLangMode === "en" ? "en-IN" : "hi-IN";
+        rec.interimResults = false;
+        if (micBtn) micBtn.classList.add("listening");
+        showToast("🎤 बोलिए... मैं सुन रही हूँ!");
+
+        rec.onresult = (ev) => {
+          const spoken = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+          if (inp) inp.value = spoken;
+          if (spoken.trim()) {
+            askPresetGirlQuestion(spoken.trim());
+            if (inp) inp.value = "";
+          }
+        };
+        rec.onend = () => { if (micBtn) micBtn.classList.remove("listening"); };
+        rec.onerror = () => {
+          if (micBtn) micBtn.classList.remove("listening");
+          showToast("⚠️ आवाज़ कैच नहीं हो पाई, फिर से कोशिश करें।");
+        };
+        rec.start();
+      } catch (e) {
+        if (micBtn) micBtn.classList.remove("listening");
+      }
+    }
 
     function selectBestFemaleVoice() {
       if (!("speechSynthesis" in window)) return null;
@@ -1812,8 +2144,8 @@
         const utter = new SpeechSynthesisUtterance(cleanSpeech);
         const chosenVoice = selectBestFemaleVoice();
         if (chosenVoice) utter.voice = chosenVoice;
-        utter.lang = (chosenVoice && chosenVoice.lang) ? chosenVoice.lang : "hi-IN";
-        utter.pitch = 1.24; // Sweet feminine voice pitch
+        utter.lang = girlLangMode === "en" ? "en-IN" : ((chosenVoice && chosenVoice.lang) ? chosenVoice.lang : "hi-IN");
+        utter.pitch = 1.24;
         utter.rate = 1.02;
 
         const waveEl = document.getElementById("girlSpeakingWave");
@@ -1843,6 +2175,16 @@
 
     function generateFreeFireGirlAnswer(rawQuestion) {
       const q = String(rawQuestion || "").toLowerCase().trim();
+
+      if (girlLangMode === "en") {
+        if (/(headshot|one\s*tap|onetap|drag)/.test(q)) {
+          return "Hey! For one-tap headshots, keep your fire button around 44% to 48%, place the crosshair near chest or leg level, and drag smoothly upward or in a clean J-drag motion.";
+        }
+        if (/(sensi|sensitivity|dpi|ram|iphone)/.test(q)) {
+          return "For high headshot response, try General 197 to 200, Red Dot 195 to 199, 2X around 190 to 195, and match DPI smoothly to your RAM without lagging your phone.";
+        }
+        return `Great question about "${rawQuestion}"! Practice smooth drag timing and gloo wall placement in training ground, stay in cover, and check the Sensi Calculator inside ABHI SARKAR.`;
+      }
 
       if (/(headshot|one\s*tap|onetap|वन\s*टैप|हेडशॉट|drag|ड्रैग)/.test(q)) {
         return "हलो! One-Tap Headshot मारने के लिए फायर बटन का साइज़ 44% से 48% के बीच रखो और क्रॉसहेयर को दुश्मन की चेस्ट या पैरों के पास रखकर सीधा ऊपर J-drag या Straight drag करो। गोली मारते ही तुरंत गन स्विच या ग्लू वॉल लगाओ, एम सीधे हेड पर लॉक होगा!";
@@ -1879,10 +2221,10 @@
         return "गेम लैग कम करने के लिए ग्राफ़िक्स को Smooth पर रखो, High FPS ऑन करो, फ़ोन की कम से कम 4GB स्टोरेज खाली रखो और गेम खेलने से पहले बैकग्राउंड के सारे ऐप्स बंद कर दो।";
       }
       if (/(hi|hello|hey|namaste|kaise ho|कैसी हो|कौन हो|name|नाम)/.test(q)) {
-        return "नमस्ते! मैं प्रिया हूँ, ABHI SARKAR और प्रीतम सिंह की Free Fire AI असिस्टेंट। आप मुझसे Free Fire का कोई भी सवाल पूछ सकते हो—जैसे वन-टैप हेडशॉट, सेंसिटिविटी, DPI, गन्स या रैंक पुश!";
+        return "नमस्ते! मैं प्रिया हूँ, ABHI SARKAR और प्रीतम सिंह की Free Fire AI असिस्टेंट। आप मुझसे बोलकर या लिखकर Free Fire का कोई भी सवाल पूछ सकते हो!";
       }
 
-      return `बहुत बढ़िया सवाल पूछा आपने! "${rawQuestion}" के लिए सबसे ज़रूरी टिप ये है कि आप ट्रेनिंग ग्राउंड में रोज़ 10 मिनट अपने फायर बटन की टाइमिंग और जनरल सेंसिटिविटी (197–200) पर प्रैक्टिस करें, कवर में रहकर ग्लू वॉल का सही इस्तेमाल करें और क्लोज़ रेंज में शांत दिमाग से ड्रैग करें। अगर आपको किसी खास गन, RAM या DPI पर जवाब चाहिए तो उसका नाम लिखकर पूछो!`;
+      return `बहुत बढ़िया सवाल पूछा आपने! "${rawQuestion}" के लिए सबसे ज़रूरी टिप ये है कि आप ट्रेनिंग ग्राउंड में रोज़ 10 मिनट अपने फायर बटन की टाइमिंग और जनरल सेंसिटिविटी (197–200) पर प्रैक्टिस करें, कवर में रहकर ग्लू वॉल का सही इस्तेमाल करें और क्लोज़ रेंज में शांत दिमाग से ड्रैग करें।`;
     }
 
     function appendGirlChatMessage(sender, text, withReplay = false) {
@@ -1915,7 +2257,7 @@
 
       if (!girlChatInitialized) {
         girlChatInitialized = true;
-        const welcomeText = "हलो! मैं प्रिया हूँ। ABHI SARKAR वेबसाइट में आपका स्वागत है! Free Fire के बारे में कोई भी सवाल पूछो, मैं अभी जवाब दूँगी!";
+        const welcomeText = "हलो! मैं प्रिया हूँ। ABHI SARKAR वेबसाइट में आपका स्वागत है! Free Fire के बारे में कोई भी सवाल बोलकर या लिखकर पूछो, मैं अभी जवाब दूँगी!";
         appendGirlChatMessage("girl", welcomeText, true);
         speakAsGirl(welcomeText);
       }
@@ -2996,9 +3338,13 @@
       viewContainer.innerHTML = `
         <div class="eyebrow-badge">● LIVE OFFICIAL VAULT • ${BRAND_LOGO_TEXT}</div>
         <div class="panel-title">${WEBSITE_NAME} — ${OWNER_NAME}</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Girl AI, CARDING, Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Girl AI (बोलकर/लिखकर), Sensi Calculator, Daily Spin &amp; Coupon, Receipt, Reviews, CARDING, Diamonds, Paid Sensi, Secret Vault या CapCut VIP।</div>
         <div class="menu-stack">
-          <button type="button" class="hbtn hbtn-girl-ai" onclick="openGirlVoiceAssistant()">👩‍🎤 Ask Free Fire Girl AI (कोई भी सवाल पूछें — लड़की बोलेगी)</button>
+          <button type="button" class="hbtn hbtn-girl-ai" onclick="openGirlVoiceAssistant()">👩‍🎤 Ask Free Fire Girl AI (बोलकर या लिखकर सवाल पूछें)</button>
+          <button type="button" class="hbtn hbtn-primary" onclick="renderSensiCalculatorView()">🧮 Smart Sensi &amp; DPI Calculator</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="renderSpinAndCouponView()">🎟️ Daily Spin Wheel + Coupon (${VIP_COUPON_CODE})</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderReceiptHistoryView()">🧾 Payment Receipt / Order Summary</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderReviewsWallView()">💬 User Rating &amp; Review Wall</button>
           <button type="button" class="hbtn hbtn-gold" onclick="triggerInstallApp()">📲 फोन में ऐप डाउनलोड / इंस्टॉल करें (Install App)</button>
           <button type="button" class="hbtn hbtn-yaak" onclick="renderCardingSection()">🃏 CARDING (₹300→₹2500 • ₹500→₹5000 • ₹600→₹7500 + Video)</button>
           <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
