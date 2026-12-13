@@ -12,7 +12,7 @@
       --card-2: rgba(25, 19, 46, 0.96);
       --input-bg: #090714;
       --border: rgba(139, 92, 246, 0.28);
-      --border-bright: rgba(168, 85, 247, 0.55);
+      --border-bright: rgba(168, 85, 247, 0.65);
       --text: #f5f3ff;
       --muted: #9b93bd;
       --purple: #a855f7;
@@ -29,8 +29,9 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.28) 0%, transparent 46%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 15% 65%, rgba(251, 191, 36, 0.06) 0%, transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -38,6 +39,20 @@
     }
 
     .hidden { display: none !important; }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), 0 0 38px rgba(168, 85, 247, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(34, 211, 238, 0.7), 0 0 52px rgba(251, 191, 36, 0.32);
+      }
+    }
 
     /* Sticky Top Navbar */
     .sticky-nav {
@@ -50,8 +65,8 @@
       gap: 10px;
       padding: 10px 14px;
       background: rgba(11, 8, 24, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.24);
     }
 
     .nav-left {
@@ -66,8 +81,8 @@
       height: 36px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
       flex-shrink: 0;
       background: #090714;
     }
@@ -100,15 +115,16 @@
     }
 
     .nav-pill-btn {
-      background: rgba(30, 24, 56, 0.95);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      color: #e9d5ff;
+      background: linear-gradient(135deg, rgba(45, 25, 85, 0.95), rgba(20, 16, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
       font-size: 11px;
       font-weight: 800;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
     }
 
     .wrap {
@@ -117,30 +133,59 @@
       padding: 18px 14px 0;
     }
 
-    /* Center Hero Brand Block (Compact Box) */
+    /* Center Hero Brand Block with Rotating Ring Animation */
     .hero-brand {
       text-align: center;
-      padding: 10px 6px 14px;
+      padding: 12px 6px 16px;
     }
 
     .hero-logo-box {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
-      border-radius: 22px;
-      padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #a855f7, #22d3ee);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.4), 0 0 30px rgba(139, 92, 246, 0.3);
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      padding: 4px;
+      background: #090714;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .hero-logo-box::before {
+      content: "";
+      position: absolute;
+      width: 170%;
+      height: 170%;
+      background: conic-gradient(
+        from 0deg,
+        #22d3ee 0deg,
+        #a855f7 100deg,
+        #fbbf24 190deg,
+        #ec4899 275deg,
+        #22d3ee 360deg
+      );
+      animation: spinRing 3.2s linear infinite;
+      z-index: 0;
+    }
+
+    .hero-logo-box::after {
+      content: "";
+      position: absolute;
+      inset: 3.5px;
+      border-radius: 22.5px;
+      background: #070510;
+      z-index: 1;
     }
 
     .hero-logo-img {
+      position: relative;
+      z-index: 2;
       width: 100%;
       height: 100%;
-      border-radius: 19px;
+      border-radius: 20px;
       object-fit: cover;
       display: block;
       background: #070510;
@@ -149,15 +194,17 @@
     }
 
     .hero-main-title {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      color: #ffffff;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 50%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-sub-title {
       font-size: 13px;
-      color: #a78bfa;
+      color: #c084fc;
       font-weight: 700;
       margin-top: 3px;
     }
@@ -173,20 +220,20 @@
     .mini-pill {
       font-size: 11px;
       font-weight: 700;
-      color: #cbd5e1;
-      background: rgba(24, 19, 44, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 5px 11px;
+      color: #e2e8f0;
+      background: rgba(24, 19, 44, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .panel-title {
@@ -248,11 +295,12 @@
       font-size: 13px;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .utr-input:focus, .select-box:focus {
       border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
     }
 
     .eye-toggle-btn {
@@ -302,23 +350,24 @@
       text-decoration: none;
       display: inline-block;
       color: #fff;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .hbtn:active { transform: scale(0.99); }
+    .hbtn:hover { box-shadow: 0 6px 20px rgba(139, 92, 246, 0.28); }
+    .hbtn:active { transform: scale(0.985); }
     .hbtn-sm { padding: 8px 11px; font-size: 11.5px; border-radius: 10px; }
 
     .hbtn-auth-grad {
       background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
       letter-spacing: 0.4px;
     }
 
     .hbtn-premium {
       background: linear-gradient(90deg, #8b5cf6, #d946ef);
       color: #fff;
-      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.32);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.34);
     }
 
     .hbtn-diamond {
@@ -333,7 +382,7 @@
 
     .hbtn-secret {
       background: linear-gradient(90deg, #3b0764, #701a75);
-      border-color: rgba(251, 191, 36, 0.55);
+      border-color: rgba(251, 191, 36, 0.6);
       color: #fde68a;
     }
 
@@ -359,7 +408,7 @@
 
     .hbtn-ghost {
       background: var(--card-2);
-      border-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.11);
       color: var(--text);
     }
 
@@ -374,11 +423,12 @@
 
     /* Showcase Banner */
     .showcase-box {
-      background: linear-gradient(160deg, rgba(25, 17, 48, 0.96), rgba(11, 9, 22, 0.98));
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(28, 18, 54, 0.96), rgba(11, 9, 22, 0.98));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 22px;
       padding: 18px 16px;
       margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
     }
 
     .eyebrow-badge {
@@ -387,8 +437,8 @@
       font-weight: 800;
       letter-spacing: 1.2px;
       color: #c084fc;
-      background: rgba(168, 85, 247, 0.14);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.4);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -414,8 +464,8 @@
     }
 
     .stat-mini-card {
-      background: rgba(10, 8, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(10, 8, 20, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.18);
       border-radius: 12px;
       padding: 10px 8px;
       text-align: center;
@@ -460,15 +510,18 @@
 
     .quick-tile {
       background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 15px;
       padding: 14px 10px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
+      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
 
-    .quick-tile:hover { border-color: var(--border-bright); }
+    .quick-tile:hover {
+      border-color: var(--border-bright);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.22);
+    }
     .quick-tile:active { transform: scale(0.98); }
 
     .quick-icon-box {
@@ -476,8 +529,8 @@
       height: 34px;
       margin: 0 auto 8px;
       border-radius: 10px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -499,12 +552,12 @@
 
     .why-card {
       background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 15px;
       padding: 13px;
     }
 
-    .why-top { font-size: 9.5px; font-weight: 800; letter-spacing: 0.8px; color: #a78bfa; }
+    .why-top { font-size: 9.5px; font-weight: 800; letter-spacing: 0.8px; color: #c084fc; }
     .why-title { font-size: 13.5px; font-weight: 800; color: #fff; margin-top: 4px; }
     .why-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
 
@@ -515,11 +568,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(25, 18, 48, 0.96), rgba(13, 10, 26, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.42);
       border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     .topbar-brand-row {
@@ -533,7 +587,8 @@
       height: 46px;
       border-radius: 12px;
       object-fit: cover;
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
       flex-shrink: 0;
     }
 
@@ -542,8 +597,8 @@
     .user-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
 
     .user-email-pill {
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.5);
       color: #e9d5ff;
       padding: 5px 10px;
       border-radius: 999px;
@@ -555,8 +610,8 @@
     }
 
     .user-vip-badge {
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.45);
       color: var(--cyan);
       padding: 5px 11px;
       border-radius: 999px;
@@ -1021,29 +1076,7 @@
     const PLAN_UNLOCK_KEY = "VIPUNLOCK";
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
 
-    const DEVICE_OPTIONS = [
-      "Oppo",
-      "Vivo",
-      "Realme",
-      "Redmi / Xiaomi",
-      "POCO",
-      "Samsung",
-      "iQOO",
-      "OnePlus",
-      "Nothing",
-      "iPhone"
-    ];
-
     const RAM_OPTIONS = ["2GB", "3GB", "4GB", "6GB", "8GB", "12GB"];
-
-    const RAM_DPI_MAP = {
-      "2GB": "380 डीपीआई",
-      "3GB": "410 डीपीआई",
-      "4GB": "450 डीपीआई",
-      "6GB": "510 डीपीआई",
-      "8GB": "565 डीपीआई",
-      "12GB": "620 डीपीआई"
-    };
 
     const RAM_OFFSET_MAP = {
       "2GB": -2,
@@ -1054,26 +1087,12 @@
       "12GB": 3
     };
 
-    const DEVICE_OFFSET_MAP = {
-      "Oppo": 1,
-      "Vivo": 0,
-      "Realme": 1,
-      "Redmi / Xiaomi": 0,
-      "POCO": 1,
-      "Samsung": -1,
-      "iQOO": 2,
-      "OnePlus": 1,
-      "Nothing": 1,
-      "iPhone": 1
-    };
-
     let authMode = "login";
     let activeUserEmail = "";
     let paymentCountdownInterval = null;
     let paymentRemainingSeconds = PAYMENT_TIMER_SECONDS;
     let monthlyDiscountApplied = false;
 
-    let selectedPaidDevice = "Oppo";
     let selectedPaidRam = "8GB";
     let selectedPaidDpiMode = "with_dpi";
 
@@ -1454,29 +1473,26 @@
     };
 
     const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpiWith: "440 डीपीआई", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
-      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpiWith: "485 डीपीआई", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
-      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpiWith: "538 डीपीआई", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
-      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpiWith: "575 डीपीआई", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
-      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpiWith: "595 डीपीआई", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
-      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpiWith: "615 डीपीआई", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
-      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpiWith: "640 डीपीआई", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
+      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
+      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
+      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
+      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
+      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
+      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
+      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट और UTR + Key के बाद रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
 
     function clampSensi(val) {
       return Math.max(0, Math.min(200, val));
     }
 
-    function computeCustomizedPaidSensi(plan, device, ram, dpiMode) {
-      const cleanDevice = DEVICE_OPTIONS.includes(device) ? device : "Oppo";
+    function computeCustomizedPaidSensi(plan, ram, dpiMode) {
       const cleanRam = RAM_OPTIONS.includes(ram) ? ram : "8GB";
       const cleanMode = dpiMode === "without_dpi" ? "without_dpi" : "with_dpi";
 
-      const isIphone = cleanDevice === "iPhone";
-      const ramShift = isIphone ? 1 : (RAM_OFFSET_MAP[cleanRam] ?? 0);
-      const devShift = DEVICE_OFFSET_MAP[cleanDevice] ?? 0;
+      const ramShift = RAM_OFFSET_MAP[cleanRam] ?? 0;
       const dpiShift = cleanMode === "with_dpi" ? 1 : -1;
-      const totalShift = ramShift + devShift + dpiShift;
+      const totalShift = ramShift + dpiShift;
 
       const gen = clampSensi(plan.gen + totalShift);
       const red = clampSensi(plan.red + totalShift);
@@ -1485,19 +1501,15 @@
       const snip = clampSensi(plan.snip + totalShift);
       const free = clampSensi(plan.free + totalShift);
 
-      let dpiValue = "आपको डीपीआई वाला नहीं चाहिए";
-      if (cleanMode === "with_dpi") {
-        dpiValue = isIphone
-          ? "आपको डीपीआई वाला चाहिए (आईफ़ोन टच स्पीड तेज़ रखें)"
-          : `आपको डीपीआई वाला चाहिए (${RAM_DPI_MAP[cleanRam] || "500 डीपीआई"} • ${plan.dpiWith})`;
-      }
+      const dpiChoiceText = cleanMode === "with_dpi"
+        ? "आपको डीपीआई वाला चाहिए"
+        : "आपको डीपीआई वाला नहीं चाहिए";
 
       return {
-        device: cleanDevice,
-        ram: isIphone ? `${cleanRam} (आईफ़ोन)` : `${cleanRam} रैम`,
+        ram: `${cleanRam} रैम`,
         dpiMode: cleanMode,
-        dpiLabel: cleanMode === "with_dpi" ? "आपको डीपीआई वाला चाहिए" : "आपको डीपीआई वाला नहीं चाहिए",
-        dpiValue,
+        dpiLabel: dpiChoiceText,
+        dpiValue: dpiChoiceText,
         gen,
         red,
         x2,
@@ -1642,7 +1654,6 @@
         utr: utr,
         ffUid: ffUid,
         ffNickname: ffNickname,
-        device: customPrefs ? customPrefs.device : selectedPaidDevice,
         ram: customPrefs ? customPrefs.ram : selectedPaidRam,
         dpiMode: customPrefs ? customPrefs.dpiMode : selectedPaidDpiMode,
         unlockedAt: new Date().toISOString()
@@ -1738,16 +1749,15 @@
       if (userFreqBadge) userFreqBadge.textContent = getFrequency();
     }
 
-    function formatPaidSensi(plan, device = selectedPaidDevice, ram = selectedPaidRam, dpiMode = selectedPaidDpiMode) {
+    function formatPaidSensi(plan, ram = selectedPaidRam, dpiMode = selectedPaidDpiMode) {
       const freq = getFrequency();
-      const s = computeCustomizedPaidSensi(plan, device, ram, dpiMode);
+      const s = computeCustomizedPaidSensi(plan, ram, dpiMode);
       return (
         `👑 ${plan.title} (${freq})\n` +
         `━━━━━━━━━━━━━━━━━━━━━━\n` +
         `Logo        : ${BRAND_LOGO_TEXT}\n` +
         `Website     : ${WEBSITE_NAME}\n` +
         `Owner       : ${OWNER_NAME}\n` +
-        `Device      : ${s.device}\n` +
         `RAM         : ${s.ram}\n` +
         `Mode        : ${s.dpiLabel}\n` +
         `Plan Amount : ₹${plan.price}\n` +
@@ -1776,7 +1786,7 @@
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-yaak" onclick="renderCardingSection()">🃏 CARDING (₹300→₹2500 • ₹500→₹5000 • ₹600→₹7500 + Video)</button>
           <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
-          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350 • Device + RAM + DPI)</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350)</button>
           <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
@@ -2113,7 +2123,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">किसी भी पैसे वाले प्लान (₹25 से ₹350) पर क्लिक करें—वहाँ आपसे पूछा जाएगा कि <b>आपका कौन सा डिवाइस है?</b>, <b>रैम</b> चुनेंगे, और एक साइड <b>आपको डीपीआई वाला चाहिए</b> तथा दूसरे साइड <b>आपको डीपीआई वाला नहीं चाहिए</b> चुनकर सेंसिटिविटी मिलेगी।</div>
+        <div class="panel-sub">किसी भी पैसे वाले प्लान (₹25 से ₹350) पर क्लिक करें—वहाँ आपसे <b>रैम</b> और डीपीआई विकल्प (<b>आपको डीपीआई वाला चाहिए</b> / <b>आपको डीपीआई वाला नहीं चाहिए</b>) चुनकर सेंसिटिविटी मिलेगी।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
@@ -2146,7 +2156,6 @@
       const defaultUid = (profile && profile.uid) || (alreadyUnlockedThis && existingRec.ffUid) || "";
       const defaultNick = (profile && profile.nickname) || (alreadyUnlockedThis && existingRec.ffNickname) || (defaultUid ? generateNicknameFromUid(defaultUid) : "");
 
-      if (alreadyUnlockedThis && existingRec.device) selectedPaidDevice = existingRec.device;
       if (alreadyUnlockedThis && existingRec.ram) selectedPaidRam = existingRec.ram;
       if (alreadyUnlockedThis && existingRec.dpiMode) selectedPaidDpiMode = existingRec.dpiMode;
 
@@ -2160,21 +2169,16 @@
 
       const deviceSelectHtml = isPaidSensiPlan ? `
         <div class="device-selector-box" style="text-align:left;margin-top:12px;">
-          <div class="step-badge">डिवाइस और रैम चुनाव</div>
+          <div class="step-badge">रैम और डीपीआई चुनाव</div>
           <div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:6px;">📱 आपका कौन सा डिवाइस है?</div>
-          <div class="panel-sub" style="margin-bottom:8px;">पहले अपना <b>डिवाइस</b> चुनें, फिर <b>रैम</b> चुनें, और नीचे से चुनें कि <b>आपको डीपीआई वाला चाहिए</b> या <b>आपको डीपीआई वाला नहीं चाहिए</b>:</div>
+          <div class="panel-sub" style="margin-bottom:8px;">अपनी <b>रैम</b> चुनें, और नीचे से चुनें कि <b>आपको डीपीआई वाला चाहिए</b> या <b>आपको डीपीआई वाला नहीं चाहिए</b>:</div>
 
-          <label for="qrDeviceSelect" style="display:block;font-size:12px;font-weight:800;color:var(--cyan);">1. आपका कौन सा डिवाइस है?</label>
-          <select id="qrDeviceSelect" class="select-box" style="margin-top:6px;" onchange="selectedPaidDevice = this.value;">
-            ${DEVICE_OPTIONS.map(d => `<option value="${d}" ${selectedPaidDevice === d ? "selected" : ""}>${d}</option>`).join("")}
-          </select>
-
-          <label for="qrRamSelect" style="display:block;font-size:12px;font-weight:800;color:var(--gold);margin-top:10px;">2. रैम चुनें:</label>
+          <label for="qrRamSelect" style="display:block;font-size:12px;font-weight:800;color:var(--gold);">1. रैम चुनें:</label>
           <select id="qrRamSelect" class="select-box" style="margin-top:6px;" onchange="selectedPaidRam = this.value;">
             ${RAM_OPTIONS.map(r => `<option value="${r}" ${selectedPaidRam === r ? "selected" : ""}>${r} रैम</option>`).join("")}
           </select>
 
-          <label style="display:block;font-size:12px;font-weight:800;color:#e9d5ff;margin-top:10px;">3. डीपीआई विकल्प चुनें:</label>
+          <label style="display:block;font-size:12px;font-weight:800;color:#e9d5ff;margin-top:10px;">2. डीपीआई विकल्प चुनें:</label>
           <div class="choice-pill-grid">
             <button type="button" id="qrBtnWithDpi" class="choice-btn ${selectedPaidDpiMode === "with_dpi" ? "active" : ""}" onclick="setQrDpiMode('with_dpi')">आपको डीपीआई वाला चाहिए</button>
             <button type="button" id="qrBtnWithoutDpi" class="choice-btn ${selectedPaidDpiMode === "without_dpi" ? "active" : ""}" onclick="setQrDpiMode('without_dpi')">आपको डीपीआई वाला नहीं चाहिए</button>
@@ -2275,10 +2279,8 @@
       const utrEl = document.getElementById("planUtrInput");
       const keyEl = document.getElementById("planUnlockKeyInput");
       const statusEl = document.getElementById("planUtrStatus");
-      const devEl = document.getElementById("qrDeviceSelect");
       const ramEl = document.getElementById("qrRamSelect");
 
-      if (devEl) selectedPaidDevice = devEl.value;
       if (ramEl) selectedPaidRam = ramEl.value;
 
       const uidVal = uidEl ? uidEl.value.trim() : "";
@@ -2319,7 +2321,6 @@
       }
 
       savePaidRecord(selectedPlan, utrVal, uidVal, resolvedNick, {
-        device: selectedPaidDevice,
         ram: selectedPaidRam,
         dpiMode: selectedPaidDpiMode
       });
@@ -2333,15 +2334,12 @@
     }
 
     function updateUnlockedDevicePrefs(planId) {
-      const devEl = document.getElementById("unlockedDeviceSelect");
       const ramEl = document.getElementById("unlockedRamSelect");
-      if (devEl) selectedPaidDevice = devEl.value;
       if (ramEl) selectedPaidRam = ramEl.value;
 
       const recs = getPaidRecords();
       const rec = recs[getMemberStorageKey()];
       if (rec) {
-        rec.device = selectedPaidDevice;
         rec.ram = selectedPaidRam;
         rec.dpiMode = selectedPaidDpiMode;
         try { localStorage.setItem(PAID_SENSI_STORAGE_KEY, JSON.stringify(recs)); } catch (e) {}
@@ -2350,7 +2348,7 @@
       const plan = getAllPlans().find(p => p.id === planId) || selectedPlan;
       const outEl = document.getElementById("paidSensiText");
       if (outEl && typeof plan.gen !== "undefined") {
-        outEl.textContent = formatPaidSensi(plan, selectedPaidDevice, selectedPaidRam, selectedPaidDpiMode);
+        outEl.textContent = formatPaidSensi(plan, selectedPaidRam, selectedPaidDpiMode);
       }
 
       const btnWith = document.getElementById("unlockBtnWithDpi");
@@ -2510,34 +2508,24 @@
         return;
       }
 
-      const activeDev = rec.device || selectedPaidDevice;
       const activeRam = rec.ram || selectedPaidRam;
       const activeMode = rec.dpiMode || selectedPaidDpiMode;
-      selectedPaidDevice = activeDev;
       selectedPaidRam = activeRam;
       selectedPaidDpiMode = activeMode;
 
-      const textOut = formatPaidSensi(plan, activeDev, activeRam, activeMode);
+      const textOut = formatPaidSensi(plan, activeRam, activeMode);
 
       viewContainer.innerHTML = `
         <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
-        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • नीचे अपना <b>डिवाइस</b>, <b>रैम</b> और डीपीआई विकल्प चुनें—तुरंत आपकी सेंसिटिविटी अपडेट हो जाएगी।</div>
+        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • नीचे अपनी <b>रैम</b> और डीपीआई विकल्प चुनें—तुरंत आपकी सेंसिटिविटी अपडेट हो जाएगी।</div>
 
         <div class="device-selector-box">
           <div style="font-size:15px;font-weight:900;color:#fff;">📱 आपका कौन सा डिवाइस है?</div>
-          <div class="grid-2" style="margin-top:8px;">
-            <div>
-              <label for="unlockedDeviceSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--cyan);">डिवाइस चुनें:</label>
-              <select id="unlockedDeviceSelect" class="select-box" style="margin-top:4px;" onchange="updateUnlockedDevicePrefs('${plan.id}')">
-                ${DEVICE_OPTIONS.map(d => `<option value="${d}" ${activeDev === d ? "selected" : ""}>${d}</option>`).join("")}
-              </select>
-            </div>
-            <div>
-              <label for="unlockedRamSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--gold);">रैम चुनें:</label>
-              <select id="unlockedRamSelect" class="select-box" style="margin-top:4px;" onchange="updateUnlockedDevicePrefs('${plan.id}')">
-                ${RAM_OPTIONS.map(r => `<option value="${r}" ${activeRam === r ? "selected" : ""}>${r} रैम</option>`).join("")}
-              </select>
-            </div>
+          <div style="margin-top:8px;">
+            <label for="unlockedRamSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--gold);">रैम चुनें:</label>
+            <select id="unlockedRamSelect" class="select-box" style="margin-top:4px;" onchange="updateUnlockedDevicePrefs('${plan.id}')">
+              ${RAM_OPTIONS.map(r => `<option value="${r}" ${activeRam === r ? "selected" : ""}>${r} रैम</option>`).join("")}
+            </select>
           </div>
 
           <div style="margin-top:10px;">
