@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ABHI SARKAR" />
+  <link rel="apple-touch-icon" href="IMG_20261213_064831_116.jpg" />
   <title>ABHI SARKAR — PRITAM SINGH | H4X</title>
   <style>
     :root {
@@ -73,7 +78,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 14px;
       background: rgba(10, 7, 22, 0.93);
       backdrop-filter: blur(14px);
@@ -86,6 +91,13 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+    }
+
+    .nav-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .nav-avatar-img {
@@ -132,11 +144,24 @@
       color: #e0f2fe;
       font-size: 11px;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .nav-install-btn {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border: 1px solid rgba(254, 240, 138, 0.7);
+      color: #181002;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
     }
 
     .wrap {
@@ -237,6 +262,20 @@
       border: 1px solid rgba(168, 85, 247, 0.3);
       padding: 5px 12px;
       border-radius: 999px;
+    }
+
+    .install-banner-box {
+      background: linear-gradient(135deg, rgba(42, 22, 78, 0.96), rgba(14, 24, 48, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
     }
 
     .panel {
@@ -856,7 +895,7 @@
     .media-preview-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.35); background: #070510; display: block; }
     .media-iframe { width: 100%; height: 240px; border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 12px; background: #070510; }
 
-    /* Welcome Sticker Popup Modal on Price Click */
+    /* Welcome Sticker Popup Modal on Price Click & Install Guide Modal */
     .sticker-overlay {
       position: fixed;
       inset: 0;
@@ -871,7 +910,7 @@
 
     .sticker-modal {
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       background: linear-gradient(160deg, rgba(35, 20, 72, 0.98), rgba(10, 8, 22, 0.99));
       border: 2px solid rgba(251, 191, 36, 0.75);
       border-radius: 26px;
@@ -945,7 +984,10 @@
         <div class="nav-status"><span class="status-dot"></span> Online • 24/7 instant delivery</div>
       </div>
     </div>
-    <button type="button" class="nav-pill-btn" onclick="openVerifiedLink('store')">▲ APP</button>
+    <div class="nav-right-actions">
+      <button type="button" id="topInstallBtn" class="nav-install-btn" onclick="triggerInstallApp()">📲 Install App</button>
+      <button type="button" class="nav-pill-btn" onclick="openVerifiedLink('store')">▲ APP</button>
+    </div>
   </header>
 
   <div class="wrap">
@@ -962,6 +1004,15 @@
           <span class="mini-pill">🛡️ Verified</span>
           <span class="mini-pill">👑 VIP Rates</span>
         </div>
+      </div>
+
+      <!-- Install App Banner -->
+      <div class="install-banner-box">
+        <div style="flex:1;min-width:210px;">
+          <div style="font-size:13.5px;font-weight:900;color:var(--gold);">📲 फोन में ऐप की तरह डाउनलोड / इंस्टॉल करें</div>
+          <div style="font-size:11.5px;color:#e2e8f0;margin-top:3px;line-height:1.45;">एक क्लिक में अपने फ़ोन की होम स्क्रीन पर <b>ABHI SARKAR</b> ऐप जोड़ें और सीधे एक टैप में खोलें।</div>
+        </div>
+        <button type="button" class="hbtn hbtn-gold hbtn-sm" style="width:auto;padding:10px 15px;" onclick="triggerInstallApp()">⬇️ Install App</button>
       </div>
 
       <div class="panel">
@@ -1060,10 +1111,10 @@
           <div class="quick-code">CH // 03</div>
           <div class="quick-name">Tutorial</div>
         </div>
-        <div class="quick-tile" onclick="openVerifiedLink('store')">
-          <div class="quick-icon-box">📱</div>
+        <div class="quick-tile" onclick="triggerInstallApp()">
+          <div class="quick-icon-box">📲</div>
           <div class="quick-code">CH // 04</div>
-          <div class="quick-name">Get App</div>
+          <div class="quick-name">Install App</div>
         </div>
       </div>
 
@@ -1108,6 +1159,7 @@
         <div class="user-chip">
           <span id="activeUserEmailChip" class="user-email-pill"></span>
           <span class="user-vip-badge">⚡ H4X</span>
+          <button type="button" class="hbtn hbtn-gold hbtn-sm" style="width:auto;" onclick="triggerInstallApp()">📲 Install App</button>
           <button type="button" class="hbtn hbtn-ghost hbtn-sm" style="width:auto;" onclick="logoutCurrentUser()">लॉगआउट</button>
         </div>
       </div>
@@ -1116,7 +1168,7 @@
     </div>
   </div>
 
-  <!-- Welcome Sticker Modal on Price Click -->
+  <!-- Welcome Sticker Popup Modal on Price Click -->
   <div id="welcomeStickerOverlay" class="sticker-overlay hidden" onclick="closeWelcomeStickerModal(event)">
     <div class="sticker-modal" onclick="event.stopPropagation()">
       <div class="welcome-sticker-badge">🎉✨ WELCOME VIP STICKER ✨🎉</div>
@@ -1124,6 +1176,27 @@
       <div id="stickerPlanTitle" class="sticker-plan-title">ABHI SARKAR VIP PACK</div>
       <div id="stickerSubMsg" class="sticker-sub-msg">स्वागत है! आपने यह प्राइस चुना है—आगे QR और पेमेंट डिटेल खुल रही है।</div>
       <button type="button" class="hbtn hbtn-gold" onclick="proceedFromWelcomeSticker()">⚡ आगे QR / पेमेंट पेज पर चलें →</button>
+    </div>
+  </div>
+
+  <!-- Install App Guide Popup Modal -->
+  <div id="installGuideOverlay" class="sticker-overlay hidden" onclick="closeInstallGuideModal(event)">
+    <div class="sticker-modal" onclick="event.stopPropagation()" style="text-align:left;">
+      <div style="text-align:center;">
+        <div class="welcome-sticker-badge">📲 INSTALL ABHI SARKAR APP</div>
+      </div>
+      <div style="font-size:15px;font-weight:900;color:#fff;margin-top:12px;text-align:center;">अपने फ़ोन में ऐप कैसे डाउनलोड/इंस्टॉल करें?</div>
+      <div class="card-box" style="margin-top:10px;font-size:12px;line-height:1.6;">
+        <div style="color:var(--cyan);font-weight:800;">📱 Android (Chrome / Edge):</div>
+        <div>1. ऊपर <b>⋮ (तीन डॉट)</b> पर टैप करें।</div>
+        <div>2. <b>"Install app"</b> या <b>"Add to Home screen"</b> चुनें और <b>Install</b> दबाएँ।</div>
+        <div style="color:var(--gold);font-weight:800;margin-top:8px;">🍎 iPhone (Safari):</div>
+        <div>1. नीचे <b>Share (⬆️)</b> बटन पर टैप करें।</div>
+        <div>2. नीचे स्क्रॉल करके <b>"Add to Home Screen"</b> चुनें और <b>Add</b> दबाएँ।</div>
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" class="hbtn hbtn-gold" onclick="hideInstallGuideModal()">ठीक है, समझ गया ✅</button>
+      </div>
     </div>
   </div>
 
@@ -1183,6 +1256,93 @@
       "8GB": 2,
       "12GB": 3
     };
+
+    let deferredInstallPrompt = null;
+
+    function setupPwaManifestAndWorker() {
+      try {
+        const iconUrl = new URL("IMG_20261213_064831_116.jpg", window.location.href).href;
+        const manifestObj = {
+          name: `${WEBSITE_NAME} — ${OWNER_NAME}`,
+          short_name: WEBSITE_NAME,
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          background_color: "#06040e",
+          theme_color: "#7c3aed",
+          description: "ABHI SARKAR — PRITAM SINGH Official App",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/jpeg" },
+            { src: iconUrl, sizes: "512x512", type: "image/jpeg" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.createElement("link");
+        linkEl.rel = "manifest";
+        linkEl.href = manifestUrl;
+        document.head.appendChild(linkEl);
+      } catch (e) {}
+
+      if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+        const swCode = `
+          self.addEventListener("install", e => { self.skipWaiting(); });
+          self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showToast("📲 ऐप इंस्टॉल करने के लिए 'Install App' बटन दबाएँ!");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("✅ ABHI SARKAR ऐप आपके फ़ोन में इंस्टॉल हो गया!");
+    });
+
+    function showInstallGuideModal() {
+      const el = document.getElementById("installGuideOverlay");
+      if (el) el.classList.remove("hidden");
+    }
+
+    function hideInstallGuideModal() {
+      const el = document.getElementById("installGuideOverlay");
+      if (el) el.classList.add("hidden");
+    }
+
+    function closeInstallGuideModal(e) {
+      if (e && e.target !== document.getElementById("installGuideOverlay")) return;
+      hideInstallGuideModal();
+    }
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (choice && choice.outcome === "accepted") {
+            showToast("✅ ऐप इंस्टॉल हो रहा है...");
+            return;
+          }
+        } catch (e) {}
+      }
+      showInstallGuideModal();
+    }
+
+    setupPwaManifestAndWorker();
 
     let authMode = "login";
     let activeUserEmail = "";
@@ -1929,6 +2089,7 @@
         <div class="panel-title">${WEBSITE_NAME} — ${OWNER_NAME}</div>
         <div class="panel-sub">अपना सेक्शन चुनें—CARDING, Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
+          <button type="button" class="hbtn hbtn-gold" onclick="triggerInstallApp()">📲 फोन में ऐप डाउनलोड / इंस्टॉल करें (Install App)</button>
           <button type="button" class="hbtn hbtn-yaak" onclick="renderCardingSection()">🃏 CARDING (₹300→₹2500 • ₹500→₹5000 • ₹600→₹7500 + Video)</button>
           <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350)</button>
