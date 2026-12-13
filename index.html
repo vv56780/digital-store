@@ -3303,3 +3303,14 @@
   </script>
 </body>
 </html>
+body{background:linear-gradient(120deg,#06040e,#120a2b,#06182b,#06040e);background-size:300% 300%;animation:bgFlow 14s ease infinite}
+@keyframes bgFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shine{from{left:-60%}to{left:130%}}
+.panel,.plan-card,.why-card,.quick-tile,.showcase-box,.card-box{backdrop-filter:blur(14px);animation:rise .5s ease both}
+.plan-card,.quick-tile,.why-card{transition:transform .2s,box-shadow .2s,border-color .2s}
+.plan-card:hover,.quick-tile:hover,.why-card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(168,85,247,.4);border-color:#22d3ee}
+.hbtn{position:relative;overflow:hidden}
+.hbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.plan-price,.stat-val{text-shadow:0 0 14px rgba(251,191,36,.45)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#7c3aed;border-radius:9px}
