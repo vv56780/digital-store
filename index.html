@@ -110,6 +110,33 @@
       100% { background-position: 200% center; }
     }
 
+    /* फ़ोटो के अंदर से हल्का-हल्का ज़ूम/पैन और चमक एनिमेशन */
+    @keyframes subtlePhotoMotion {
+      0% {
+        transform: scale(1) translate3d(0px, 0px, 0);
+        filter: brightness(1) contrast(1.02);
+      }
+      50% {
+        transform: scale(1.09) translate3d(-2px, -3px, 0);
+        filter: brightness(1.1) contrast(1.06);
+      }
+      100% {
+        transform: scale(1.04) translate3d(2px, 2px, 0);
+        filter: brightness(1.04) contrast(1.03);
+      }
+    }
+
+    @keyframes subtlePhotoGlint {
+      0%, 100% {
+        opacity: 0.14;
+        transform: translateX(-65%) rotate(22deg);
+      }
+      50% {
+        opacity: 0.42;
+        transform: translateX(65%) rotate(22deg);
+      }
+    }
+
     @keyframes stickerPopIn {
       0% { opacity: 0; transform: scale(0.72) translateY(14px); }
       70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
@@ -165,6 +192,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .nav-avatar-img {
@@ -176,12 +204,14 @@
       box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
       flex-shrink: 0;
       background: #090714;
+      animation: subtlePhotoMotion 6.5s ease-in-out infinite alternate;
     }
 
     .h4x-mini-crest {
       position: absolute;
-      bottom: -4px;
-      right: -4px;
+      bottom: 1px;
+      right: 1px;
+      z-index: 3;
       background: linear-gradient(90deg, #f59e0b, #fbbf24);
       color: #160d02;
       font-size: 8px;
@@ -282,7 +312,7 @@
       padding: 16px 8px 20px;
     }
 
-    /* Ultra-Premium H4X Logo Box */
+    /* Ultra-Premium H4X Logo Box + फ़ोटो के अंदर हल्का एनिमेशन */
     .hero-logo-box {
       position: relative;
       width: 126px;
@@ -324,17 +354,44 @@
       z-index: 1;
     }
 
-    .hero-logo-img {
+    .hero-photo-frame {
       position: relative;
       z-index: 2;
       width: 100%;
       height: 100%;
       border-radius: 24px;
+      overflow: hidden;
+      background: #070510;
+    }
+
+    .hero-logo-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
       background: #070510;
       color: transparent;
       font-size: 0;
+      animation: subtlePhotoMotion 6s ease-in-out infinite alternate;
+    }
+
+    /* फ़ोटो के ऊपर धीरे-धीरे निकलने वाली हल्की चमक/एनिमेशन लहर */
+    .hero-photo-glint {
+      position: absolute;
+      inset: -40%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.06) 42%,
+        rgba(253, 224, 71, 0.24) 50%,
+        rgba(34, 211, 238, 0.14) 58%,
+        transparent 100%
+      );
+      animation: subtlePhotoGlint 4.4s ease-in-out infinite;
     }
 
     .h4x-ultra-badge {
@@ -1130,6 +1187,7 @@
       border: 1.5px solid rgba(251, 191, 36, 0.85);
       box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
       flex-shrink: 0;
+      animation: subtlePhotoMotion 6.2s ease-in-out infinite alternate;
     }
 
     .brand-title { font-size: 16px; font-weight: 900; color: #fff; }
@@ -1484,7 +1542,10 @@
     <div id="authSection">
       <div class="hero-brand">
         <div class="hero-logo-box">
-          <img src="IMG_20261213_064831_116.jpg" alt="" class="hero-logo-img" />
+          <div class="hero-photo-frame">
+            <img src="IMG_20261213_064831_116.jpg" alt="" class="hero-logo-img" />
+            <span class="hero-photo-glint"></span>
+          </div>
         </div>
         <div class="h4x-ultra-badge">✦ H4X ULTRA EDITION ✦</div>
         <div class="hero-main-title">ABHI SARKAR</div>
