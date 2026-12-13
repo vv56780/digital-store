@@ -586,13 +586,13 @@
 
     .choice-pill-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 8px;
     }
 
     .choice-btn {
-      padding: 10px 10px;
+      padding: 11px 10px;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(12, 10, 26, 0.92);
@@ -1037,12 +1037,12 @@
     const RAM_OPTIONS = ["2GB", "3GB", "4GB", "6GB", "8GB", "12GB"];
 
     const RAM_DPI_MAP = {
-      "2GB": "380 DPI",
-      "3GB": "410 DPI",
-      "4GB": "450 DPI",
-      "6GB": "510 DPI",
-      "8GB": "565 DPI",
-      "12GB": "620 DPI"
+      "2GB": "380 डीपीआई",
+      "3GB": "410 डीपीआई",
+      "4GB": "450 डीपीआई",
+      "6GB": "510 डीपीआई",
+      "8GB": "565 डीपीआई",
+      "12GB": "620 डीपीआई"
     };
 
     const RAM_OFFSET_MAP = {
@@ -1454,13 +1454,13 @@
     };
 
     const PAID_PLANS = [
-      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpiWith: "440 DPI", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
-      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpiWith: "485 DPI", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
-      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpiWith: "538 DPI", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
-      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpiWith: "575 DPI", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
-      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpiWith: "595 DPI", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
-      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpiWith: "615 DPI", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
-      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट और UTR + Key के बाद अपना Device, RAM और DPI / Without DPI चुनकर Sensi पाएँ।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpiWith: "640 DPI", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
+      { id: "p25", price: 25, badge: "₹25 ONLY", title: "₹25 — Starter One-Tap Sensi", desc: "₹25 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 194, red: 190, x2: 184, x4: 179, snip: 162, free: 186, dpiWith: "440 डीपीआई", fire: "46%", bonus: "Desert Eagle & M1887 Drag Guide (₹25 Pack)" },
+      { id: "p50", price: 50, badge: "₹50 ONLY", title: "₹50 — Pro Drag & Gloo Pack", desc: "₹50 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 196, red: 193, x2: 187, x4: 182, snip: 166, free: 189, dpiWith: "485 डीपीआई", fire: "46%", bonus: "360° Fast Gloo Wall + Jump Shot (₹50 Pack)" },
+      { id: "p99", price: 99, badge: "₹99 ONLY", title: "₹99 — VIP Pro Headshot Pack", desc: "₹99 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 198, red: 195, x2: 190, x4: 185, snip: 171, free: 192, dpiWith: "538 डीपीआई", fire: "47%", bonus: "One-Tap + Zero Recoil Dual Profile (₹99 Pack)" },
+      { id: "p199", price: 199, badge: "₹199 ONLY", title: "₹199 — Ultra God-Level Pack", desc: "₹199 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 199, red: 197, x2: 192, x4: 188, snip: 175, free: 195, dpiWith: "575 डीपीआई", fire: "47%", bonus: "Freestyle Movement + Aim Lock (₹199 Pack)" },
+      { id: "p249", price: 249, badge: "₹249 ONLY", title: "₹249 — Supreme Tournament Pack", desc: "₹249 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 199, red: 198, x2: 194, x4: 190, snip: 178, free: 196, dpiWith: "595 डीपीआई", fire: "48%", bonus: "All Gun Preset (₹249 Pack)" },
+      { id: "p300", price: 300, badge: "₹300 ONLY", title: "₹300 — Emperor Custom VIP Pack", desc: "₹300 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 200, red: 198, x2: 195, x4: 192, snip: 182, free: 198, dpiWith: "615 डीपीआई", fire: "48%", bonus: "Pointer Speed + Touch Hold (₹300 Pack)" },
+      { id: "p350", price: 350, badge: "₹350 ONLY", title: "₹350 — Immortal Legend Full VIP", desc: "₹350 पेमेंट और UTR + Key के बाद अपना डिवाइस, रैम और डीपीआई विकल्प चुनकर सेंसिटिविटी पाएँ।", gen: 200, red: 200, x2: 197, x4: 194, snip: 186, free: 200, dpiWith: "640 डीपीआई", fire: "49%", bonus: "Immortal Legend Preset (₹350 Pack)" }
     ];
 
     function clampSensi(val) {
@@ -1485,18 +1485,18 @@
       const snip = clampSensi(plan.snip + totalShift);
       const free = clampSensi(plan.free + totalShift);
 
-      let dpiValue = "Default / No DPI (बिना DPI)";
+      let dpiValue = "आपको डीपीआई वाला नहीं चाहिए";
       if (cleanMode === "with_dpi") {
         dpiValue = isIphone
-          ? "iPhone AssistiveTouch / Tracking Speed High (No Android DPI)"
-          : `${RAM_DPI_MAP[cleanRam] || "500 DPI"} (${plan.dpiWith})`;
+          ? "आपको डीपीआई वाला चाहिए (आईफ़ोन टच स्पीड तेज़ रखें)"
+          : `आपको डीपीआई वाला चाहिए (${RAM_DPI_MAP[cleanRam] || "500 डीपीआई"} • ${plan.dpiWith})`;
       }
 
       return {
         device: cleanDevice,
-        ram: isIphone ? `${cleanRam} (iOS)` : cleanRam,
+        ram: isIphone ? `${cleanRam} (आईफ़ोन)` : `${cleanRam} रैम`,
         dpiMode: cleanMode,
-        dpiLabel: cleanMode === "with_dpi" ? "WITH DPI (DPI के साथ)" : "WITHOUT DPI (बिना DPI)",
+        dpiLabel: cleanMode === "with_dpi" ? "आपको डीपीआई वाला चाहिए" : "आपको डीपीआई वाला नहीं चाहिए",
         dpiValue,
         gen,
         red,
@@ -2105,7 +2105,7 @@
             <div class="plan-name">${p.title}</div>
             <div class="plan-desc">${p.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} चुनें (Device + RAM + DPI)</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} चुनें</button>
         </div>
       `).join("");
 
@@ -2113,7 +2113,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">किसी भी पैसे वाले प्लान (₹25 से ₹350) पर क्लिक करें—पेमेंट/अनलॉक के बाद आपसे <b>आपका कौन सा डिवाइस है?</b>, <b>RAM</b> और <b>DPI / Without DPI</b> पूछा जाएगा और उसी हिसाब से सेंसिटिविटी मिलेगी।</div>
+        <div class="panel-sub">किसी भी पैसे वाले प्लान (₹25 से ₹350) पर क्लिक करें—वहाँ आपसे पूछा जाएगा कि <b>आपका कौन सा डिवाइस है?</b>, <b>रैम</b> चुनेंगे, और एक साइड <b>आपको डीपीआई वाला चाहिए</b> तथा दूसरे साइड <b>आपको डीपीआई वाला नहीं चाहिए</b> चुनकर सेंसिटिविटी मिलेगी।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
@@ -2160,24 +2160,24 @@
 
       const deviceSelectHtml = isPaidSensiPlan ? `
         <div class="device-selector-box" style="text-align:left;margin-top:12px;">
-          <div class="step-badge">DEVICE & DPI PREFERENCE</div>
-          <div style="font-size:14.5px;font-weight:900;color:#fff;margin-bottom:6px;">📱 आपका कौन सा डिवाइस है?</div>
-          <div class="panel-sub" style="margin-bottom:8px;">अपना <b>Device</b>, <b>RAM</b> और <b>DPI / Without DPI</b> अभी चुनें—अनलॉक होते ही उसी हिसाब से सेंसिटिविटी मिलेगी:</div>
+          <div class="step-badge">डिवाइस और रैम चुनाव</div>
+          <div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:6px;">📱 आपका कौन सा डिवाइस है?</div>
+          <div class="panel-sub" style="margin-bottom:8px;">पहले अपना <b>डिवाइस</b> चुनें, फिर <b>रैम</b> चुनें, और नीचे से चुनें कि <b>आपको डीपीआई वाला चाहिए</b> या <b>आपको डीपीआई वाला नहीं चाहिए</b>:</div>
 
-          <label for="qrDeviceSelect" style="display:block;font-size:12px;font-weight:800;color:var(--cyan);">1. डिवाइस चुनें (Device):</label>
+          <label for="qrDeviceSelect" style="display:block;font-size:12px;font-weight:800;color:var(--cyan);">1. आपका कौन सा डिवाइस है?</label>
           <select id="qrDeviceSelect" class="select-box" style="margin-top:6px;" onchange="selectedPaidDevice = this.value;">
             ${DEVICE_OPTIONS.map(d => `<option value="${d}" ${selectedPaidDevice === d ? "selected" : ""}>${d}</option>`).join("")}
           </select>
 
-          <label for="qrRamSelect" style="display:block;font-size:12px;font-weight:800;color:var(--gold);margin-top:10px;">2. रैम चुनें (RAM):</label>
+          <label for="qrRamSelect" style="display:block;font-size:12px;font-weight:800;color:var(--gold);margin-top:10px;">2. रैम चुनें:</label>
           <select id="qrRamSelect" class="select-box" style="margin-top:6px;" onchange="selectedPaidRam = this.value;">
-            ${RAM_OPTIONS.map(r => `<option value="${r}" ${selectedPaidRam === r ? "selected" : ""}>${r} RAM</option>`).join("")}
+            ${RAM_OPTIONS.map(r => `<option value="${r}" ${selectedPaidRam === r ? "selected" : ""}>${r} रैम</option>`).join("")}
           </select>
 
-          <label style="display:block;font-size:12px;font-weight:800;color:#e9d5ff;margin-top:10px;">3. DPI या Without DPI चुनें:</label>
+          <label style="display:block;font-size:12px;font-weight:800;color:#e9d5ff;margin-top:10px;">3. डीपीआई विकल्प चुनें:</label>
           <div class="choice-pill-grid">
-            <button type="button" id="qrBtnWithDpi" class="choice-btn ${selectedPaidDpiMode === "with_dpi" ? "active" : ""}" onclick="setQrDpiMode('with_dpi')">⚙️ WITH DPI (DPI के साथ)</button>
-            <button type="button" id="qrBtnWithoutDpi" class="choice-btn ${selectedPaidDpiMode === "without_dpi" ? "active" : ""}" onclick="setQrDpiMode('without_dpi')">🚫 WITHOUT DPI (बिना DPI)</button>
+            <button type="button" id="qrBtnWithDpi" class="choice-btn ${selectedPaidDpiMode === "with_dpi" ? "active" : ""}" onclick="setQrDpiMode('with_dpi')">आपको डीपीआई वाला चाहिए</button>
+            <button type="button" id="qrBtnWithoutDpi" class="choice-btn ${selectedPaidDpiMode === "without_dpi" ? "active" : ""}" onclick="setQrDpiMode('without_dpi')">आपको डीपीआई वाला नहीं चाहिए</button>
           </div>
         </div>
       ` : "";
@@ -2362,7 +2362,7 @@
     function setUnlockedDpiMode(planId, mode) {
       selectedPaidDpiMode = mode === "without_dpi" ? "without_dpi" : "with_dpi";
       updateUnlockedDevicePrefs(planId);
-      showToast(selectedPaidDpiMode === "with_dpi" ? "✅ WITH DPI (DPI के साथ) सेंसिटिविटी सेट" : "✅ WITHOUT DPI (बिना DPI) सेंसिटिविटी सेट");
+      showToast(selectedPaidDpiMode === "with_dpi" ? "✅ आपको डीपीआई वाला चाहिए — सेंसिटिविटी सेट" : "✅ आपको डीपीआई वाला नहीं चाहिए — सेंसिटिविटी सेट");
     }
 
     function renderVaultItemCard(item) {
@@ -2521,30 +2521,30 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
-        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • नीचे <b>आपका कौन सा डिवाइस है?</b>, <b>RAM</b> और <b>DPI / Without DPI</b> चुनें—तुरंत आपकी सेंसिटिविटी अपडेट हो जाएगी।</div>
+        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • नीचे अपना <b>डिवाइस</b>, <b>रैम</b> और डीपीआई विकल्प चुनें—तुरंत आपकी सेंसिटिविटी अपडेट हो जाएगी।</div>
 
         <div class="device-selector-box">
-          <div style="font-size:14.5px;font-weight:900;color:#fff;">📱 आपका कौन सा डिवाइस है?</div>
+          <div style="font-size:15px;font-weight:900;color:#fff;">📱 आपका कौन सा डिवाइस है?</div>
           <div class="grid-2" style="margin-top:8px;">
             <div>
-              <label for="unlockedDeviceSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--cyan);">Device चुनें:</label>
+              <label for="unlockedDeviceSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--cyan);">डिवाइस चुनें:</label>
               <select id="unlockedDeviceSelect" class="select-box" style="margin-top:4px;" onchange="updateUnlockedDevicePrefs('${plan.id}')">
                 ${DEVICE_OPTIONS.map(d => `<option value="${d}" ${activeDev === d ? "selected" : ""}>${d}</option>`).join("")}
               </select>
             </div>
             <div>
-              <label for="unlockedRamSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--gold);">RAM चुनें:</label>
+              <label for="unlockedRamSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--gold);">रैम चुनें:</label>
               <select id="unlockedRamSelect" class="select-box" style="margin-top:4px;" onchange="updateUnlockedDevicePrefs('${plan.id}')">
-                ${RAM_OPTIONS.map(r => `<option value="${r}" ${activeRam === r ? "selected" : ""}>${r} RAM</option>`).join("")}
+                ${RAM_OPTIONS.map(r => `<option value="${r}" ${activeRam === r ? "selected" : ""}>${r} रैम</option>`).join("")}
               </select>
             </div>
           </div>
 
           <div style="margin-top:10px;">
-            <label style="display:block;font-size:11.5px;font-weight:800;color:#e9d5ff;">DPI Option चुनें:</label>
+            <label style="display:block;font-size:11.5px;font-weight:800;color:#e9d5ff;">डीपीआई विकल्प चुनें:</label>
             <div class="choice-pill-grid">
-              <button type="button" id="unlockBtnWithDpi" class="choice-btn ${activeMode === "with_dpi" ? "active" : ""}" onclick="setUnlockedDpiMode('${plan.id}', 'with_dpi')">⚙️ WITH DPI (DPI के साथ)</button>
-              <button type="button" id="unlockBtnWithoutDpi" class="choice-btn ${activeMode === "without_dpi" ? "active" : ""}" onclick="setUnlockedDpiMode('${plan.id}', 'without_dpi')">🚫 WITHOUT DPI (बिना DPI)</button>
+              <button type="button" id="unlockBtnWithDpi" class="choice-btn ${activeMode === "with_dpi" ? "active" : ""}" onclick="setUnlockedDpiMode('${plan.id}', 'with_dpi')">आपको डीपीआई वाला चाहिए</button>
+              <button type="button" id="unlockBtnWithoutDpi" class="choice-btn ${activeMode === "without_dpi" ? "active" : ""}" onclick="setUnlockedDpiMode('${plan.id}', 'without_dpi')">आपको डीपीआई वाला नहीं चाहिए</button>
             </div>
           </div>
         </div>
