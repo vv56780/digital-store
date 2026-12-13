@@ -39,7 +39,7 @@
 
     .hidden { display: none !important; }
 
-    /* Sticky Top Navbar like screenshot */
+    /* Sticky Top Navbar */
     .sticky-nav {
       position: sticky;
       top: 0;
@@ -49,7 +49,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(11, 8, 24, 0.9);
+      background: rgba(11, 8, 24, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -61,19 +61,15 @@
       min-width: 0;
     }
 
-    .nav-avatar {
-      width: 34px;
-      height: 34px;
+    .nav-avatar-img {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 11px;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      object-fit: cover;
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
       flex-shrink: 0;
+      background: #090714;
     }
 
     .nav-title {
@@ -128,28 +124,23 @@
     }
 
     .hero-logo-box {
-      width: 86px;
-      height: 86px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 12px;
       border-radius: 22px;
-      background: linear-gradient(145deg, #2e1065, #1e1b4b);
-      border: 2px solid rgba(192, 132, 252, 0.65);
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.42);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #22d3ee);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45), 0 0 34px rgba(139, 92, 246, 0.35);
+      overflow: hidden;
     }
 
-    .hero-logo-crown { font-size: 18px; line-height: 1; }
-    .hero-logo-h4x {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #f5d0fe, #67e8f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      object-fit: cover;
+      display: block;
+      background: #070510;
     }
 
     .hero-main-title {
@@ -376,7 +367,7 @@
       color: #6ee7b7;
     }
 
-    /* Showcase Banner like bottom section of screenshot */
+    /* Showcase Banner */
     .showcase-box {
       background: linear-gradient(160deg, rgba(25, 17, 48, 0.96), rgba(11, 9, 22, 0.98));
       border: 1px solid rgba(139, 92, 246, 0.35);
@@ -524,6 +515,21 @@
       border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 14px;
+    }
+
+    .topbar-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      flex-shrink: 0;
     }
 
     .brand-title { font-size: 16px; font-weight: 900; color: #fff; }
@@ -762,7 +768,7 @@
   <!-- Sticky Header -->
   <header class="sticky-nav">
     <div class="nav-left">
-      <div class="nav-avatar">H4X</div>
+      <img src="logo.jpg" alt="ABHI SARKAR Logo" class="nav-avatar-img" />
       <div>
         <div class="nav-title">ABHI SARKAR — PRITAM SINGH</div>
         <div class="nav-status"><span class="status-dot"></span> Online • 24/7 instant delivery</div>
@@ -776,8 +782,7 @@
     <div id="authSection">
       <div class="hero-brand">
         <div class="hero-logo-box">
-          <div class="hero-logo-crown">👑</div>
-          <div class="hero-logo-h4x">H4X</div>
+          <img src="logo.jpg" alt="H4X Logo" class="hero-logo-img" />
         </div>
         <div class="hero-main-title">ABHI SARKAR</div>
         <div class="hero-sub-title">PRITAM SINGH • Official Portal</div>
@@ -918,12 +923,15 @@
     <!-- Main App Section after Login -->
     <div id="appSection" class="hidden">
       <div class="topbar">
-        <div>
-          <div class="brand-title">👑 ABHI SARKAR — PRITAM SINGH</div>
-          <div class="brand-sub">
-            Logo: <span style="color:#c084fc;font-weight:700;">H4X</span> •
-            Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">ABHI SARKAR VIP</span> •
-            Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
+        <div class="topbar-brand-row">
+          <img src="logo.jpg" alt="ABHI SARKAR Logo" class="topbar-logo-img" />
+          <div>
+            <div class="brand-title">👑 ABHI SARKAR — PRITAM SINGH</div>
+            <div class="brand-sub">
+              Logo: <span style="color:#38bdf8;font-weight:700;">H4X</span> •
+              Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">ABHI SARKAR VIP</span> •
+              Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
+            </div>
           </div>
         </div>
         <div class="user-chip">
