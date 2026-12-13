@@ -6,15 +6,15 @@
   <title>ABHI SARKAR — PRITAM SINGH | H4X</title>
   <style>
     :root {
-      --bg: #070510;
+      --bg: #06040e;
       --bg-2: #0d091d;
-      --card: rgba(18, 14, 34, 0.92);
-      --card-2: rgba(25, 19, 46, 0.96);
+      --card: rgba(18, 13, 35, 0.94);
+      --card-2: rgba(26, 19, 49, 0.97);
       --input-bg: #090714;
-      --border: rgba(139, 92, 246, 0.28);
-      --border-bright: rgba(168, 85, 247, 0.65);
+      --border: rgba(139, 92, 246, 0.3);
+      --border-bright: rgba(168, 85, 247, 0.72);
       --text: #f5f3ff;
-      --muted: #9b93bd;
+      --muted: #a39bc7;
       --purple: #a855f7;
       --violet: #7c3aed;
       --cyan: #22d3ee;
@@ -29,9 +29,9 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.28) 0%, transparent 46%),
-        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 15% 65%, rgba(251, 191, 36, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.3) 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 12% 70%, rgba(251, 191, 36, 0.08) 0%, transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -47,11 +47,22 @@
 
     @keyframes pulseGlow {
       0%, 100% {
-        box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), 0 0 38px rgba(168, 85, 247, 0.35);
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.48), 0 0 42px rgba(168, 85, 247, 0.36);
       }
       50% {
-        box-shadow: 0 0 30px rgba(34, 211, 238, 0.7), 0 0 52px rgba(251, 191, 36, 0.32);
+        box-shadow: 0 0 34px rgba(34, 211, 238, 0.75), 0 0 58px rgba(251, 191, 36, 0.38);
       }
+    }
+
+    @keyframes stickerPopIn {
+      0% { opacity: 0; transform: scale(0.72) translateY(14px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
     }
 
     /* Sticky Top Navbar */
@@ -64,9 +75,10 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(11, 8, 24, 0.92);
+      background: rgba(10, 7, 22, 0.93);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(168, 85, 247, 0.24);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
     }
 
     .nav-left {
@@ -81,7 +93,7 @@
       height: 36px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      border: 1.5px solid rgba(56, 189, 248, 0.8);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
       flex-shrink: 0;
       background: #090714;
@@ -115,8 +127,8 @@
     }
 
     .nav-pill-btn {
-      background: linear-gradient(135deg, rgba(45, 25, 85, 0.95), rgba(20, 16, 42, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(55, 28, 105, 0.96), rgba(20, 16, 42, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.5);
       color: #e0f2fe;
       font-size: 11px;
       font-weight: 800;
@@ -124,7 +136,7 @@
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
     }
 
     .wrap {
@@ -141,8 +153,8 @@
 
     .hero-logo-box {
       position: relative;
-      width: 108px;
-      height: 108px;
+      width: 110px;
+      height: 110px;
       margin: 0 auto 14px;
       border-radius: 26px;
       padding: 4px;
@@ -157,17 +169,17 @@
     .hero-logo-box::before {
       content: "";
       position: absolute;
-      width: 170%;
-      height: 170%;
+      width: 175%;
+      height: 175%;
       background: conic-gradient(
         from 0deg,
         #22d3ee 0deg,
-        #a855f7 100deg,
-        #fbbf24 190deg,
+        #a855f7 95deg,
+        #fbbf24 185deg,
         #ec4899 275deg,
         #22d3ee 360deg
       );
-      animation: spinRing 3.2s linear infinite;
+      animation: spinRing 3s linear infinite;
       z-index: 0;
     }
 
@@ -194,7 +206,7 @@
     }
 
     .hero-main-title {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 900;
       letter-spacing: 0.7px;
       background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 50%, #67e8f9 100%);
@@ -222,7 +234,7 @@
       font-weight: 700;
       color: #e2e8f0;
       background: rgba(24, 19, 44, 0.92);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.3);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -233,7 +245,7 @@
       border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
     .panel-title {
@@ -353,7 +365,7 @@
       transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .hbtn:hover { box-shadow: 0 6px 20px rgba(139, 92, 246, 0.28); }
+    .hbtn:hover { box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3); }
     .hbtn:active { transform: scale(0.985); }
     .hbtn-sm { padding: 8px 11px; font-size: 11.5px; border-radius: 10px; }
 
@@ -424,11 +436,11 @@
     /* Showcase Banner */
     .showcase-box {
       background: linear-gradient(160deg, rgba(28, 18, 54, 0.96), rgba(11, 9, 22, 0.98));
-      border: 1px solid rgba(139, 92, 246, 0.4);
+      border: 1px solid rgba(139, 92, 246, 0.42);
       border-radius: 22px;
       padding: 18px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
     }
 
     .eyebrow-badge {
@@ -465,7 +477,7 @@
 
     .stat-mini-card {
       background: rgba(10, 8, 20, 0.88);
-      border: 1px solid rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.2);
       border-radius: 12px;
       padding: 10px 8px;
       text-align: center;
@@ -510,7 +522,7 @@
 
     .quick-tile {
       background: var(--card);
-      border: 1px solid rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.22);
       border-radius: 15px;
       padding: 14px 10px;
       text-align: center;
@@ -520,7 +532,7 @@
 
     .quick-tile:hover {
       border-color: var(--border-bright);
-      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.22);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.24);
     }
     .quick-tile:active { transform: scale(0.98); }
 
@@ -552,7 +564,7 @@
 
     .why-card {
       background: var(--card);
-      border: 1px solid rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.22);
       border-radius: 15px;
       padding: 13px;
     }
@@ -569,7 +581,7 @@
       justify-content: space-between;
       gap: 10px;
       background: linear-gradient(135deg, rgba(25, 18, 48, 0.96), rgba(13, 10, 26, 0.98));
-      border: 1px solid rgba(168, 85, 247, 0.42);
+      border: 1px solid rgba(168, 85, 247, 0.45);
       border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -587,8 +599,8 @@
       height: 46px;
       border-radius: 12px;
       object-fit: cover;
-      border: 1.5px solid rgba(56, 189, 248, 0.75);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+      border: 1.5px solid rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
       flex-shrink: 0;
     }
 
@@ -632,11 +644,12 @@
     }
 
     .device-selector-box {
-      background: linear-gradient(155deg, rgba(26, 18, 54, 0.97), rgba(10, 8, 22, 0.99));
-      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: linear-gradient(155deg, rgba(28, 18, 58, 0.98), rgba(10, 8, 22, 0.99));
+      border: 1.5px solid rgba(168, 85, 247, 0.62);
       border-radius: 18px;
       padding: 16px;
       margin-top: 12px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.22);
     }
 
     .choice-pill-grid {
@@ -662,7 +675,7 @@
       background: linear-gradient(90deg, #8b5cf6, #06b6d4);
       color: #ffffff;
       border-color: #38bdf8;
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
     }
 
     .uid-gate-box {
@@ -722,23 +735,24 @@
 
     .plan-card {
       background: linear-gradient(165deg, rgba(27, 20, 54, 0.96), rgba(11, 9, 24, 0.98));
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.38);
       border-radius: 18px;
       padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
     }
 
     .diamond-card {
       background: linear-gradient(170deg, rgba(16, 32, 58, 0.97), rgba(9, 12, 24, 0.99));
-      border: 1.5px solid rgba(34, 211, 238, 0.4);
+      border: 1.5px solid rgba(34, 211, 238, 0.42);
     }
 
     .yaak-card {
       background: linear-gradient(170deg, rgba(46, 16, 70, 0.97), rgba(10, 10, 24, 0.99));
-      border: 1.5px solid rgba(232, 121, 249, 0.5);
+      border: 1.5px solid rgba(232, 121, 249, 0.52);
     }
 
     .diamond-hero { font-size: 21px; font-weight: 900; color: var(--cyan); margin-top: 6px; }
@@ -805,10 +819,10 @@
     }
 
     .sensi-block {
-      background: rgba(8, 6, 18, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 12px;
+      background: rgba(8, 6, 18, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 13px;
       margin-top: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
@@ -841,6 +855,69 @@
 
     .media-preview-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.35); background: #070510; display: block; }
     .media-iframe { width: 100%; height: 240px; border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 12px; background: #070510; }
+
+    /* Welcome Sticker Popup Modal on Price Click */
+    .sticker-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(4, 3, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .sticker-modal {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(160deg, rgba(35, 20, 72, 0.98), rgba(10, 8, 22, 0.99));
+      border: 2px solid rgba(251, 191, 36, 0.75);
+      border-radius: 26px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.45), 0 18px 45px rgba(0, 0, 0, 0.75);
+      animation: stickerPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .welcome-sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #fde047);
+      color: #160d02;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+      animation: stickerFloat 2.2s ease-in-out infinite;
+    }
+
+    .sticker-price-tag {
+      margin: 14px auto 6px;
+      display: inline-block;
+      font-size: 28px;
+      font-weight: 900;
+      color: #67e8f9;
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+    }
+
+    .sticker-plan-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .sticker-sub-msg {
+      font-size: 12px;
+      color: #d8d0f5;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
 
     .toast {
       position: fixed;
@@ -1039,6 +1116,17 @@
     </div>
   </div>
 
+  <!-- Welcome Sticker Modal on Price Click -->
+  <div id="welcomeStickerOverlay" class="sticker-overlay hidden" onclick="closeWelcomeStickerModal(event)">
+    <div class="sticker-modal" onclick="event.stopPropagation()">
+      <div class="welcome-sticker-badge">🎉✨ WELCOME VIP STICKER ✨🎉</div>
+      <div id="stickerPriceDisplay" class="sticker-price-tag">₹25</div>
+      <div id="stickerPlanTitle" class="sticker-plan-title">ABHI SARKAR VIP PACK</div>
+      <div id="stickerSubMsg" class="sticker-sub-msg">स्वागत है! आपने यह प्राइस चुना है—आगे QR और पेमेंट डिटेल खुल रही है।</div>
+      <button type="button" class="hbtn hbtn-gold" onclick="proceedFromWelcomeSticker()">⚡ आगे QR / पेमेंट पेज पर चलें →</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1078,6 +1166,15 @@
 
     const RAM_OPTIONS = ["2GB", "3GB", "4GB", "6GB", "8GB", "12GB"];
 
+    const RAM_BASE_DPI_MAP = {
+      "2GB": 380,
+      "3GB": 410,
+      "4GB": 440,
+      "6GB": 490,
+      "8GB": 565,
+      "12GB": 625
+    };
+
     const RAM_OFFSET_MAP = {
       "2GB": -2,
       "3GB": -1,
@@ -1092,6 +1189,8 @@
     let paymentCountdownInterval = null;
     let paymentRemainingSeconds = PAYMENT_TIMER_SECONDS;
     let monthlyDiscountApplied = false;
+    let pendingStickerAction = null;
+    let stickerAutoAdvanceTimer = null;
 
     let selectedPaidRam = "8GB";
     let selectedPaidDpiMode = "with_dpi";
@@ -1110,12 +1209,53 @@
     const userFreqBadge = document.getElementById("userFreqBadge");
     const viewContainer = document.getElementById("viewContainer");
     const toastEl = document.getElementById("toast");
+    const welcomeStickerOverlay = document.getElementById("welcomeStickerOverlay");
+    const stickerPriceDisplay = document.getElementById("stickerPriceDisplay");
+    const stickerPlanTitle = document.getElementById("stickerPlanTitle");
+    const stickerSubMsg = document.getElementById("stickerSubMsg");
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.remove("hidden");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2400);
+    }
+
+    function showWelcomeStickerAndRun(priceText, titleText, actionFn) {
+      if (stickerAutoAdvanceTimer) {
+        clearTimeout(stickerAutoAdvanceTimer);
+        stickerAutoAdvanceTimer = null;
+      }
+      pendingStickerAction = actionFn;
+      if (stickerPriceDisplay) stickerPriceDisplay.textContent = priceText;
+      if (stickerPlanTitle) stickerPlanTitle.textContent = titleText;
+      if (stickerSubMsg) {
+        stickerSubMsg.innerHTML = `<b>${WEBSITE_NAME}</b> में आपका स्वागत है! आपने <b>${priceText}</b> वाला पैक चुना है।`;
+      }
+      if (welcomeStickerOverlay) {
+        welcomeStickerOverlay.classList.remove("hidden");
+      }
+      stickerAutoAdvanceTimer = setTimeout(() => {
+        proceedFromWelcomeSticker();
+      }, 1100);
+    }
+
+    function proceedFromWelcomeSticker() {
+      if (stickerAutoAdvanceTimer) {
+        clearTimeout(stickerAutoAdvanceTimer);
+        stickerAutoAdvanceTimer = null;
+      }
+      if (welcomeStickerOverlay) {
+        welcomeStickerOverlay.classList.add("hidden");
+      }
+      const fn = pendingStickerAction;
+      pendingStickerAction = null;
+      if (typeof fn === "function") fn();
+    }
+
+    function closeWelcomeStickerModal(e) {
+      if (e && e.target !== welcomeStickerOverlay) return;
+      proceedFromWelcomeSticker();
     }
 
     function togglePasswordVisibility() {
@@ -1501,13 +1641,17 @@
       const snip = clampSensi(plan.snip + totalShift);
       const free = clampSensi(plan.free + totalShift);
 
+      const baseDpi = RAM_BASE_DPI_MAP[cleanRam] ?? 565;
+      const dpiNumber = cleanMode === "with_dpi" ? baseDpi + 25 : Math.max(360, baseDpi - 60);
+
       const dpiChoiceText = cleanMode === "with_dpi"
-        ? "आपको डीपीआई वाला चाहिए"
-        : "आपको डीपीआई वाला नहीं चाहिए";
+        ? `आपको डीपीआई वाला चाहिए (DPI: ${dpiNumber})`
+        : `आपको डीपीआई वाला नहीं चाहिए (DPI: ${dpiNumber})`;
 
       return {
         ram: `${cleanRam} रैम`,
         dpiMode: cleanMode,
+        dpiNumber,
         dpiLabel: dpiChoiceText,
         dpiValue: dpiChoiceText,
         gen,
@@ -1760,6 +1904,7 @@
         `Owner       : ${OWNER_NAME}\n` +
         `RAM         : ${s.ram}\n` +
         `Mode        : ${s.dpiLabel}\n` +
+        `DPI Number  : ${s.dpiNumber}\n` +
         `Plan Amount : ₹${plan.price}\n` +
         `General     : ${s.gen}\n` +
         `Red Dot     : ${s.red}\n` +
@@ -1787,7 +1932,7 @@
           <button type="button" class="hbtn hbtn-yaak" onclick="renderCardingSection()">🃏 CARDING (₹300→₹2500 • ₹500→₹5000 • ₹600→₹7500 + Video)</button>
           <button type="button" class="hbtn hbtn-diamond" onclick="renderDiamondTopUp()">💎 Free Fire Diamonds • Elite Pass • Evo Gun • Weekly ₹40 • ${monthlyLabel} • VS Pass</button>
           <button type="button" class="hbtn hbtn-premium" onclick="renderPaidPlans()">👑 Paid Sensi Plans (₹25 – ₹350)</button>
-          <button type="button" class="hbtn hbtn-secret" onclick="openQrPayment('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
+          <button type="button" class="hbtn hbtn-secret" onclick="onPriceCardClick('p650')">🔒 Ultimate Secret Vault ₹650 (43 Pro Files • Videos + Sensi + Drag)</button>
           <button type="button" class="hbtn hbtn-gold" onclick="renderResellerUpgrade()">🚀 Reseller Upgrade (₹50 / ₹75 / ₹100)</button>
           ${unlocked ? `<button type="button" class="hbtn hbtn-success" onclick="renderUnlockedSensiView()">🔓 My Unlocked Plan (${unlocked.title})</button>` : ""}
           <button type="button" class="hbtn hbtn-primary" onclick="renderFreeSensi()">⚡ Free Sensitivity (2GB – 12GB & iPhone)</button>
@@ -1798,6 +1943,13 @@
           <button type="button" class="hbtn hbtn-ghost" onclick="openVerifiedLink('store')">🌐 Official Store Link</button>
         </div>
       `;
+    }
+
+    function onPriceCardClick(planId, overridePrice = null, overrideTitle = null) {
+      const plan = getAllPlans().find(x => x.id === planId) || PAID_PLANS[0];
+      const displayPrice = overridePrice !== null ? `₹${overridePrice}` : `₹${plan.price}`;
+      const displayTitle = overrideTitle || plan.title;
+      showWelcomeStickerAndRun(displayPrice, displayTitle, () => openQrPayment(plan.id));
     }
 
     function renderCardingSection() {
@@ -1813,7 +1965,7 @@
             <div class="diamond-bonus">Pay ₹${item.price} → Get ₹${item.redeemValue} Value</div>
             <div class="plan-desc">${item.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-yaak" onclick="openQrPayment('${item.id}')">🃏 ₹${item.price} → ₹${item.redeemValue} Value</button>
+          <button type="button" class="hbtn hbtn-yaak" onclick="onPriceCardClick('${item.id}')">🃏 ₹${item.price} → ₹${item.redeemValue} Value</button>
         </div>
       `).join("");
 
@@ -1949,7 +2101,7 @@
               <div class="plan-desc">${d.desc}</div>
             </div>
             <div class="card-actions">
-              <button type="button" class="hbtn hbtn-diamond" onclick="openQrPayment('${d.id}')">💎 Buy ₹${d.price} →</button>
+              <button type="button" class="hbtn hbtn-diamond" onclick="onPriceCardClick('${d.id}', ${d.price}, '${d.title.replace(/'/g, "\\'")}')">💎 Buy ₹${d.price} →</button>
               ${discountBtnHtml}
             </div>
           </div>
@@ -2089,7 +2241,7 @@
             <div class="plan-name">${r.title}</div>
             <div class="plan-desc">${r.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${r.id}')">🚀 ₹${r.price} Reseller QR & UPI</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="onPriceCardClick('${r.id}')">🚀 ₹${r.price} Reseller QR & UPI</button>
         </div>
       `).join("");
 
@@ -2115,7 +2267,7 @@
             <div class="plan-name">${p.title}</div>
             <div class="plan-desc">${p.desc}</div>
           </div>
-          <button type="button" class="hbtn hbtn-premium" onclick="openQrPayment('${p.id}')">👑 ₹${p.price} चुनें</button>
+          <button type="button" class="hbtn hbtn-premium" onclick="onPriceCardClick('${p.id}')">👑 ₹${p.price} चुनें</button>
         </div>
       `).join("");
 
@@ -2123,7 +2275,7 @@
 
       viewContainer.innerHTML = `
         <div class="panel-title">👑 PREMIUM SENSI PLANS (₹25 – ₹350)</div>
-        <div class="panel-sub">किसी भी पैसे वाले प्लान (₹25 से ₹350) पर क्लिक करें—वहाँ आपसे <b>रैम</b> और डीपीआई विकल्प (<b>आपको डीपीआई वाला चाहिए</b> / <b>आपको डीपीआई वाला नहीं चाहिए</b>) चुनकर सेंसिटिविटी मिलेगी।</div>
+        <div class="panel-sub">किसी भी पैसे वाले प्लान (₹25 से ₹350) पर क्लिक करें—वहाँ आपसे <b>रैम</b> और डीपीआई विकल्प (<b>आपको डीपीआई वाला चाहिए</b> / <b>आपको डीपीआई वाला नहीं चाहिए</b>) चुनकर DPI नंबर के साथ सेंसिटिविटी मिलेगी।</div>
         <div class="plan-grid">${cardsHtml}</div>
 
         <div class="secret-vault-box">
@@ -2135,7 +2287,7 @@
           <div class="plan-name" style="font-size:17px;margin-top:8px;color:var(--gold);">${SECRET_PREMIUM_650.title}</div>
           <div class="plan-desc" style="margin-top:6px;color:#dbe4f5;">${SECRET_PREMIUM_650.desc}</div>
           <ul class="feature-list">${highlightsHtml}</ul>
-          <button type="button" class="hbtn hbtn-gold" onclick="openQrPayment('p650')">👑 ₹650 Secret Mega Vault का QR & UPI खोलें</button>
+          <button type="button" class="hbtn hbtn-gold" onclick="onPriceCardClick('p650')">👑 ₹650 Secret Mega Vault का QR & UPI खोलें</button>
         </div>
 
         <div style="margin-top:14px;">
@@ -2174,7 +2326,7 @@
           <div class="panel-sub" style="margin-bottom:8px;">अपनी <b>रैम</b> चुनें, और नीचे से चुनें कि <b>आपको डीपीआई वाला चाहिए</b> या <b>आपको डीपीआई वाला नहीं चाहिए</b>:</div>
 
           <label for="qrRamSelect" style="display:block;font-size:12px;font-weight:800;color:var(--gold);">1. रैम चुनें:</label>
-          <select id="qrRamSelect" class="select-box" style="margin-top:6px;" onchange="selectedPaidRam = this.value;">
+          <select id="qrRamSelect" class="select-box" style="margin-top:6px;" onchange="selectedPaidRam = this.value; refreshQrLiveDpiBadge();">
             ${RAM_OPTIONS.map(r => `<option value="${r}" ${selectedPaidRam === r ? "selected" : ""}>${r} रैम</option>`).join("")}
           </select>
 
@@ -2183,6 +2335,7 @@
             <button type="button" id="qrBtnWithDpi" class="choice-btn ${selectedPaidDpiMode === "with_dpi" ? "active" : ""}" onclick="setQrDpiMode('with_dpi')">आपको डीपीआई वाला चाहिए</button>
             <button type="button" id="qrBtnWithoutDpi" class="choice-btn ${selectedPaidDpiMode === "without_dpi" ? "active" : ""}" onclick="setQrDpiMode('without_dpi')">आपको डीपीआई वाला नहीं चाहिए</button>
           </div>
+          <div id="qrLiveDpiPreview" style="margin-top:10px;font-size:12px;font-weight:800;color:var(--cyan);"></div>
         </div>
       ` : "";
 
@@ -2262,7 +2415,15 @@
         </div>
       `;
 
+      refreshQrLiveDpiBadge();
       startPaymentTimer("planTimerClock");
+    }
+
+    function refreshQrLiveDpiBadge() {
+      const el = document.getElementById("qrLiveDpiPreview");
+      if (!el) return;
+      const calc = computeCustomizedPaidSensi(selectedPlan, selectedPaidRam, selectedPaidDpiMode);
+      el.textContent = `📊 चुनी गई DPI: ${calc.dpiNumber} (${calc.ram})`;
     }
 
     function setQrDpiMode(mode) {
@@ -2271,6 +2432,7 @@
       const btnWithout = document.getElementById("qrBtnWithoutDpi");
       if (btnWith) btnWith.classList.toggle("active", selectedPaidDpiMode === "with_dpi");
       if (btnWithout) btnWithout.classList.toggle("active", selectedPaidDpiMode === "without_dpi");
+      refreshQrLiveDpiBadge();
     }
 
     function verifyPlanUtrAndUnlock() {
@@ -2351,6 +2513,12 @@
         outEl.textContent = formatPaidSensi(plan, selectedPaidRam, selectedPaidDpiMode);
       }
 
+      const dpiNumEl = document.getElementById("unlockedLiveDpiNum");
+      if (dpiNumEl && typeof plan.gen !== "undefined") {
+        const calc = computeCustomizedPaidSensi(plan, selectedPaidRam, selectedPaidDpiMode);
+        dpiNumEl.textContent = `DPI Number: ${calc.dpiNumber}`;
+      }
+
       const btnWith = document.getElementById("unlockBtnWithDpi");
       const btnWithout = document.getElementById("unlockBtnWithoutDpi");
       if (btnWith) btnWith.classList.toggle("active", selectedPaidDpiMode === "with_dpi");
@@ -2360,7 +2528,8 @@
     function setUnlockedDpiMode(planId, mode) {
       selectedPaidDpiMode = mode === "without_dpi" ? "without_dpi" : "with_dpi";
       updateUnlockedDevicePrefs(planId);
-      showToast(selectedPaidDpiMode === "with_dpi" ? "✅ आपको डीपीआई वाला चाहिए — सेंसिटिविटी सेट" : "✅ आपको डीपीआई वाला नहीं चाहिए — सेंसिटिविटी सेट");
+      const calc = computeCustomizedPaidSensi(getAllPlans().find(p => p.id === planId) || selectedPlan, selectedPaidRam, selectedPaidDpiMode);
+      showToast(`✅ DPI ${calc.dpiNumber} सेट हो गई!`);
     }
 
     function renderVaultItemCard(item) {
@@ -2513,14 +2682,18 @@
       selectedPaidRam = activeRam;
       selectedPaidDpiMode = activeMode;
 
+      const calc = computeCustomizedPaidSensi(plan, activeRam, activeMode);
       const textOut = formatPaidSensi(plan, activeRam, activeMode);
 
       viewContainer.innerHTML = `
         <div class="panel-title">🔓 UNLOCKED SENSITIVITY (${plan.title})</div>
-        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • नीचे अपनी <b>रैम</b> और डीपीआई विकल्प चुनें—तुरंत आपकी सेंसिटिविटी अपडेट हो जाएगी।</div>
+        <div class="panel-sub">Verified UTR: <b>${rec.utr}</b> • नीचे अपनी <b>रैम</b> और डीपीआई विकल्प चुनें—तुरंत DPI नंबर के साथ आपकी सेंसिटिविटी अपडेट हो जाएगी।</div>
 
         <div class="device-selector-box">
-          <div style="font-size:15px;font-weight:900;color:#fff;">📱 आपका कौन सा डिवाइस है?</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:15px;font-weight:900;color:#fff;">📱 आपका कौन सा डिवाइस है?</div>
+            <span id="unlockedLiveDpiNum" class="plan-tag" style="color:var(--gold);border-color:rgba(251,191,36,0.5);">DPI Number: ${calc.dpiNumber}</span>
+          </div>
           <div style="margin-top:8px;">
             <label for="unlockedRamSelect" style="display:block;font-size:11.5px;font-weight:800;color:var(--gold);">रैम चुनें:</label>
             <select id="unlockedRamSelect" class="select-box" style="margin-top:4px;" onchange="updateUnlockedDevicePrefs('${plan.id}')">
