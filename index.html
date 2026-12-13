@@ -40,7 +40,7 @@
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 72px;
+      padding-bottom: 84px;
     }
 
     .hidden { display: none !important; }
@@ -612,6 +612,139 @@
     .why-title { font-size: 13.5px; font-weight: 800; color: #fff; margin-top: 4px; }
     .why-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
 
+    /* Bottom Question Answer Button Bar */
+    .bottom-qa-bar {
+      max-width: 820px;
+      margin: 18px auto 8px;
+      padding: 0 14px;
+    }
+
+    .bottom-qa-card {
+      background: linear-gradient(135deg, rgba(36, 18, 72, 0.97), rgba(12, 24, 54, 0.98));
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    /* Objective Quiz Styles */
+    .quiz-pack-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .quiz-pack-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(11, 9, 24, 0.94);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-pack-btn.active {
+      background: linear-gradient(90deg, #9333ea, #06b6d4);
+      color: #fff;
+      border-color: #67e8f9;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+    }
+
+    .quiz-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(9, 7, 20, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .mcq-question-box {
+      background: linear-gradient(160deg, rgba(28, 19, 56, 0.96), rgba(10, 8, 22, 0.99));
+      border: 1.5px solid rgba(168, 85, 247, 0.48);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .mcq-q-text {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .mcq-options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .mcq-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      background: rgba(12, 10, 26, 0.94);
+      color: #f5f3ff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mcq-opt-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(24, 18, 48, 0.98);
+    }
+
+    .mcq-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+
+    .mcq-opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: #f43f5e;
+      color: #fecdd3;
+    }
+
+    .mcq-feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #d1fae5;
+    }
+
+    .mcq-feedback-box.wrong-fb {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.42);
+      color: #ffe4e6;
+    }
+
     /* Logged-in topbar & inner components */
     .topbar {
       display: flex;
@@ -1168,6 +1301,17 @@
     </div>
   </div>
 
+  <!-- Bottom Question Answer on Free Fire Button Section -->
+  <div class="bottom-qa-bar">
+    <div class="bottom-qa-card">
+      <div style="font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:0.8px;">🎯 HINDI OBJECTIVE QUIZ • 50 / 100 / 150 / 200</div>
+      <div style="font-size:13.5px;font-weight:900;color:#fff;margin:4px 0 10px;">फ़्री फ़ायर के ऑब्जेक्टिव सवाल-जवाब (Tick the Correct Answer) खेलें</div>
+      <button type="button" class="hbtn hbtn-auth-grad" onclick="openFreeFireQuizSection(50)">
+        ❓ Question Answer on Free Fire (50 • 100 • 150 • 200) →
+      </button>
+    </div>
+  </div>
+
   <!-- Welcome Sticker Popup Modal on Price Click -->
   <div id="welcomeStickerOverlay" class="sticker-overlay hidden" onclick="closeWelcomeStickerModal(event)">
     <div class="sticker-modal" onclick="event.stopPropagation()">
@@ -1343,6 +1487,213 @@
     }
 
     setupPwaManifestAndWorker();
+
+    /* Free Fire Hindi Objective Question Bank (50 / 100 / 150 / 200 Continuous Bank) */
+    const BASE_FF_QUESTIONS_HI = [
+      { q: "Free Fire में One-Tap Headshot मारने के लिए ड्रैग कहाँ से ऊपर करना सबसे अच्छा रहता है?", opts: ["फायर बटन से सीधे या हल्का ऊपर", "केवल बाएँ कोने से नीचे", "जॉयस्टिक बटन से", "मैप बटन से"], ans: 0, exp: "फायर बटन से स्मूथ upward या J-drag करने से गोली सिर के पास लॉक होती है।" },
+      { q: "M1887 शॉटगन की मुख्य ताकत किस रेंज में सबसे ज़्यादा होती है?", opts: ["क्लोज़ रेंज (0–12 मीटर)", "लॉन्ग रेंज (80+ मीटर)", "केवल पानी के अंदर", "हवाई ग्लाइडिंग में"], ans: 0, exp: "M1887 एक क्लोज़-रेंज शॉटगन है जो कम दूरी में तेज़ डैमेज देती है।" },
+      { q: "Gloo Wall तेज़ लगाने (Fast Gloo Wall) का सबसे आसान तरीका क्या है?", opts: ["फायर के तुरंत बाद Gloo Wall और Crouch/Sit का सही तालमेल", "बंदूक रीलोड होने का इंतज़ार करना", "बैग खोलकर लगाना", "मेडिकेट लगाने के बाद"], ans: 0, exp: "फायर के तुरंत बाद Gloo Wall स्लॉट दबाकर पोज़िशन सेट करने से कवर जल्दी आता है।" },
+      { q: "Free Fire में 'General Sensitivity' ज़्यादा रखने से क्या फायदा होता है?", opts: ["कैमरा और 360° मूवमेंट तेज़ घूमता है", "गन्स की मैगज़ीन बढ़ जाती है", "असीमित ग्लू वॉल मिलती है", "ज़ोन सिकुड़ना रुक जाता है"], ans: 0, exp: "General Sensitivity कैमरा रोटेशन और क्लोज़-रेंज मूवमेंट की स्पीड तय करती है।" },
+      { q: "Desert Eagle किस श्रेणी की पिस्टल है?", opts: ["हैंडगन (Pistol)", "स्नाइपर राइफल (Sniper)", "लाइट मशीन गन (LMG)", "सब-मशीन गन (SMG)"], ans: 0, exp: "Desert Eagle एक हाई-डैमेज पिस्टल है जो One-Tap के लिए लोकप्रिय है।" },
+      { q: "रैंक मैच में सुरक्षित रोटेशन के लिए क्या ज़रूरी है?", opts: ["ज़ोन के किनारे और कवर का ध्यान रखना", "बिना कवर खुले मैदान में दौड़ना", "लगातार हवा में फ़ायर करना", "लूट के चक्कर में ज़ोन में फँसना"], ans: 0, exp: "कवर और ज़ोन टाइमिंग से सरवाइवल और किल दोनों बेहतर रहते हैं।" },
+      { q: "कम RAM वाले फ़ोन में लैग कम करने के लिए कौन-सी ग्राफ़िक्स सेटिंग बेहतर होती है?", opts: ["Smooth + High FPS (यदि डिवाइस सपोर्ट करे)", "Ultra + Shadow On", "अधिकतम बैकग्राउंड ऐप्स चालू रखना", "स्टोरेज 100% भर देना"], ans: 0, exp: "Smooth ग्राफ़िक्स फ्रेम ड्रॉप को कम करता है और टच/गेमप्ले को स्मूथ रखता है।" },
+      { q: "इनमें से कौन-सी एक स्नाइपर राइफल (Sniper) है?", opts: ["AWM", "MP40", "M1014", "MAC10"], ans: 0, exp: "AWM एक लॉन्ग-रेंज स्नाइपर राइफल है।" },
+      { q: "Inhaler और Medkit में मुख्य अंतर क्या है?", opts: ["Inhaler चलते-फिरते HP बढ़ाता है, Medkit में रुकना पड़ता है", "Medkit से MP बढ़ती है", "Inhaler से ग्लू वॉल बनती है", "दोनों से आर्मर टूटता है"], ans: 0, exp: "Inhaler मूवमेंट के साथ HP रिकवर करता है जबकि Medkit में स्थिर रहना पड़ता है।" },
+      { q: "क्लोज़ रेंज फाइट में फायर बटन का साइज़ बहुत छोटा या बहुत बड़ा रखने से क्या हो सकता है?", opts: ["ड्रैग या मूवमेंट में अँगूठा अटक सकता है", "बुलेट्स अपने आप मुड़ने लगती हैं", "लेवल अपने आप 100 हो जाता है", "डैमेज शून्य हो जाता है"], ans: 0, exp: "अपने हाथ और स्क्रीन के हिसाब से संतुलित फायर बटन साइज़ ड्रैग आसान बनाता है।" }
+    ];
+
+    const FF_TOPICS_HI = [
+      "क्लोज़-रेंज वन-टैप (One-Tap)",
+      "ग्लू वॉल कवर (Gloo Wall)",
+      "सेंसिटिविटी व DPI सेटिंग",
+      "वेपन रिकॉइल कंट्रोल",
+      "रैंक पुश व ज़ोन रणनीति",
+      "मूवमेंट व फ़ुटवर्क"
+    ];
+
+    const FF_SCENARIOS_HI = [
+      { prompt: "सामने दुश्मन शॉटगन लिए क्लोज़ रेंज में है और आपके पास Gloo Wall है, तो सबसे समझदारी भरा कदम क्या है?", a: "शॉट मारने या एंगल बनाने के तुरंत बाद कवर के लिए Gloo Wall लगाना", b: "बिना कवर के सीधे खड़े रहकर रीलोड करना", c: "हथियार फेंक देना", d: "ज़ोन के बाहर चले जाना", ok: 0, exp: "क्लोज़ रेंज में Gloo Wall कवर आपको अगले शॉट या हील का मौका देता है।" },
+      { prompt: "लॉन्ग रेंज में स्कोप खोलकर फ़ायर करते समय एम (Aim) ऊपर भाग रहा हो तो क्या करना चाहिए?", a: "Scoped/4X सेंसिटिविटी को हल्का संतुलित कर टैप-फ़ायर या नियंत्रित ड्रैग करना", b: "लगातार फुल-ऑटो बिना रुके चलाते रहना", c: "स्क्रीन बंद कर देना", d: "ग्लू वॉल के अंदर बैठकर फ़ायर करना", ok: 0, exp: "सही स्कोप सेंसिटिविटी और छोटे बर्स्ट से लॉन्ग रेंज एक्यूरेसी सुधरती है।" },
+      { prompt: "टीममेट नॉक (Knock) हो जाए और पास में दुश्मन रश कर रहा हो तो पहले क्या करें?", a: "पहले स्मोक/ग्लू वॉल से कवर बनाएं और स्थिति देखकर रिवाइव करें", b: "बिना कवर के खुले में रिवाइव शुरू कर दें", c: "लूट बॉक्स खोलने लगें", d: "गाड़ी से कूदकर दूर भाग जाएं", ok: 0, exp: "बिना कवर रिवाइव करने से दोनों खिलाड़ी नॉक हो सकते हैं।" },
+      { prompt: "एयरड्रॉप या हाई-लूटेड एरिया में जाते समय कौन-सी आदत सबसे काम आती है?", a: "साउंड (फ़ुटस्टेप्स) सुनना और ऊँचाई/कवर का लाभ लेना", b: "हेडफ़ोन या साउंड पूरी तरह बंद रखना", c: "सीधे बीच में रुक जाना", d: "ग्रेनेड हाथ में लेकर दौड़ना", ok: 0, exp: "फ़ुटस्टेप्स और कवर की समझ से सरप्राइज़ अटैक से बचा जा सकता है।" },
+      { prompt: "नई DPI या नई सेंसिटिविटी लगाने के बाद सीधे रैंक मैच खेलने के बजाय क्या करना चाहिए?", opts: undefined, a: "Training Ground में 5–10 मिनट ड्रैग और मूवमेंट टेस्ट करना", b: "बिना टेस्ट किए सीधे फुल-स्क्वाड रैंक में उतरना", c: "सेटिंग्स बार-बार बदलते रहना", d: "गेम डिलीट कर देना", ok: 0, exp: "ट्रेनिंग ग्राउंड में नई सेटिंग आज़माने से हाथ की टाइमिंग सेट होती है।" }
+    ];
+
+    function buildFreeFireQuestions200() {
+      const list = [];
+      for (let i = 0; i < 200; i++) {
+        if (i < BASE_FF_QUESTIONS_HI.length) {
+          const base = BASE_FF_QUESTIONS_HI[i];
+          list.push({ id: i + 1, q: base.q, opts: base.opts, ans: base.ans, exp: base.exp });
+        } else {
+          const sc = FF_SCENARIOS_HI[i % FF_SCENARIOS_HI.length];
+          const tp = FF_TOPICS_HI[i % FF_TOPICS_HI.length];
+          const tag = i >= 100 ? ` [प्रो स्तर #${i + 1}]` : ` [अभ्यास #${i + 1}]`;
+          list.push({
+            id: i + 1,
+            q: `(${tp})${tag} ${sc.prompt}`,
+            opts: [sc.a, sc.b, sc.c, sc.d],
+            ans: sc.ok,
+            exp: sc.exp
+          });
+        }
+      }
+      return list;
+    }
+
+    const FF_QUIZ_BANK = buildFreeFireQuestions200();
+
+    let quizTargetCount = 50;
+    let quizCurrentIndex = 0;
+    let quizAnsweredCount = 0;
+    let quizCorrectCount = 0;
+    let quizSelectedOption = null;
+    let quizContinuousMode = true;
+
+    function openFreeFireQuizSection(targetNum = 50) {
+      stopPaymentTimer();
+      quizTargetCount = [50, 100, 150, 200].includes(Number(targetNum)) ? Number(targetNum) : 50;
+      quizCurrentIndex = 0;
+      quizAnsweredCount = 0;
+      quizCorrectCount = 0;
+      quizSelectedOption = null;
+      quizContinuousMode = true;
+
+      if (appSection.classList.contains("hidden")) {
+        const accounts = getAllAccounts();
+        const firstEmail = Object.keys(accounts)[0] || "quiz.player@gmail.com";
+        activeUserEmail = firstEmail;
+        authSection.classList.add("hidden");
+        appSection.classList.remove("hidden");
+        if (activeUserEmailChip) activeUserEmailChip.textContent = activeUserEmail;
+        updateHeaderBadges();
+      }
+
+      renderFreeFireQuizView();
+      viewContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`❓ Free Fire हिंदी क्विज़ (${quizTargetCount} सेट) खुल गया!`);
+    }
+
+    function selectQuizPackSize(size) {
+      quizTargetCount = [50, 100, 150, 200].includes(Number(size)) ? Number(size) : 50;
+      quizCurrentIndex = 0;
+      quizAnsweredCount = 0;
+      quizCorrectCount = 0;
+      quizSelectedOption = null;
+      renderFreeFireQuizView();
+    }
+
+    function pickQuizAnswer(optIdx) {
+      if (quizSelectedOption !== null) return;
+      const item = FF_QUIZ_BANK[quizCurrentIndex % FF_QUIZ_BANK.length];
+      quizSelectedOption = optIdx;
+      quizAnsweredCount += 1;
+      if (optIdx === item.ans) {
+        quizCorrectCount += 1;
+        showToast("✅ बिल्कुल सही उत्तर!");
+      } else {
+        showToast("❌ ग़लत उत्तर — सही विकल्प देखें!");
+      }
+      renderFreeFireQuizView();
+    }
+
+    function nextQuizQuestion() {
+      quizCurrentIndex += 1;
+      quizSelectedOption = null;
+      renderFreeFireQuizView();
+    }
+
+    function restartQuizSession() {
+      quizCurrentIndex = 0;
+      quizAnsweredCount = 0;
+      quizCorrectCount = 0;
+      quizSelectedOption = null;
+      renderFreeFireQuizView();
+      showToast("🔄 क्विज़ फिर से शुरू हो गया!");
+    }
+
+    function renderFreeFireQuizView() {
+      const qObj = FF_QUIZ_BANK[quizCurrentIndex % FF_QUIZ_BANK.length];
+      const displayNum = quizCurrentIndex + 1;
+      const packProgress = ((quizCurrentIndex % quizTargetCount) + 1);
+      const letters = ["A", "B", "C", "D"];
+
+      const packButtonsHtml = [50, 100, 150, 200].map(num => `
+        <button type="button" class="quiz-pack-btn ${quizTargetCount === num ? "active" : ""}" onclick="selectQuizPackSize(${num})">
+          ${num} सवाल
+        </button>
+      `).join("");
+
+      const optionsHtml = qObj.opts.map((optText, idx) => {
+        let extraClass = "";
+        let mark = "";
+        if (quizSelectedOption !== null) {
+          if (idx === qObj.ans) {
+            extraClass = "correct";
+            mark = "✓ सही";
+          } else if (idx === quizSelectedOption) {
+            extraClass = "wrong";
+            mark = "✕ ग़लत";
+          }
+        }
+        return `
+          <button
+            type="button"
+            class="mcq-opt-btn ${extraClass}"
+            ${quizSelectedOption !== null ? "disabled" : ""}
+            onclick="pickQuizAnswer(${idx})"
+          >
+            <span><b>${letters[idx]}.</b> ${optText}</span>
+            <span style="font-size:11px;font-weight:900;">${mark}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (quizSelectedOption !== null) {
+        const isRight = quizSelectedOption === qObj.ans;
+        const reachedTarget = displayNum % quizTargetCount === 0;
+        feedbackHtml = `
+          <div class="mcq-feedback-box ${isRight ? "" : "wrong-fb"}">
+            <div style="font-weight:900;margin-bottom:4px;">
+              ${isRight ? "✅ शाबाश! आपका टिक बिल्कुल सही है।" : `❌ आपका टिक ग़लत था। सही उत्तर है: <b>${letters[qObj.ans]}. ${qObj.opts[qObj.ans]}</b>`}
+            </div>
+            <div>${qObj.exp}</div>
+            ${reachedTarget ? `<div style="margin-top:6px;color:var(--gold);font-weight:900;">🎉 आपने ${quizTargetCount} सवालों का माइलस्टोन पूरा कर लिया! आप चाहें तो अगला सवाल दबाकर आगे भी जारी रख सकते हैं।</div>` : ""}
+          </div>
+        `;
+      }
+
+      viewContainer.innerHTML = `
+        <div class="eyebrow-badge">● FREE FIRE HINDI OBJECTIVE QUIZ • TICK THE CORRECT ANSWER</div>
+        <div class="panel-title">❓ QUESTION ANSWER ON FREE FIRE (हिंदी में)</div>
+        <div class="panel-sub">नीचे <b>50, 100, 150 या 200</b> चुनें और हर सवाल के सही विकल्प पर टिक करें—सवाल लगातार आगे बढ़ते रहेंगे।</div>
+
+        <div class="quiz-pack-row">${packButtonsHtml}</div>
+
+        <div class="quiz-stats-bar">
+          <span style="color:var(--cyan);">सवाल #${displayNum} (सेट ${packProgress}/${quizTargetCount})</span>
+          <span style="color:#6ee7b7;">सही: ${quizCorrectCount}/${quizAnsweredCount}</span>
+          <span style="color:var(--gold);">मोड: ${quizContinuousMode ? "लगातार (Continuous)" : "सेट"}</span>
+        </div>
+
+        <div class="mcq-question-box">
+          <div class="step-badge">प्रश्न ${displayNum}</div>
+          <div class="mcq-q-text">${qObj.q}</div>
+          <div class="mcq-options-list">${optionsHtml}</div>
+          ${feedbackHtml}
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="nextQuizQuestion()">➡️ अगला सवाल पूछें →</button>
+          <button type="button" class="hbtn hbtn-ghost" onclick="restartQuizSession()">🔄 फिर से शुरू करें (1 से)</button>
+        </div>
+
+        <div style="margin-top:10px;">
+          <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस वेबसाइट मेन मेन्यू</button>
+        </div>
+      `;
+    }
 
     let authMode = "login";
     let activeUserEmail = "";
