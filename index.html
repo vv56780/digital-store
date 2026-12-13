@@ -13,13 +13,13 @@
     :root {
       --bg: #05030c;
       --bg-2: #0c081b;
-      --card: rgba(18, 13, 36, 0.88);
-      --card-2: rgba(27, 19, 52, 0.94);
+      --card: rgba(18, 13, 36, 0.9);
+      --card-2: rgba(27, 19, 52, 0.95);
       --input-bg: #080613;
-      --border: rgba(168, 85, 247, 0.34);
-      --border-bright: rgba(34, 211, 238, 0.72);
+      --border: rgba(168, 85, 247, 0.36);
+      --border-bright: rgba(34, 211, 238, 0.78);
       --text: #f8f6ff;
-      --muted: #aba3cf;
+      --muted: #b0a8d4;
       --purple: #a855f7;
       --violet: #7c3aed;
       --cyan: #22d3ee;
@@ -35,10 +35,10 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% -5%, rgba(139, 92, 246, 0.38) 0%, transparent 50%),
-        radial-gradient(circle at 92% 16%, rgba(34, 211, 238, 0.2) 0%, transparent 44%),
-        radial-gradient(circle at 8% 68%, rgba(236, 72, 153, 0.14) 0%, transparent 44%),
-        radial-gradient(circle at 82% 88%, rgba(251, 191, 36, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 50% -5%, rgba(139, 92, 246, 0.42) 0%, transparent 50%),
+        radial-gradient(circle at 92% 16%, rgba(34, 211, 238, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 8% 68%, rgba(236, 72, 153, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(251, 191, 36, 0.12) 0%, transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -109,11 +109,11 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(9, 6, 20, 0.9);
+      background: rgba(9, 6, 20, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
     }
 
     .nav-left {
@@ -233,8 +233,8 @@
 
     .hero-logo-box {
       position: relative;
-      width: 114px;
-      height: 114px;
+      width: 116px;
+      height: 116px;
       margin: 0 auto 14px;
       border-radius: 28px;
       padding: 4px;
@@ -286,9 +286,9 @@
     }
 
     .hero-main-title {
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 35%, #67e8f9 70%, #fde047 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
@@ -315,16 +315,16 @@
       font-size: 11px;
       font-weight: 800;
       color: #f1f5f9;
-      background: rgba(24, 19, 46, 0.92);
-      border: 1px solid rgba(168, 85, 247, 0.36);
+      background: rgba(24, 19, 46, 0.95);
+      border: 1px solid rgba(168, 85, 247, 0.45);
       padding: 5px 12px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .vip-social-strip {
-      background: linear-gradient(135deg, rgba(32, 16, 62, 0.94), rgba(14, 24, 52, 0.95));
-      border: 1px solid rgba(236, 72, 153, 0.45);
+      background: linear-gradient(135deg, rgba(32, 16, 62, 0.95), rgba(14, 24, 52, 0.96));
+      border: 1px solid rgba(236, 72, 153, 0.5);
       border-radius: 18px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -333,12 +333,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .install-banner-box {
-      background: linear-gradient(135deg, rgba(42, 22, 78, 0.95), rgba(14, 24, 48, 0.95));
-      border: 1.5px solid rgba(251, 191, 36, 0.62);
+      background: linear-gradient(135deg, rgba(42, 22, 78, 0.96), rgba(14, 24, 48, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.68);
       border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -347,22 +347,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .panel {
       background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 17px;
+      padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .panel-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 900;
       color: #fff;
       margin-bottom: 8px;
@@ -373,6 +373,51 @@
       color: var(--muted);
       line-height: 1.55;
       margin-bottom: 12px;
+    }
+
+    .vip-pass-card {
+      background: linear-gradient(135deg, rgba(56, 20, 96, 0.96), rgba(16, 26, 58, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.25);
+    }
+
+    .vip-pass-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .vip-stat-box {
+      background: rgba(8, 6, 18, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .vip-stat-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .vip-stat-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .promo-box {
+      background: rgba(10, 8, 22, 0.9);
+      border: 1px dashed rgba(34, 211, 238, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
 
     .auth-tabs {
@@ -476,7 +521,7 @@
       transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .hbtn:hover { box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35); }
+    .hbtn:hover { box-shadow: 0 8px 24px rgba(139, 92, 246, 0.38); }
     .hbtn:active { transform: scale(0.985); }
     .hbtn-sm { padding: 8px 11px; font-size: 11.5px; border-radius: 10px; }
 
@@ -497,7 +542,7 @@
     .hbtn-premium {
       background: linear-gradient(90deg, #8b5cf6, #d946ef);
       color: #fff;
-      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.34);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.36);
     }
 
     .hbtn-diamond {
@@ -512,7 +557,7 @@
 
     .hbtn-secret {
       background: linear-gradient(90deg, #3b0764, #701a75);
-      border-color: rgba(251, 191, 36, 0.6);
+      border-color: rgba(251, 191, 36, 0.65);
       color: #fde68a;
     }
 
@@ -538,7 +583,7 @@
 
     .hbtn-ghost {
       background: var(--card-2);
-      border-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.14);
       color: var(--text);
     }
 
@@ -552,12 +597,12 @@
     }
 
     .showcase-box {
-      background: linear-gradient(160deg, rgba(28, 18, 54, 0.94), rgba(11, 9, 22, 0.96));
-      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: linear-gradient(160deg, rgba(28, 18, 54, 0.95), rgba(11, 9, 22, 0.97));
+      border: 1px solid rgba(139, 92, 246, 0.5);
       border-radius: 22px;
       padding: 18px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .eyebrow-badge {
@@ -566,8 +611,8 @@
       font-weight: 800;
       letter-spacing: 1.2px;
       color: #c084fc;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.4);
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.45);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -594,7 +639,7 @@
 
     .stat-mini-card {
       background: rgba(10, 8, 20, 0.88);
-      border: 1px solid rgba(168, 85, 247, 0.24);
+      border: 1px solid rgba(168, 85, 247, 0.28);
       border-radius: 12px;
       padding: 10px 8px;
       text-align: center;
@@ -639,7 +684,7 @@
 
     .quick-tile {
       background: var(--card);
-      border: 1px solid rgba(168, 85, 247, 0.26);
+      border: 1px solid rgba(168, 85, 247, 0.3);
       border-radius: 16px;
       padding: 14px 10px;
       text-align: center;
@@ -649,7 +694,7 @@
 
     .quick-tile:hover {
       border-color: var(--border-bright);
-      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.28);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.32);
       transform: translateY(-2px);
     }
     .quick-tile:active { transform: scale(0.98); }
@@ -659,8 +704,8 @@
       height: 36px;
       margin: 0 auto 8px;
       border-radius: 10px;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.48);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -682,7 +727,7 @@
 
     .why-card {
       background: var(--card);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.28);
       border-radius: 16px;
       padding: 14px;
     }
@@ -866,44 +911,6 @@
       border-color: #fda4af;
     }
 
-    /* Spin Wheel & Extras */
-    .spin-wheel-box {
-      width: 148px;
-      height: 148px;
-      margin: 10px auto;
-      border-radius: 50%;
-      border: 4px solid var(--gold);
-      background: conic-gradient(#9333ea 0deg 60deg, #06b6d4 60deg 120deg, #ec4899 120deg 180deg, #10b981 180deg 240deg, #f59e0b 240deg 300deg, #6366f1 300deg 360deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 28px rgba(251, 191, 36, 0.4);
-      transition: transform 2.2s cubic-bezier(0.17, 0.67, 0.15, 0.99);
-    }
-    .spin-wheel-center {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #090714;
-      border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-    .coupon-pill {
-      display: inline-block;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px dashed var(--gold);
-      color: var(--gold);
-      font-weight: 900;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-top: 8px;
-    }
     .star-pick-btn {
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(251,191,36,0.4);
@@ -1042,7 +1049,7 @@
       justify-content: space-between;
       gap: 10px;
       background: linear-gradient(135deg, rgba(25, 18, 48, 0.96), rgba(13, 10, 26, 0.98));
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      border: 1px solid rgba(168, 85, 247, 0.48);
       border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -1187,7 +1194,7 @@
 
     .plan-card {
       background: linear-gradient(165deg, rgba(27, 20, 54, 0.96), rgba(11, 9, 24, 0.98));
-      border: 1px solid rgba(168, 85, 247, 0.38);
+      border: 1px solid rgba(168, 85, 247, 0.42);
       border-radius: 18px;
       padding: 15px;
       display: flex;
@@ -1195,16 +1202,18 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
+    .plan-card:hover { transform: translateY(-2px); border-color: var(--border-bright); }
 
     .diamond-card {
       background: linear-gradient(170deg, rgba(16, 32, 58, 0.97), rgba(9, 12, 24, 0.99));
-      border: 1.5px solid rgba(34, 211, 238, 0.42);
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
     }
 
     .yaak-card {
       background: linear-gradient(170deg, rgba(46, 16, 70, 0.97), rgba(10, 10, 24, 0.99));
-      border: 1.5px solid rgba(232, 121, 249, 0.52);
+      border: 1.5px solid rgba(232, 121, 249, 0.55);
     }
 
     .diamond-hero { font-size: 21px; font-weight: 900; color: var(--cyan); margin-top: 6px; }
@@ -1271,8 +1280,8 @@
     }
 
     .sensi-block {
-      background: rgba(8, 6, 18, 0.88);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(8, 6, 18, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.38);
       border-radius: 14px;
       padding: 13px;
       margin-top: 10px;
@@ -1718,7 +1727,6 @@
     const CAPCUT_VERIFIED_SESSION_KEY = "h4x_capcut_verified_session_v1";
     const FF_PLAYER_PROFILE_KEY = "h4x_ff_player_profile_v1";
     const SITE_LIKE_STORAGE_KEY = "abhi_sarkar_site_likes_v1";
-    const SPIN_STATE_KEY = "abhi_sarkar_spin_state_v1";
     const REVIEWS_STORAGE_KEY = "abhi_sarkar_reviews_v1";
 
     const PREMIUM_UPI_ID = "9135382402@ibl";
@@ -1737,6 +1745,8 @@
     const PLAN_UNLOCK_KEY = "VIPUNLOCK";
     const CAPCUT_URL = "https://t.me/join_pannel_shop/67";
     const VIP_COUPON_CODE = "H4XVIP10";
+
+    let promoCodeActive = false;
 
     const RAM_OPTIONS = ["2GB", "3GB", "4GB", "6GB", "8GB", "12GB"];
 
@@ -1811,88 +1821,49 @@
       refreshLikeUi();
     }
 
-    /* ================= DAILY SPIN + COUPON + SENSI CALCULATOR + REVIEWS ================= */
-    const SPIN_REWARDS = [
-      { label: "50 VIP Points ⭐", deg: 30 },
-      { label: "Coupon H4XVIP10 🎟️", deg: 90 },
-      { label: "100 Sensi Boost ⚡", deg: 150 },
-      { label: "Pro Drag Tip 🔥", deg: 210 },
-      { label: "150 VIP Points 👑", deg: 270 },
-      { label: "Special VIP Badge 💎", deg: 330 }
-    ];
-    let currentWheelAngle = 0;
-
-    function getSpinState() {
-      const today = new Date().toISOString().slice(0, 10);
-      try {
-        const raw = JSON.parse(localStorage.getItem(SPIN_STATE_KEY) || "null");
-        if (raw && raw.date === today) return raw;
-      } catch (e) {}
-      return { date: today, spunToday: false, lastReward: "अभी स्पिन करें!", points: 0 };
-    }
-
-    function saveSpinState(st) {
-      try { localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(st)); } catch (e) {}
-    }
-
-    function spinDailyWheel() {
-      const st = getSpinState();
-      if (st.spunToday) {
-        showToast("⏳ आज का स्पिन पूरा हो गया! कल फिर स्पिन करें।");
-        return;
+    /* ================= PROMO & PRO GAMING LAB ================= */
+    function applyVipPromoCode() {
+      const inp = document.getElementById("vipPromoInput");
+      const code = (inp ? inp.value : "").trim().toUpperCase();
+      if (code === VIP_COUPON_CODE || code === "H4X" || code === "VIP") {
+        promoCodeActive = true;
+        showToast("👑 VIP Promo Code एक्टिव हो गया! Priority VIP Tips अनलॉक!");
+        renderHome();
+      } else {
+        showToast(`💡 कोड ${VIP_COUPON_CODE} डालें या 'Apply VIP Code' दबाएँ।`);
       }
-      const pick = SPIN_REWARDS[Math.floor(Math.random() * SPIN_REWARDS.length)];
-      currentWheelAngle += 720 + pick.deg;
-      const wheelEl = document.getElementById("dailySpinWheel");
-      if (wheelEl) wheelEl.style.transform = `rotate(${currentWheelAngle}deg)`;
-
-      const bonusPts = pick.label.includes("150") ? 150 : (pick.label.includes("100") ? 100 : 50);
-      st.spunToday = true;
-      st.lastReward = pick.label;
-      st.points = (st.points || 0) + bonusPts;
-      saveSpinState(st);
-
-      setTimeout(() => {
-        showToast("🎉 इनाम मिला: " + pick.label);
-        renderSpinAndCouponView();
-      }, 2250);
     }
 
-    function renderSpinAndCouponView() {
+    function renderProGamingLabView() {
       stopPaymentTimer();
-      const st = getSpinState();
       viewContainer.innerHTML = `
-        <div class="eyebrow-badge">● DAILY REWARDS &amp; COUPON VAULT</div>
-        <div class="panel-title">🎟️ DAILY SPIN WHEEL &amp; VIP COUPON</div>
-        <div class="panel-sub">रोज़ 1 फ्री स्पिन करें और प्रोमो कोड <b>${VIP_COUPON_CODE}</b> का इस्तेमाल करें।</div>
+        <div class="eyebrow-badge">● H4X PRO GAMEPLAY LAB</div>
+        <div class="panel-title">🔥 ONE-TAP DRAG, GLOO WALL &amp; HUD LAB</div>
+        <div class="panel-sub">तेज़ मूवमेंट, क्लोज़-रेंज वन-टैप और 360° ग्लू वॉल के लिए प्रो गाइडलाइन्स:</div>
 
-        <div class="card-box" style="text-align:center;">
-          <div id="dailySpinWheel" class="spin-wheel-box" style="transform:rotate(${currentWheelAngle}deg);">
-            <div class="spin-wheel-center">SPIN</div>
-          </div>
-          <div style="font-size:13px;font-weight:800;color:var(--gold);margin-top:8px;">आज का इनाम: ${st.lastReward}</div>
-          <div style="font-size:12px;color:var(--cyan);margin-top:4px;">कुल VIP Points: <b>${st.points || 0}</b></div>
-          <div style="margin-top:12px;">
-            <button type="button" class="hbtn hbtn-gold" onclick="spinDailyWheel()">${st.spunToday ? "✅ आज का स्पिन हो गया" : "🎡 अभी स्पिन करें"}</button>
-          </div>
+        <div class="card-box">
+          <div style="color:var(--gold);font-weight:900;">🎯 1. One-Tap Drag Formula</div>
+          <div style="margin-top:4px;">• Fire Button Size: <b>44% – 48%</b> रखें।<br>• Crosshair को पैर/चेस्ट के पास रखकर ऊपर या हल्का J-Drag करें।</div>
         </div>
 
         <div class="card-box">
-          <div style="font-size:14px;font-weight:900;color:#fff;">🏷️ Special Promo Code</div>
-          <div class="panel-sub" style="margin:4px 0 6px;">कोड कॉपी करें या Monthly प्लान पर डिस्काउंट लागू करें:</div>
-          <div class="coupon-pill">${VIP_COUPON_CODE}</div>
-          <div class="grid-2" style="margin-top:10px;">
-            <button type="button" class="hbtn hbtn-premium" onclick="copyText('${VIP_COUPON_CODE}')">📋 Copy ${VIP_COUPON_CODE}</button>
-            <button type="button" class="hbtn hbtn-success" onclick="applyMonthlyDiscount(); renderDiamondTopUp();">🔥 Apply ₹399 Offer</button>
-          </div>
+          <div style="color:var(--cyan);font-weight:900;">🧱 2. Fast Gloo Wall &amp; Movement</div>
+          <div style="margin-top:4px;">• Left Fire Button को हमेशा ऑन रखें।<br>• Shot के तुरंत बाद Gloo Wall + Crouch + Left Fire से इंस्टेंट कवर लें।</div>
         </div>
 
-        <div style="margin-top:12px;">
+        <div class="card-box">
+          <div style="color:#f0abfc;font-weight:900;">⚡ 3. Smooth FPS &amp; Touch</div>
+          <div style="margin-top:4px;">• Graphics: <b>Smooth</b> + <b>High FPS</b> (डिवाइस के अनुसार)।<br>• बैकग्राउंड ऐप्स बंद रखकर गेम खेलें।</div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="hbtn hbtn-premium" onclick="renderSensiCalculatorView()">🧮 Sensi Calculator खोलें</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderHome()">↩️ वापस मेन मेन्यू</button>
         </div>
       `;
     }
 
+    /* ================= SENSI CALCULATOR + RECEIPT + REVIEWS ================= */
     function renderSensiCalculatorView() {
       stopPaymentTimer();
       viewContainer.innerHTML = `
@@ -3335,14 +3306,45 @@
       const recs = getPaidRecords();
       const unlocked = recs[getMemberStorageKey()];
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
+      const tierName = unlocked ? "DIAMOND VIP" : (promoCodeActive ? "GOLD VIP" : "ROYAL MEMBER");
+
       viewContainer.innerHTML = `
+        <div class="vip-pass-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div class="eyebrow-badge" style="margin-bottom:0;color:var(--gold);border-color:rgba(251,191,36,0.5);">👑 VIP MEMBER PASS</div>
+            <span style="font-size:11px;font-weight:900;color:var(--cyan);">${tierName}</span>
+          </div>
+          <div class="vip-pass-grid">
+            <div class="vip-stat-box">
+              <div class="vip-stat-val">${unlocked ? "₹" + unlocked.price : "ACTIVE"}</div>
+              <div class="vip-stat-lbl">VIP STATUS</div>
+            </div>
+            <div class="vip-stat-box">
+              <div class="vip-stat-val">${selectedPaidRam}</div>
+              <div class="vip-stat-lbl">SELECTED RAM</div>
+            </div>
+            <div class="vip-stat-box">
+              <div class="vip-stat-val">${getFrequency()}</div>
+              <div class="vip-stat-lbl">REFRESH RATE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-box">
+          <div style="font-size:12px;font-weight:900;color:var(--cyan);margin-bottom:6px;">🎟️ VIP PROMO CODE (${VIP_COUPON_CODE})</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="vipPromoInput" type="text" class="utr-input" style="margin-top:0;flex:1;" value="${promoCodeActive ? VIP_COUPON_CODE : ""}" placeholder="कोड ${VIP_COUPON_CODE} डालें..." />
+            <button type="button" class="hbtn hbtn-gold hbtn-sm" style="width:auto;padding:11px 14px;white-space:nowrap;" onclick="applyVipPromoCode()">${promoCodeActive ? "✅ Active" : "Apply"}</button>
+          </div>
+        </div>
+
         <div class="eyebrow-badge">● LIVE OFFICIAL VAULT • ${BRAND_LOGO_TEXT}</div>
         <div class="panel-title">${WEBSITE_NAME} — ${OWNER_NAME}</div>
-        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Girl AI (बोलकर/लिखकर), Sensi Calculator, Daily Spin &amp; Coupon, Receipt, Reviews, CARDING, Diamonds, Paid Sensi, Secret Vault या CapCut VIP।</div>
+        <div class="panel-sub">अपना सेक्शन चुनें—Free Fire Girl AI (बोलकर/लिखकर), Pro Gameplay Lab, Sensi Calculator, Receipt, Reviews, CARDING, Diamonds, Paid Sensi, Secret Vault या CapCut VIP।</div>
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-girl-ai" onclick="openGirlVoiceAssistant()">👩‍🎤 Ask Free Fire Girl AI (बोलकर या लिखकर सवाल पूछें)</button>
+          <button type="button" class="hbtn hbtn-yaak" onclick="renderProGamingLabView()">🔥 One-Tap Drag, Gloo Wall &amp; HUD Lab</button>
           <button type="button" class="hbtn hbtn-primary" onclick="renderSensiCalculatorView()">🧮 Smart Sensi &amp; DPI Calculator</button>
-          <button type="button" class="hbtn hbtn-gold" onclick="renderSpinAndCouponView()">🎟️ Daily Spin Wheel + Coupon (${VIP_COUPON_CODE})</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderReceiptHistoryView()">🧾 Payment Receipt / Order Summary</button>
           <button type="button" class="hbtn hbtn-ghost" onclick="renderReviewsWallView()">💬 User Rating &amp; Review Wall</button>
           <button type="button" class="hbtn hbtn-gold" onclick="triggerInstallApp()">📲 फोन में ऐप डाउनलोड / इंस्टॉल करें (Install App)</button>
