@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABHI SARKAR — PRITAM SINGH</title>
+  <title>ABHI SARKAR — PRITAM SINGH | H4X</title>
   <style>
     :root {
       --bg: #04060c;
@@ -47,6 +47,19 @@
       padding: 14px 16px;
       margin-bottom: 14px;
       text-align: center;
+    }
+
+    .banner-logo-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.4);
     }
 
     .banner-pre {
@@ -529,6 +542,7 @@
 <body>
   <div class="wrap">
     <div class="banner-box">
+      <div class="banner-logo-tag">⚡ [ 𝐇𝟒𝐗 ] ⚡</div>
       <div class="banner-pre">╔═════════════════════════╗
   👑 𝐀𝐁𝐇𝐈 𝐒𝐀𝐑𝐊𝐀𝐑 👑
   ❖ 𝐏𝐑𝐈𝐓𝐀𝐌 𝐒𝐈𝐍𝐆𝐇 ❖
@@ -582,6 +596,7 @@
         <div>
           <div class="brand-title">ABHI SARKAR — PRITAM SINGH</div>
           <div class="brand-sub">
+            Logo: <span style="color:var(--gold);font-weight:700;">H4X</span> •
             Rank: <span id="userRankBadge" style="color:var(--gold);font-weight:700;">ABHI SARKAR VIP</span> •
             Freq: <span id="userFreqBadge" style="color:var(--cyan);font-weight:700;">120Hz</span>
           </div>
@@ -603,6 +618,7 @@
     const ADMIN_ALERT_EMAIL = "amank1852951@gmail.com";
     const OWNER_NAME = "Pritam Singh";
     const WEBSITE_NAME = "ABHI SARKAR";
+    const BRAND_LOGO_TEXT = "H4X";
 
     const EMAILJS_PUBLIC_KEY = "";
     const EMAILJS_SERVICE_ID = "";
@@ -677,6 +693,7 @@
         admin_email: ADMIN_ALERT_EMAIL,
         owner_name: OWNER_NAME,
         website_name: WEBSITE_NAME,
+        brand_logo: BRAND_LOGO_TEXT,
         event: subject,
         user_email: resolvedUserEmail,
         details: details,
@@ -1255,6 +1272,7 @@
       return (
         `👑 ${plan.title} (${freq})\n` +
         `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `Logo        : ${BRAND_LOGO_TEXT}\n` +
         `Website     : ${WEBSITE_NAME}\n` +
         `Owner       : ${OWNER_NAME}\n` +
         `Plan Amount : ₹${plan.price}\n` +
@@ -1277,7 +1295,7 @@
       const unlocked = recs[getMemberStorageKey()];
       const monthlyLabel = monthlyDiscountApplied ? "Monthly ₹399" : "Monthly ₹499";
       viewContainer.innerHTML = `
-        <div class="panel-title">👑 ${WEBSITE_NAME} MENU — ${OWNER_NAME}</div>
+        <div class="panel-title">👑 ${WEBSITE_NAME} MENU — ${OWNER_NAME} (${BRAND_LOGO_TEXT})</div>
         <div class="panel-sub">अपना सेक्शन चुनें—CARDING, Free Fire Diamonds, Elite Pass, Evo Gun, Membership, VS Pass, Paid Sensi, Ultimate ₹650 Secret Vault, Reseller Upgrade, Free Sensi या CapCut VIP।</div>
         <div class="menu-stack">
           <button type="button" class="hbtn hbtn-yaak" onclick="renderCardingSection()">🃏 CARDING (₹300→₹2500 • ₹500→₹5000 • ₹600→₹7500 + Video)</button>
@@ -1845,6 +1863,7 @@
         const redeemSummary =
           `🃏 CARDING PACK UNLOCKED\n` +
           `━━━━━━━━━━━━━━━━━━━━━━\n` +
+          `Logo         : ${BRAND_LOGO_TEXT}\n` +
           `Website      : ${WEBSITE_NAME}\n` +
           `Owner        : ${OWNER_NAME}\n` +
           `Account      : ${activeUserEmail || "User"}\n` +
